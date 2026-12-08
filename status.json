@@ -1,1 +1,96 @@
-{"lines":[{"name":"短剧","note":"《他还在出差》V1.11 已定稿，等 Gemini 改 EP02","status":"进行中","tasks":["待改清单：EP02 顾芸半项 + 评审新增 3 项，攒着后期统一改","Gemini 改 EP02 等你说继续，改完只给你审","EP01 投流版：字幕留不留、结尾气声加不加，没定","换骨 skill 等你评论"]},{"name":"化学3D","note":"用户 12-08 决定结束项目：教材核对、图鉴选版、腾讯云三项都已停","status":"已收尾","tasks":[{"result":"已停：用户决定停掉教材核对","state":"processed","text":"教材核对：上册 1 处、下册 4 处，等你对纸质书"},{"result":"已停：用户决定停掉图鉴选版","state":"processed","text":"上册分单元图鉴 sticky 版 vs 纯换位版，选一个"},{"result":"化学 3D 项目已结束，不再跟进腾讯云账号","state":"processed","text":"腾讯云账号有没有，还没确认"}]},{"name":"AI热点","note":"每日 07:30 推送，首跑 12-08","status":"进行中","tasks":[]},{"name":"Workbuddy","note":"5 个包已过审，剩下 8 个不做了","status":"已收尾","tasks":[]},{"name":"圣诞树","note":"按瞳Iris原版已交付，等用户照片和标题","status":"等你拍板","tasks":["DSH 皮肤学哪部分，等你定"]},{"name":"视频拆解","note":"抖音全自动下载已停，Viggle 待试","status":"卡住","tasks":[]},{"name":"山岚小镇","note":"学拆解/复刻MP4/自己私信作者/先放着，等你选","status":"等你拍板","tasks":["等你选：A 学拆解、B 复刻成 MP4、C 自己私信作者、D 先放着"]}],"updated_at":"2026-12-08T10:35:00+08:00"}
+{
+  "lines": [
+    {
+      "name": "短剧",
+      "note": "《他还在出差》V1.11 已定稿，等 Gemini 改 EP02",
+      "status": "进行中",
+      "tasks": [
+        "待改清单：EP02 顾芸半项 + 评审新增 3 项，攒着后期统一改",
+        "Gemini 改 EP02 等你说继续，改完只给你审",
+        "EP01 投流版：字幕留不留、结尾气声加不加，没定",
+        "换骨 skill 等你评论"
+      ]
+    },
+    {
+      "name": "化学3D",
+      "note": "用户 12-08 决定结束项目：教材核对、图鉴选版、腾讯云三项都已停",
+      "status": "已收尾",
+      "tasks": [
+        {
+          "result": "已停：用户决定停掉教材核对",
+          "state": "processed",
+          "text": "教材核对：上册 1 处、下册 4 处，等你对纸质书"
+        },
+        {
+          "result": "已停：用户决定停掉图鉴选版",
+          "state": "processed",
+          "text": "上册分单元图鉴 sticky 版 vs 纯换位版，选一个"
+        },
+        {
+          "result": "化学 3D 项目已结束，不再跟进腾讯云账号",
+          "state": "processed",
+          "text": "腾讯云账号有没有，还没确认"
+        }
+      ]
+    },
+    {
+      "name": "AI热点",
+      "note": "每日 07:30 推送，首跑 12-08",
+      "status": "进行中",
+      "tasks": []
+    },
+    {
+      "name": "Workbuddy",
+      "note": "5 个包已过审，剩下 8 个不做了",
+      "status": "已收尾",
+      "tasks": []
+    },
+    {
+      "name": "圣诞树",
+      "note": "按瞳Iris原版已交付，等用户照片和标题",
+      "status": "等你拍板",
+      "tasks": [
+        "DSH 皮肤学哪部分，等你定"
+      ]
+    },
+    {
+      "name": "视频拆解",
+      "note": "抖音全自动下载已停，Viggle 待试",
+      "status": "卡住",
+      "tasks": []
+    },
+    {
+      "name": "山岚小镇",
+      "note": "学拆解/复刻MP4/自己私信作者/先放着，等你选",
+      "status": "等你拍板",
+      "tasks": [
+        "等你选：A 学拆解、B 复刻成 MP4、C 自己私信作者、D 先放着"
+      ]
+    }
+  ],
+  "updated_at": "2026-12-08T10:36:00+08:00",
+  "completed": [
+    {
+      "name": "Workbuddy",
+      "en": "WORKBUDDY PACKAGES",
+      "completed_at": "2026-12-04",
+      "summary": "5 个 skill 包已过审上架，收入账户已解锁；用户定性为实验，不指望赚钱。",
+      "highlights": [
+        "已过审上架：bug-bounty-hunter-cn、seo-shi-zhan-cn、diagram-design-cn、mattpocock-skills-cn、hyperframes-cn",
+        "署名统一 AZ-one（法律必须保留原作者处除外）；收入账户已解锁",
+        "剩下 8 个不做了；专家订阅包先不做"
+      ]
+    },
+    {
+      "name": "化学3D",
+      "en": "CHEMISTRY 3D",
+      "completed_at": "2026-12-08",
+      "summary": "九年级上下册图鉴已建（100 种物质 PC 版 / 手机版 / 分单元版），手势版 v2 已认可；视频号化学课先停一段时间。",
+      "highlights": [
+        "九年级上、下册图鉴已建：100 种物质，PC 版、手机版和分单元版都有",
+        "手势版 v2（捏合缩小、张掌放大）已认可",
+        "教材核对和腾讯云账号这两项用户说停了；视频号化学课先停一段时间，获客太难"
+      ]
+    }
+  ]
+}
