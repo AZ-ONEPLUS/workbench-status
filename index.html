@@ -1718,7 +1718,7 @@
             var big = !!opts.big;
             var dw = big ? 3.4 : 2.4;
             var col = new THREE.Color(line.color);
-            var deskMat  = new THREE.MeshStandardMaterial({ color: big?0x6e4f36:0x8a684c, roughness:0.55, metalness:0.05 });
+            var deskMat  = new THREE.MeshStandardMaterial({ color: big?0x8a6a44:0x8a684c, roughness:0.55, metalness:0.05 });
             var darkMat  = new THREE.MeshStandardMaterial({ color:0x22282d, roughness:0.6, metalness:0.3 });
             var chairMat = new THREE.MeshStandardMaterial({ color: big?0x4a3428:0x272d33, roughness:0.85 });
             // rug + status ring
@@ -1745,7 +1745,8 @@
               stand.position.y = 0.15; mg.add(stand);
               var frame = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.52, 0.95, 0.06, 2, 0.02), darkMat);
               frame.position.y = 0.68; frame.castShadow = true; mg.add(frame);
-              var faceMat = new THREE.MeshStandardMaterial({ color:0x000000, emissive:0xffffff, emissiveMap:monTex, map:monTex, roughness:0.4 });
+              // 屏幕用不受光照/环境反射影响的材质：低角度看也不会被环境反射洗成浅灰
+              var faceMat = new THREE.MeshBasicMaterial({ map:monTex });
               monitorFaceMats.push(faceMat);
               var face = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.85), faceMat);
               face.position.set(0, 0.68, 0.036); mg.add(face);
