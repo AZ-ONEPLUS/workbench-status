@@ -28,28 +28,7 @@
       "name": "短剧",
       "note": "用户 12-08：待改清单、Gemini 改 EP02、EP01 投流版都已停；换骨 skill 已收藏",
       "status": "进行中",
-      "tasks": [
-        {
-          "result": "已停：用户决定停掉待改清单",
-          "state": "processed",
-          "text": "待改清单：EP02 顾芸半项 + 评审新增 3 项，攒着后期统一改"
-        },
-        {
-          "result": "已停：用户决定停掉 Gemini 改 EP02",
-          "state": "processed",
-          "text": "Gemini 改 EP02 等你说继续，改完只给你审"
-        },
-        {
-          "result": "已结束：用户说不用了",
-          "state": "processed",
-          "text": "EP01 投流版：字幕留不留、结尾气声加不加，没定"
-        },
-        {
-          "result": "已完成：用户已收藏",
-          "state": "processed",
-          "text": "换骨 skill 等你评论"
-        }
-      ]
+      "tasks": []
     },
     {
       "name": "AI热点",
@@ -61,13 +40,7 @@
       "name": "圣诞树",
       "note": "按瞳Iris原版已交付，等用户照片和标题",
       "status": "等你拍板",
-      "tasks": [
-        {
-          "result": "已再解释一遍：DSH 是 DeepSeek Harness 桌面客户端，皮肤只换外观不换功能；EVA 合集 6 套，dsh-eva-skins 四套（初/二/零/八号机）一条命令装，dsh-theme-eva 只有初/二号机、开机动画是代码画的 3D 插入栓、同步率跟真实上下文用量挂钩、要自己编译。用户还在考虑，学哪部分等他再定。",
-          "state": "processed",
-          "text": "DSH 皮肤学哪部分，等你定"
-        }
-      ]
+      "tasks": []
     },
     {
       "name": "视频拆解",
@@ -88,5 +61,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-08T10:51:34+08:00"
+  "updated_at": "2026-12-08T10:55:00+08:00"
 }
