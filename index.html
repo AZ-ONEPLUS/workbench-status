@@ -49,12 +49,15 @@
       /* top bar */
       .topbar{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:2px 0 14px; }
       .back-btn{ display:inline-flex; align-items:center; gap:8px; background:var(--doing); color:#fff; border:none; border-radius:99px; padding:10px 20px; font-size:15px; font-weight:700; cursor:pointer; min-height:42px; font-family:inherit; box-shadow:0 4px 14px rgba(15,122,77,.3); text-decoration:none; }
+      .sc-row button.secondary{ background:var(--surface); color:var(--doing); border:1.5px solid var(--doing); }
       .sc-hint{ margin-top:10px; font-size:13.5px; line-height:1.6; color:var(--muted); background:var(--surface2); border-radius:10px; padding:9px 13px; }
       .sc-divider{ border-top:1px dashed var(--line); margin:18px 0 14px; }
       .shortcut h3{ margin:0 0 6px; font-size:16px; font-weight:900; }
       .shortcut h3 + p{ margin-bottom:10px; }
       .back-btn:hover{ filter:brightness(1.08); }
       .topbar .spacer{ flex:1; }
+      .desk-link{ display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px; padding:8px 16px; font-size:14px; font-weight:500; text-decoration:none; min-height:40px; }
+      .desk-link:hover{ border-color:var(--doing); color:var(--doing); }
       .back-wrap{ display:flex; flex-direction:column; gap:5px; }
       .back-cap{ font-size:12.5px; color:var(--muted); line-height:1.5; max-width:430px; }
       .toast{ display:none; background:var(--surface); border:1.5px solid var(--wait); color:var(--ink); border-radius:10px; padding:9px 14px; font-size:13.5px; line-height:1.55; width:100%; }
@@ -97,6 +100,9 @@
       .gl-tools button{ background:rgba(16,24,20,.88); color:#eef4f0; border:1px solid rgba(255,255,255,.22); border-radius:99px; padding:8px 15px; font-size:13.5px; font-weight:700; cursor:pointer; min-height:38px; font-family:inherit; }
       .gl-tools button:hover{ border-color:#3ddc84; }
       .gl-tools button[aria-pressed="true"]{ background:#0f7a4d; border-color:#0f7a4d; color:#fff; }
+      .gl-filter{ display:none; position:absolute; left:50%; top:14px; transform:translateX(-50%); background:#e8a33d; color:#1a1305; border:none; border-radius:99px; padding:8px 16px; font-size:13.5px; font-weight:700; cursor:pointer; z-index:4; font-family:inherit; box-shadow:0 2px 12px rgba(0,0,0,.35); white-space:nowrap; }
+      .gl-filter.on{ display:block; }
+      .gl-filter:hover{ filter:brightness(1.08); }
       .gl-error{ display:none; position:absolute; inset:0; align-items:center; justify-content:center; text-align:center; padding:24px; color:#eef4f0; font-size:15px; line-height:1.7; background:#131a17; z-index:5; }
       .gl-error.on{ display:flex; }
       .gl-loading{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#cfe0d6; font-size:15px; font-weight:700; letter-spacing:.05em; background:#0d1210; z-index:2; }
@@ -208,17 +214,6 @@
       .t-send:disabled, .t-confirm:disabled{ opacity:.6; cursor:wait; }
       .t-fold{ border:1.5px solid var(--line); background:transparent; color:var(--muted); border-radius:99px; padding:7px 16px; font-size:13.5px; font-weight:700; cursor:pointer; min-height:38px; font-family:inherit; }
       .t-error{ color:var(--stuck); font-size:13.5px; font-weight:700; }
-      /* 按项目发消息：消息记录 + 发消息框（详情面板里） */
-      .lp-msgs{ display:grid; gap:8px; margin-top:2px; }
-      .msg-row{ display:flex; flex-direction:column; max-width:88%; padding:9px 12px; border-radius:12px; font-size:14.5px; line-height:1.6; overflow-wrap:anywhere; }
-      .msg-row.user{ margin-left:auto; background:var(--doing); color:#fff; border-bottom-right-radius:4px; }
-      .msg-row.muse{ margin-right:auto; background:var(--surface2); border:1px solid var(--line); border-bottom-left-radius:4px; }
-      .msg-row .msg-time{ font-size:11.5px; opacity:.75; margin-top:4px; }
-      .msg-empty{ font-size:13.5px; color:var(--muted); margin:0; }
-      .msg-box{ display:grid; gap:8px; margin-top:12px; }
-      .msg-box textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; font:inherit; font-size:14.5px; line-height:1.55; background:var(--surface); color:var(--ink); resize:vertical; min-height:46px; }
-      .msg-box textarea:focus{ border-color:var(--doing); outline:2px solid var(--doing-bg); }
-      .msg-sent{ color:var(--doing); font-size:13.5px; font-weight:700; }
       .t-state{ margin:9px 0 2px 28px; font-size:13.5px; font-weight:700; }
       .t-state.submitted{ color:var(--wait); }
       .t-state.confirmed{ color:var(--doing); }
@@ -241,6 +236,18 @@
       .decide ol{ margin:0; padding-left:20px; font-size:14.5px; line-height:1.9; }
       .decide ol b{ color:var(--wait); }
       .empty{ display:none; color:var(--muted); font-size:14.5px; padding:18px 0 4px; }
+      /* shortcut */
+      .shortcut{ margin-top:38px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px; scroll-margin-top:16px; }
+      .shortcut h2{ margin:0 0 6px; font-size:19px; font-weight:900; }
+      .shortcut p{ margin:0 0 12px; color:var(--muted); font-size:14px; line-height:1.65; }
+      .shortcut ol{ margin:0 0 14px; padding-left:20px; font-size:14.5px; line-height:1.9; }
+      .sc-row{ display:flex; flex-wrap:wrap; gap:10px; }
+      .sc-row input{ flex:1; min-width:220px; border:1.5px solid var(--line); border-radius:10px; padding:10px 14px; font-size:14.5px; font-family:inherit; background:var(--surface); color:var(--ink); min-height:42px; }
+      .sc-row button{ background:var(--doing); color:#fff; border:none; border-radius:10px; padding:10px 20px; font-size:14.5px; font-weight:700; cursor:pointer; min-height:42px; font-family:inherit; }
+      .sc-row button:hover{ filter:brightness(1.08); }
+      .sc-msg{ display:none; margin-top:10px; font-size:13.5px; color:var(--doing); font-weight:700; }
+      .sc-msg.on{ display:block; }
+      .sc-msg.err{ color:var(--stuck); }
       .foot{ margin-top:36px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:13px; line-height:1.8; }
       /* TV */
       html[data-hatch-target="tv"] .wrap{ max-width:1560px; }
@@ -313,6 +320,7 @@
             <div class="back-cap">点它在新标签页打开 Muse 对话入口（muse.ai），在对话列表里点开和乖乖的对话。从桌面文件打开也能用，不靠返回上一页。</div>
           </div>
           <span class="spacer"></span>
+          <a class="desk-link" href="#shortcut">放到电脑桌面 ↓</a>
           <div class="toast" id="backToast">已在新标签页打开 Muse（muse.ai）。在对话列表里点开和乖乖的对话就能继续聊；如果新标签页没弹出来，直接在浏览器地址栏输入 muse.ai 也一样。</div>
         </div>
 
@@ -321,6 +329,7 @@
           <div class="gl-box" id="glBox">
             <div class="gl-tag"><span class="live-dot" aria-hidden="true"></span>3D 办公室 · 全线总览</div>
             <div class="gl-clock mono"><span id="clockDate">—</span>　<b id="clockTime">--:--:--</b></div>
+            <button class="gl-filter" id="glFilterBadge" type="button"></button>
             <div class="gl-hint">拖动旋转 · 滚轮 / 双指缩放 · 右键拖动平移<br />点任意一个工位，就能看到这条线的待办清单和进度，面板里也能回到乖乖对话。</div>
             <div class="gl-tools">
               <button id="xrayBtn" type="button" aria-pressed="false">透视楼体</button>
@@ -530,6 +539,17 @@
           </div>
         </section>
 
+        <!-- 桌面快捷方式 -->
+        <section class="shortcut" id="shortcut">
+          <h2>把工作台放到电脑桌面</h2>
+          <p>工作台本身就是桌面上那份文件，双击就能打开。这里只留一个回对话的图标：下载「回到乖乖对话.url」拖到电脑桌面，双击就在新标签页打开 Muse 对话入口（https://muse.ai），在对话列表里点开和乖乖的对话。</p>
+          <div class="sc-row">
+            <input id="chatUrl" type="url" value="https://muse.ai" readonly aria-label="Muse 对话入口链接" />
+            <button id="chatBtn" class="secondary" type="button">下载「回到乖乖对话.url」</button>
+          </div>
+          <div class="sc-msg" id="chatMsg"></div>
+        </section>
+
         <div class="line-panel-backdrop" id="linePanelBackdrop"></div>
         <section class="line-panel" id="linePanel" role="dialog" aria-modal="true" aria-labelledby="lpName" hidden>
           <div class="lp-top">
@@ -541,16 +561,6 @@
           <p class="lp-progress" id="lpProgress"></p>
           <h3 id="lpTasksTitle">待办清单</h3>
           <div id="lpTasks"></div>
-          <h3 id="lpMsgTitle">给乖乖发消息</h3>
-          <div class="lp-msgs" id="lpMsgs"></div>
-          <div class="msg-box" id="lpMsgBox">
-            <textarea id="lpMsgInput" rows="2" placeholder="在这条线里给乖乖发消息，不用回主对话…" aria-label="给乖乖发消息"></textarea>
-            <div class="t-answer-row">
-              <button id="lpMsgSend" type="button" class="t-send">发送</button>
-              <span class="t-error" id="lpMsgErr" hidden></span>
-              <span class="msg-sent" id="lpMsgSent" hidden>✓ 已发送，等乖乖回复</span>
-            </div>
-          </div>
           <div class="lp-actions">
             <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">回到乖乖对话 ↗</a>
             <button id="lpClose2" type="button">关掉，继续看楼</button>
@@ -611,6 +621,28 @@
             if(window.WB3D && window.WB3D.setFilter) window.WB3D.setFilter(f);
           });
         });
+      })();
+
+      // 桌面快捷方式：只留「回到乖乖对话.url」，固定指向 https://muse.ai，不用填任何地址
+      (function(){
+        var chatBtn=document.getElementById('chatBtn'), chatMsg=document.getElementById('chatMsg');
+        var CHAT_URL='https://muse.ai';
+        function downloadUrlFile(filename, url, msgEl, doneText){
+          var content='[InternetShortcut]\r\nURL='+url+'\r\nIconIndex=0\r\n';
+          var blob=new Blob([content],{type:'text/plain'});
+          var a=document.createElement('a');
+          a.href=URL.createObjectURL(blob);
+          a.download=filename;
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+          if(msgEl){ msgEl.textContent=doneText; msgEl.classList.remove('err'); msgEl.classList.add('on'); }
+        }
+        if(chatBtn){
+          chatBtn.addEventListener('click',function(){
+            if(chatMsg){ chatMsg.classList.remove('on','err'); chatMsg.textContent=''; }
+            downloadUrlFile('回到乖乖对话.url', CHAT_URL, chatMsg, '已下载「回到乖乖对话.url」，把它拖到电脑桌面，双击就打开 Muse 对话列表，点开和乖乖的对话。');
+          });
+        }
       })();
 
       // 巡视：相机沿 一楼工位 → 大屏 → 二楼 → 三楼 移动（无 WebGL 时退回滚动定位）
@@ -733,24 +765,6 @@
           });
           return out; // 写了空数组 = 这条线暂无待办，照实显示
         }
-        // messages 数组：{from:'user'|'muse', text, time}，没写就返回 null，页面当空处理
-        function normMessages(raw){
-          if(!Array.isArray(raw)) return null;
-          var out=[];
-          raw.forEach(function(m){
-            if(!m || typeof m!=='object') return;
-            var text=pickStr(m, ['text','content','message']);
-            if(!text) return;
-            var from=String(m.from||m.role||m.sender||'').trim().toLowerCase();
-            out.push({
-              from:(from==='muse'||from==='assistant'||from==='乖乖')?'muse':'user',
-              text:text,
-              time:pickStr(m, ['time','at','created_at','createdAt','timestamp'])||'',
-              cid:pickStr(m, ['cid','client_id','clientId'])||''
-            });
-          });
-          return out;
-        }
         // 把各种写法的 JSON 统一成 { canonicalKey: {status,label,headline,next,items,tasks,progress} }
         function normalize(json){
           var out = {};
@@ -782,7 +796,7 @@
             var named = { name: NAMES[key] || displayName, en: (entry && typeof entry==='object') ? pickStr(entry, ['en','english']) : null };
             if(typeof entry==='string'){
               var st = normStatus(entry);
-              out[key] = { status: st, label: st ? null : entry, headline:null, next:null, items:null, tasks:null, messages:null, progress:null, name:named.name, en:named.en, stage:null };
+              out[key] = { status: st, label: st ? null : entry, headline:null, next:null, items:null, tasks:null, progress:null, name:named.name, en:named.en, stage:null };
               return;
             }
             if(typeof entry!=='object') return;
@@ -797,7 +811,6 @@
               next: pickStr(entry, ['next','nextStep','note','remark']),
               items: Array.isArray(entry.items) ? entry.items.filter(function(x){return typeof x==='string' && x.trim();}) : (Array.isArray(entry.bullets) ? entry.bullets.filter(function(x){return typeof x==='string' && x.trim();}) : null),
               tasks: normTasks(entry.tasks != null ? entry.tasks : (entry.todos != null ? entry.todos : (entry.todo != null ? entry.todo : entry.taskList))),
-              messages: normMessages(entry.messages),
               progress: (typeof entry.progress==='number' || (typeof entry.progress==='string' && entry.progress.trim())) ? entry.progress : null,
               name: named.name,
               en: named.en
@@ -957,116 +970,6 @@
             if(timer) clearTimeout(timer); return res;
           }, function(err){
             if(timer) clearTimeout(timer); throw err;
-          });
-        }
-        // ===== 按项目发消息：详情面板里发消息 + 消息记录 =====
-        var cardMsgData={};     // cardId -> 最近一次的 messages（status.json 里该线的 messages 数组）
-        var cardMsgSig={};      // cardId -> 上次渲染的消息签名，没变化时轮询不重绘
-        var msgDrafts={};       // 线名 -> {text, errorMsg, sent}，轮询重绘时不丢正在写的消息
-        var msgSending={};      // 线名 -> true，正在发送时禁用按钮
-        function msgKey(line){ return 'wb-msg-sent:'+line; }
-        function getLocalSent(line){
-          try{
-            var raw=window.localStorage.getItem(msgKey(line));
-            var arr=raw?JSON.parse(raw):[];
-            return Array.isArray(arr)?arr:[];
-          }catch(e){ return []; }
-        }
-        function addLocalSent(line, text, cid){
-          try{
-            var arr=getLocalSent(line);
-            arr.push({ text:text, at:Date.now(), cid:cid });
-            if(arr.length>50) arr=arr.slice(-50);
-            window.localStorage.setItem(msgKey(line), JSON.stringify(arr));
-          }catch(e){}
-        }
-        function fmtMsgTime(t){
-          var d=(t instanceof Date)?t:new Date(t);
-          if(isNaN(d.getTime())) return '';
-          var p=function(x){return String(x).padStart(2,'0');};
-          return (d.getMonth()+1)+'月'+d.getDate()+'日 '+p(d.getHours())+':'+p(d.getMinutes());
-        }
-        // status.json 的消息 + 本地已发送但还没进 status.json 的消息合并去重
-        function mergedMsgs(line, serverMsgs){
-          var out=(serverMsgs||[]).slice();
-          var sent=getLocalSent(line);
-          sent.forEach(function(s){
-            var dup=out.some(function(m){
-              if(m && m.cid && s.cid && m.cid===s.cid) return true;
-              if(m && m.from==='user' && m.text===s.text && m.time){
-                var mt=new Date(m.time).getTime();
-                return !isNaN(mt) && mt>=s.at && mt<=s.at+10*60*1000;
-              }
-              return false;
-            });
-            if(!dup) out.push({ from:'user', text:s.text, time:new Date(s.at).toISOString(), cid:s.cid, local:true });
-          });
-          return out;
-        }
-        function renderPanelMsgs(card){
-          var host=document.getElementById('lpMsgs');
-          if(!host || !card) return;
-          var line=lineNameForCard(card);
-          var msgs=mergedMsgs(line, cardMsgData[card.id] || []);
-          var sig=line+'|'+JSON.stringify(msgs.map(function(m){ return [m.from, m.text, m.time||'']; }));
-          if(cardMsgSig[card.id]===sig && host.querySelector('.msg-row, .msg-empty')) return;
-          cardMsgSig[card.id]=sig;
-          host.innerHTML='';
-          if(!msgs.length){
-            var em=document.createElement('p'); em.className='msg-empty';
-            em.textContent='还没有消息，在下面发一条吧。';
-            host.appendChild(em);
-          } else {
-            msgs.forEach(function(m){
-              var row=document.createElement('div');
-              row.className='msg-row '+(m.from==='muse'?'muse':'user');
-              var tx=document.createElement('span'); tx.textContent=m.text||'';
-              row.appendChild(tx);
-              var tm=document.createElement('span'); tm.className='msg-time';
-              tm.textContent=(m.from==='muse'?'乖乖':'你')+' · '+fmtMsgTime(m.time);
-              row.appendChild(tm);
-              host.appendChild(row);
-            });
-            // 乖乖回了就不再显示“已发送，等乖乖回复”
-            if(msgs[msgs.length-1].from==='muse' && msgDrafts[line]) msgDrafts[line].sent=false;
-          }
-        }
-        function refreshMsgBox(card){
-          var line=lineNameForCard(card);
-          var d=msgDrafts[line] || { text:'', errorMsg:'', sent:false };
-          var ta=document.getElementById('lpMsgInput');
-          if(ta && document.activeElement!==ta) ta.value=d.text;
-          var err=document.getElementById('lpMsgErr');
-          if(err){ err.hidden=!d.errorMsg; err.textContent=d.errorMsg||''; }
-          var sent=document.getElementById('lpMsgSent');
-          if(sent) sent.hidden=!d.sent;
-          var btn=document.getElementById('lpMsgSend');
-          if(btn){ btn.disabled=!!msgSending[line]; btn.textContent=msgSending[line]?'发送中…':(d.errorMsg==='没发出去，点重试'?'重试':'发送'); }
-        }
-        function sendPanelMsg(card){
-          var line=lineNameForCard(card);
-          var ta=document.getElementById('lpMsgInput');
-          var text=ta?ta.value.trim():'';
-          if(!text){
-            msgDrafts[line]={ text:ta?ta.value:'', errorMsg:'先写一句再发送', sent:false };
-            refreshMsgBox(card); if(ta) ta.focus(); return;
-          }
-          msgSending[line]=true;
-          msgDrafts[line]={ text:text, errorMsg:'', sent:false };
-          refreshMsgBox(card);
-          var cid='c'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
-          postReply({ line:line, type:'message', text:text, cid:cid }).then(function(){
-            msgSending[line]=false;
-            addLocalSent(line, text, cid);
-            msgDrafts[line]={ text:'', errorMsg:'', sent:true };
-            if(ta) ta.value='';
-            cardMsgSig[card.id]=null; // 强制重绘消息记录，立刻看到刚发的
-            renderPanelMsgs(card);
-            refreshMsgBox(card);
-          }).catch(function(){
-            msgSending[line]=false;
-            msgDrafts[line]={ text:text, errorMsg:'没发出去，点重试', sent:false };
-            refreshMsgBox(card); if(ta) ta.focus();
           });
         }
         // 这条待办现在该显示什么状态：后台 state 优先，本地已提交/已确认兜底
@@ -1281,7 +1184,7 @@
             (card.getAttribute('data-progress')||'')+'|'+JSON.stringify(tasks0.map(function(t){
               var d=taskDrafts[taskKey(line0, t.text)];
               return [t.text, !!t.done, t.state||'pending', t.result||'', effectiveState(line0, t), d?d.option:''];
-            }))+'|msg:'+JSON.stringify((cardMsgData[card.id]||[]).map(function(m){ return [m.from,m.text,m.time||'',m.cid||'']; }));
+            }));
           if(!force && panelSig===sig) return;
           panelSig=sig;
           document.getElementById('lpName').textContent=cardName(card);
@@ -1315,15 +1218,6 @@
             host.appendChild(em);
           }
           restoreFocus(host, cap);
-          // 消息记录 + 发消息框：归档卡片不显示（已结束的项目不发消息）
-          var isArch=card.classList.contains('archive-card');
-          var msgTitle=document.getElementById('lpMsgTitle');
-          var msgHost=document.getElementById('lpMsgs');
-          var msgBox=document.getElementById('lpMsgBox');
-          if(msgTitle) msgTitle.style.display=isArch?'none':'';
-          if(msgHost) msgHost.style.display=isArch?'none':'';
-          if(msgBox) msgBox.style.display=isArch?'none':'';
-          if(!isArch){ renderPanelMsgs(card); refreshMsgBox(card); }
         }
         function openLinePanel(cardId){
           var card=cardId?document.getElementById(cardId):null;
@@ -1344,20 +1238,6 @@
         document.getElementById('lpClose2').addEventListener('click', closeLinePanel);
         document.getElementById('linePanelBackdrop').addEventListener('click', closeLinePanel);
         document.addEventListener('keydown', function(e){ if(e.key==='Escape' && openCardId) closeLinePanel(); });
-        document.getElementById('lpMsgSend').addEventListener('click', function(){
-          var card=openCardId?document.getElementById(openCardId):null;
-          if(card) sendPanelMsg(card);
-        });
-        document.getElementById('lpMsgInput').addEventListener('input', function(){
-          var card=openCardId?document.getElementById(openCardId):null;
-          if(!card) return;
-          var line=lineNameForCard(card);
-          var cur=msgDrafts[line]||{ text:'', errorMsg:'', sent:false };
-          cur.text=this.value; cur.sent=false;
-          if(cur.errorMsg==='先写一句再发送') cur.errorMsg='';
-          msgDrafts[line]=cur;
-          refreshMsgBox(card);
-        });
         // 每张卡片加「看待办与进度」按钮（动态新卡建好后也会补上）
         function ensureOpenBtn(card){
           if(!card || card.querySelector('.open-line-btn')) return;
@@ -1416,7 +1296,6 @@
           }
           if(card && info){
             if(info.tasks!=null) renderTasks(card, info.tasks);
-            if(info.messages!=null) cardMsgData[card.id]=info.messages;
             if(info.progress!=null) card.setAttribute('data-progress', typeof info.progress==='number' ? info.progress+'%' : String(info.progress));
             ensureOpenBtn(card);
             if(openCardId && card.id===openCardId) fillPanel(card); // 面板开着时，轮询更新自动刷新
@@ -1761,6 +1640,18 @@
           var W=18, D=11, FH=3.6;
           var renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
+          // 显卡上下文丢失（驱动重置、GPU 压力大时可能发生）：默认不处理会静默冻住画面。
+          // preventDefault 才能让浏览器随后触发 restored 自动恢复；丢失期间给用户一个提示，别让人以为楼没了。
+          renderer.domElement.addEventListener('webglcontextlost', function(e){
+            e.preventDefault();
+            var lv=document.getElementById('glLoading');
+            if(lv){ lv.classList.remove('off'); var d=lv.querySelector('div'); if(d) d.innerHTML='<span class="live-dot" aria-hidden="true"></span>3D 显卡上下文丢失，正在恢复…'; }
+          });
+          renderer.domElement.addEventListener('webglcontextrestored', function(){
+            var lv=document.getElementById('glLoading');
+            if(lv){ lv.classList.add('off'); var d=lv.querySelector('div'); if(d) d.innerHTML='<span class="live-dot" aria-hidden="true"></span>3D 办公室搭建中…'; }
+            try{ renderer.render(scene, camera); }catch(err){}
+          });
           renderer.shadowMap.enabled = true;
           renderer.shadowMap.type = THREE.PCFShadowMap;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1961,7 +1852,7 @@
               if(o.material){
                 var ms = Array.isArray(o.material) ? o.material : [o.material];
                 ms.forEach(function(m){
-                  if(mats.indexOf(m) === -1){ m.userData.o0 = (m.opacity===undefined?1:m.opacity); m.userData.t0 = !!m.transparent; mats.push(m); }
+                  if(mats.indexOf(m) === -1){ m.userData.o0 = (m.opacity===undefined?1:m.opacity); m.userData.t0 = !!m.transparent; m.userData.d0 = (m.depthWrite===undefined?true:m.depthWrite); mats.push(m); }
                 });
               }
             });
@@ -2167,6 +2058,13 @@
           };
           document.getElementById('resetCam').addEventListener('click', function(){ WB.flyTo('home'); });
 
+          // 筛选提示条：点一下回到「全部」，3D 工位全部恢复
+          var glFilterBadge = document.getElementById('glFilterBadge');
+          if(glFilterBadge) glFilterBadge.addEventListener('click', function(){
+            var all = document.querySelector('.chip[data-filter="all"]');
+            if(all) all.click();
+          });
+
           // x-ray toggle
           var xrayBtn = document.getElementById('xrayBtn'), xray = false;
           xrayBtn.addEventListener('click', function(){
@@ -2180,17 +2078,27 @@
             });
           });
 
-          // filter dimming
+          // filter dimming：被筛掉的工位只变暗、不消失（0.4 仍清晰可见），并在 3D 顶部亮出筛选提示，点一下恢复全部
           WB.setFilter = function(f){
             WB.stations.forEach(function(st){
               var match = (f === 'all' || st.status === f);
-              var k = match ? 1 : 0.13;
+              var k = match ? 1 : 0.4;
               st.mats.forEach(function(m){
                 m.opacity = m.userData.o0 * k;
                 m.transparent = k < 1 ? true : m.userData.t0;
-                m.depthWrite = k < 1 ? false : true;
+                m.depthWrite = k < 1 ? false : (m.userData.d0 !== undefined ? m.userData.d0 : true);
               });
             });
+            var badge = document.getElementById('glFilterBadge');
+            if(badge){
+              if(f && f !== 'all'){
+                var lbl = { doing:'正在干', wait:'等你拍板', stuck:'卡住', done:'已收尾' }[f] || f;
+                badge.textContent = '正在筛选：' + lbl + ' · 点我恢复全部';
+                badge.classList.add('on');
+              } else {
+                badge.classList.remove('on');
+              }
+            }
           };
 
           // click a workstation -> 打开这条线的待办与进度面板（面板里有回对话按钮）
