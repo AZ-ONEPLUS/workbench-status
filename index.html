@@ -2007,7 +2007,10 @@
             st.sprite.material.needsUpdate = true;
             if(oldLabel) oldLabel.dispose();
             var newMon = monitorTexture(st.line);
-            st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.emissiveMap=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); });
+            // 注意：显示器面是 MeshBasicMaterial（无光照），不要给它设 emissiveMap——three.js 会按 USE_EMISSIVEMAP 编译程序，
+            // 但 Basic 材质的 fragment shader 不输出 emissive，emissiveMap 采样器会被编译器优化掉，refreshUniformsCommon 再写
+            // uniforms.emissiveMap.value 就会抛错、整帧中断，后面的工位全画不出来（只剩圣诞树线）。
+            st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); });
           };
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
           WB.hitMeshes = [];
@@ -2098,7 +2101,8 @@
                 st.sprite.material.map=labelTexture(st.line); st.sprite.material.needsUpdate=true;
                 if(oldLabel) oldLabel.dispose();
                 var newMon=monitorTexture(st.line);
-                st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.emissiveMap=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); });
+                // 同上：显示器面是 MeshBasicMaterial，不要设 emissiveMap，否则渲染抛错、整帧中断
+                st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); });
                 WB.completedKeys[it.key]=st.rec;
               } else {
                 placeStation(it.key, line, 'archived', null);
