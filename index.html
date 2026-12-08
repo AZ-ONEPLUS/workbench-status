@@ -137,6 +137,10 @@
       .floor-line{ position:absolute; left:20px; top:130px; bottom:-24px; width:2px; background:var(--line); }
       .floor-body h2{ margin:2px 0 4px; font-size:21px; font-weight:900; }
       .floor-body .sub{ color:var(--muted); font-size:14px; margin:0 0 14px; line-height:1.6; }
+      /* 已完成项目归档 */
+      #archiveDetails summary{ cursor:pointer; color:var(--muted); font-size:14px; font-weight:700; margin:2px 0 12px; list-style-position:inside; }
+      #archiveDetails summary:hover{ color:var(--ink); }
+      .archive-card{ opacity:.94; }
       .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:10px; }
       .card.hidden{ display:none; }
@@ -519,6 +523,41 @@
           </div>
         </section>
 
+        <!-- 已完成项目 · 归档：status.json 顶层 completed 数组驱动，默认收起 -->
+        <section class="floor archive" id="archiveFloor">
+          <div class="floor-rail"><div class="floor-no mono">✓</div><div class="floor-name">归档</div><div class="floor-line"></div></div>
+          <div class="floor-body">
+            <h2>已完成项目 · 归档</h2>
+            <p class="sub">已经结束的项目都收在这里：每条有完成时间和一句话总结，以后想溯源干过什么，直接来这层翻。</p>
+            <details id="archiveDetails">
+              <summary><span id="archiveCount">2 个已完成项目，点击展开</span></summary>
+              <div class="cards" id="archiveCards">
+                <article class="card archive-card">
+                  <div class="card-top"><div><h3>Workbuddy 线</h3><div class="en mono">WORKBUDDY PACKAGES</div></div><span class="pill s-done">已完成</span></div>
+                  <p class="headline">5 个 skill 包已过审上架，收入账户已解锁；用户定性为实验，不指望赚钱。</p>
+                  <ul>
+                    <li>已过审上架：bug-bounty-hunter-cn、seo-shi-zhan-cn、diagram-design-cn、mattpocock-skills-cn、hyperframes-cn</li>
+                    <li>署名统一 AZ-one（法律必须保留原作者处除外）；收入账户已解锁</li>
+                    <li>剩下 8 个不做了；专家订阅包先不做</li>
+                  </ul>
+                  <div class="next"><b>完成时间：</b>2026-12-04</div>
+                </article>
+                <article class="card archive-card">
+                  <div class="card-top"><div><h3>化学 3D 线</h3><div class="en mono">CHEMISTRY 3D</div></div><span class="pill s-done">已完成</span></div>
+                  <p class="headline">九年级上下册图鉴已建（100 种物质 PC 版 / 手机版 / 分单元版），手势版 v2 已认可；视频号化学课先停一段时间。</p>
+                  <ul>
+                    <li>九年级上、下册图鉴已建：100 种物质，PC 版、手机版和分单元版都有</li>
+                    <li>手势版 v2（捏合缩小、张掌放大）已认可</li>
+                    <li>教材核对和腾讯云账号这两项用户说停了；视频号化学课先停一段时间，获客太难</li>
+                  </ul>
+                  <div class="next"><b>完成时间：</b>2026-12-08</div>
+                </article>
+              </div>
+              <p class="empty" id="archiveEmpty" hidden>还没有已完成的项目。</p>
+            </details>
+          </div>
+        </section>
+
         <!-- 桌面快捷方式 -->
         <section class="shortcut" id="shortcut">
           <h2>把工作台放到电脑桌面</h2>
@@ -737,7 +776,7 @@
         function normalize(json){
           var out = {};
           var src = null;
-          if(!json || typeof json!=='object') return { lines:out, updated:null, recent:null };
+          if(!json || typeof json!=='object') return { lines:out, completed:null, updated:null, recent:null };
           if(Array.isArray(json.lines)) src = json.lines;
           else if(json.lines && typeof json.lines==='object') src = json.lines;
           else if(Array.isArray(json.items)) src = json.items;
@@ -791,8 +830,28 @@
               addEntry(k, src[k]);
             });
           }
+          // 顶层 completed 数组：已完成项目归档 [{name, en, completed_at, summary, highlights[]}]
+          var completed = null;
+          if(Array.isArray(json.completed)){
+            completed = json.completed.map(function(e){
+              if(typeof e==='string') return { name:e, en:'', completed_at:'', summary:'', highlights:[] };
+              if(e && typeof e==='object'){
+                var hl = Array.isArray(e.highlights) ? e.highlights.filter(function(x){return typeof x==='string' && x.trim();})
+                  : (Array.isArray(e.items) ? e.items.filter(function(x){return typeof x==='string' && x.trim();}) : []);
+                return {
+                  name: pickStr(e, ['name','lineName','displayName']) || '',
+                  en: pickStr(e, ['en','english']) || '',
+                  completed_at: pickStr(e, ['completed_at','completedAt','date','finished_at','finishedAt']) || '',
+                  summary: pickStr(e, ['summary','headline','title','desc','description']) || '',
+                  highlights: hl
+                };
+              }
+              return null;
+            }).filter(function(x){ return x && x.name; });
+          }
           return {
             lines: out,
+            completed: completed,
             updated: pickStr(json, ['updated','updated_at','updatedAt','lastUpdated','last_updated','time']),
             recent: pickStr(json, ['recent','latest'])
           };
@@ -1293,8 +1352,53 @@
           }
           return counts;
         }
+        // 已完成项目归档：按 status.json 的 completed 数组重绘归档卡片；没写 completed 就保留页面自带快照
+        function renderArchive(items){
+          var host=document.getElementById('archiveCards');
+          var empty=document.getElementById('archiveEmpty');
+          var count=document.getElementById('archiveCount');
+          if(!host) return;
+          if(!items || !items.length){
+            host.innerHTML='';
+            if(empty) empty.hidden=false;
+            if(count) count.textContent='还没有已完成的项目，点击展开';
+            return;
+          }
+          if(empty) empty.hidden=true;
+          if(count) count.textContent=items.length+' 个已完成项目，点击展开';
+          host.innerHTML='';
+          items.forEach(function(it){
+            var card=document.createElement('article');
+            card.className='card archive-card';
+            var top=document.createElement('div'); top.className='card-top';
+            var left=document.createElement('div');
+            var h=document.createElement('h3'); h.textContent=it.name||'已完成项目';
+            var enEl=document.createElement('div'); enEl.className='en mono'; enEl.textContent=(it.en||'').toUpperCase();
+            left.appendChild(h); left.appendChild(enEl);
+            var pill=document.createElement('span'); pill.className='pill s-done'; pill.textContent='已完成';
+            top.appendChild(left); top.appendChild(pill);
+            card.appendChild(top);
+            if(it.summary){
+              var head=document.createElement('p'); head.className='headline'; head.textContent=it.summary;
+              card.appendChild(head);
+            }
+            if(it.highlights && it.highlights.length){
+              var ul=document.createElement('ul');
+              it.highlights.forEach(function(s){ var li=document.createElement('li'); li.textContent=s; ul.appendChild(li); });
+              card.appendChild(ul);
+            }
+            if(it.completed_at){
+              var nx=document.createElement('div'); nx.className='next';
+              var b=document.createElement('b'); b.textContent='完成时间：';
+              nx.appendChild(b); nx.appendChild(document.createTextNode(it.completed_at));
+              card.appendChild(nx);
+            }
+            host.appendChild(card);
+          });
+        }
         function applyData(norm, fetchedAt){
           Object.keys(norm.lines).forEach(function(k){ applyLine(k, norm.lines[k]); });
+          if(norm.completed) renderArchive(norm.completed);
           if(norm.recent){
             window.WBLiveRecent='最近节点：'+norm.recent;
             var sr=document.getElementById('stripRecent');
