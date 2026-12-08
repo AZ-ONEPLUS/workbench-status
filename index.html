@@ -283,10 +283,9 @@
         .gl-hint{ display:none; }
         .gl-clock{ top:auto; bottom:14px; left:14px; right:auto; }
         .back-wrap{ width:100%; }
-        .back-cap{ display:none; }
         .back-btn{ width:100%; justify-content:center; }
-        .hero .gl-tag{ top:80px; }
-        .hero .gl-clock{ top:118px; bottom:auto; left:14px; right:auto; }
+        .hero .gl-tag{ top:172px; }
+        .hero .gl-clock{ top:214px; bottom:auto; left:14px; right:auto; }
         .hero-scroll{ bottom:64px; }
       }
     </style>
@@ -1547,6 +1546,12 @@
           });
         }
         function applyData(norm, fetchedAt){
+          // 先处理归档：已结束的线先挪到 4F，腾出前排工位槽位，新线进来才能落到前排而不是后排
+          // （找朋友就是这么被挤到一楼后排、藏在圣诞树工位后面的：视频拆解归档前占着前排槽位）
+          if(norm.completed){
+            renderArchive(norm.completed);
+            if(window.WB3D && window.WB3D.setCompleted) window.WB3D.setCompleted(norm.completed);
+          }
           Object.keys(norm.lines).forEach(function(k){ applyLine(k, norm.lines[k]); });
           // 已结束的线不在 lines 里了：把对应的快照卡片从主列表撤下（归档卡片没有 data-status，不受影响）
           if(Object.keys(norm.lines).length){
@@ -1554,10 +1559,6 @@
               var k = c.id ? c.id.replace(/^card-/, '') : '';
               if(k && !norm.lines[k]) c.remove();
             });
-          }
-          if(norm.completed){
-            renderArchive(norm.completed);
-            if(window.WB3D && window.WB3D.setCompleted) window.WB3D.setCompleted(norm.completed);
           }
           if(norm.recent){
             window.WBLiveRecent='最近节点：'+norm.recent;
@@ -2162,25 +2163,6 @@
             if(o.material && o.material.isMeshStandardMaterial) o.material.envMapIntensity = 0.5;
           });
 
-          // 窄屏自适应：楼体投影半宽约 13.5，竖屏时相机要拉远，整栋楼才放得下
-          var HOME_TGT = new THREE.Vector3(0, 7.5, 0);
-          var FIT_HALF_W = 15;
-          function fitDistance(){
-            var tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-            var tanH = tanV * camera.aspect;
-            if(!(tanH > 0)) return 0;
-            return FIT_HALF_W / tanH;
-          }
-          function applyFit(){
-            var need = fitDistance();
-            if(!(need > 0)) return;
-            if(controls.target.distanceTo(HOME_TGT) > 1.5) return; // 楼层特写不拉远
-            if(need > controls.maxDistance) controls.maxDistance = need;
-            var dir = camera.position.clone().sub(controls.target);
-            var cur = dir.length();
-            if(cur < need){ dir.setLength(need); camera.position.copy(controls.target).add(dir); }
-          }
-
           // ---- camera poses & patrol ----
           var POSES = {
             home:   { p:[18, 17, 25],     t:[0, 7.5, 0] },
@@ -2194,22 +2176,15 @@
           WB.flyTo = function(name){
             var pose = POSES[name]; if(!pose) return;
             controls.autoRotate = false;
-            var tp = new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2]);
-            var tt = new THREE.Vector3(pose.t[0], pose.t[1], pose.t[2]);
-            if(name === 'home'){
-              var _need = fitDistance();
-              var _dir = tp.clone().sub(tt);
-              if(_need > 0 && _dir.length() < _need){ _dir.setLength(_need); tp.copy(tt).add(_dir); }
-            }
             if(reduced){
-              camera.position.copy(tp);
-              controls.target.copy(tt);
+              camera.position.set(pose.p[0], pose.p[1], pose.p[2]);
+              controls.target.set(pose.t[0], pose.t[1], pose.t[2]);
               WB.fly = null; return;
             }
             WB.fly = {
               start: performance.now(), dur: 1750,
-              fp: camera.position.clone(), tp: tp,
-              ft: controls.target.clone(), tt: tt
+              fp: camera.position.clone(), tp: new THREE.Vector3(pose.p[0], pose.p[1], pose.p[2]),
+              ft: controls.target.clone(), tt: new THREE.Vector3(pose.t[0], pose.t[1], pose.t[2])
             };
           };
           document.getElementById('resetCam').addEventListener('click', function(){ WB.flyTo('home'); });
@@ -2284,7 +2259,7 @@
             var w = box.clientWidth, h = box.clientHeight;
             if(!w || !h) return;
             renderer.setSize(w, h, false);
-            camera.aspect = w / h; camera.updateProjectionMatrix(); applyFit();
+            camera.aspect = w / h; camera.updateProjectionMatrix();
           }
           resize();
           if(window.ResizeObserver) new ResizeObserver(resize).observe(box);
