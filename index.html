@@ -1657,7 +1657,7 @@
           controls.target.set(0, 7.5, 0);
           controls.enableDamping = true; controls.dampingFactor = 0.06;
           controls.minDistance = 7; controls.maxDistance = 60;
-          controls.maxPolarAngle = Math.PI * 0.55;
+          controls.maxPolarAngle = Math.PI * 0.5; // 不许转到水平面以下：从下往上看时楼板会挡住各层工位
           var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           controls.autoRotate = !reduced; controls.autoRotateSpeed = -0.55;
           renderer.domElement.addEventListener('pointerdown', function(){ controls.autoRotate=false; WB.fly=null; });
@@ -1872,14 +1872,15 @@
           WB.hitMeshes = [];
           var F1 = 0.36, F2 = FH+0.36, F3 = 2*FH+0.36, F4 = 3*FH+0.36, F5 = 4*FH+0.36;
           // ---- 楼层工位槽位：stage 一变，工位按这张表挪到对应楼层 ----
-          // 每层前排 z=1.8、后排 z=-3.4；2F 中央留给短剧大桌；3F 左侧是沙发、右侧是确认板，只用右前和后排
+          // 前排工位尽量靠前（z=3.6，离楼板前沿只剩约 1.9）：从低角度正面看时，楼板前沿才不会挡住桌面；
+          // 后排 z=-1.8；2F 中央留给短剧大桌（z=1.2）；3F 左侧是沙发、右侧是确认板，只用右前和后排
           var STAGE_FLOOR_Y = { pending:F1, running:F2, confirm:F3, archived:F4, longterm:F5 };
           var STAGE_SLOTS = {
-            pending:  [ {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:-5.9,z:-3.4}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
-            running:  [ {x:0,z:-0.6}, {x:4.6,z:1.8}, {x:-4.6,z:1.8}, {x:-4.6,z:-3.4}, {x:4.6,z:-3.4} ],
-            confirm:  [ {x:4.6,z:1.8}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
-            archived: [ {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:-5.9,z:-3.4}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
-            longterm: [ {x:0,z:1.8}, {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:0,z:-3.4} ]
+            pending:  [ {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:-5.9,z:-1.8}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
+            running:  [ {x:0,z:1.2}, {x:4.6,z:3.6}, {x:-4.6,z:3.6}, {x:-4.6,z:-1.8}, {x:4.6,z:-1.8} ],
+            confirm:  [ {x:4.6,z:3.6}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
+            archived: [ {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:-5.9,z:-1.8}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
+            longterm: [ {x:0,z:3.6}, {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:0,z:-1.8} ]
           };
           var slotTaken = {};
           function takeSlot(stage, preferIdx){
