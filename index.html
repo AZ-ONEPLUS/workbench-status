@@ -189,6 +189,35 @@
       .line-panel ul.task-list li.done{ color:var(--muted); }
       .line-panel ul.task-list li.done .t-text{ text-decoration:line-through; }
       .line-panel ul.task-list li.done .t-no{ background:var(--doing); border-color:var(--doing); color:#fff; }
+      /* 待办直接回复：选项按钮 + 回答框 + 提交/处理状态 */
+      .card ul.task-list li, .line-panel ul.task-list li{ flex-direction:column; align-items:stretch; }
+      .t-main{ display:flex; gap:9px; align-items:flex-start; }
+      .t-main .t-text{ flex:1; min-width:0; overflow-wrap:anywhere; }
+      .t-actions{ display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 2px 28px; }
+      .line-panel .t-actions, .line-panel .t-answer, .line-panel .t-state, .line-panel .t-result{ margin-left:31px; }
+      .t-opt{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px; padding:6px 14px; font-size:13.5px; font-weight:700; cursor:pointer; min-height:36px; font-family:inherit; }
+      .t-opt:hover{ border-color:var(--doing); color:var(--doing); }
+      .t-opt[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+      .t-answer{ margin:9px 0 2px 28px; display:grid; gap:8px; }
+      .t-answer textarea{ width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 11px; font:inherit; font-size:14.5px; line-height:1.55; background:var(--surface); color:var(--ink); resize:vertical; min-height:46px; }
+      .t-answer textarea:focus{ border-color:var(--doing); outline:2px solid var(--doing-bg); }
+      .t-answer-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .t-send, .t-confirm{ background:var(--doing); color:#fff; border:none; border-radius:99px; padding:8px 22px; font-size:14px; font-weight:700; cursor:pointer; min-height:38px; font-family:inherit; }
+      .t-send:hover, .t-confirm:hover{ filter:brightness(1.08); }
+      .t-send:disabled, .t-confirm:disabled{ opacity:.6; cursor:wait; }
+      .t-fold{ border:1.5px solid var(--line); background:transparent; color:var(--muted); border-radius:99px; padding:7px 16px; font-size:13.5px; font-weight:700; cursor:pointer; min-height:38px; font-family:inherit; }
+      .t-error{ color:var(--stuck); font-size:13.5px; font-weight:700; }
+      .t-state{ margin:9px 0 2px 28px; font-size:13.5px; font-weight:700; }
+      .t-state.submitted{ color:var(--wait); }
+      .t-state.confirmed{ color:var(--doing); }
+      .t-result{ margin:9px 0 2px 28px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+      .t-result b{ color:var(--doing); }
+      .t-result .t-confirm{ margin-top:9px; }
+      .card ul.task-list li.is-processed, .line-panel ul.task-list li.is-processed{ outline:1.5px solid var(--doing); outline-offset:-1.5px; }
+      @media (max-width:640px){
+        .t-actions, .t-answer, .t-state, .t-result,
+        .line-panel .t-actions, .line-panel .t-answer, .line-panel .t-state, .line-panel .t-result{ margin-left:0; }
+      }
       .line-panel .lp-actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
       .line-panel .lp-actions a{ display:inline-flex; align-items:center; background:var(--doing); color:#fff; border-radius:99px; padding:10px 20px; font-size:14.5px; font-weight:700; text-decoration:none; min-height:42px; }
       .line-panel .lp-actions button{ border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:99px; padding:10px 20px; font-size:14.5px; font-weight:700; cursor:pointer; min-height:42px; font-family:inherit; }
@@ -683,17 +712,23 @@
           for(var i=0;i<keys.length;i++){ var v=obj[keys[i]]; if(typeof v==='string' && v.trim()) return v.trim(); }
           return null;
         }
-        // tasks 数组：每条可以是一句待办（字符串），也可以是 {text/title, done/status} 对象
+        // tasks 数组：每条可以是一句待办（字符串，算待处理），也可以是对象
+        // {text, state:'submitted'|'processed', result:'处理结果'}，或旧写法 {text/title, done/status}
         function normTasks(raw){
           if(!Array.isArray(raw)) return null; // 没写 tasks 就返回 null，页面保留上次/自带清单，不清空
           var out=[];
           raw.forEach(function(t){
-            if(typeof t==='string'){ if(t.trim()) out.push({ text:t.trim(), done:false }); return; }
+            if(typeof t==='string'){ if(t.trim()) out.push({ text:t.trim(), done:false, state:'pending', result:'' }); return; }
             if(t && typeof t==='object'){
               var text=pickStr(t, ['text','title','name','task','label','content']);
               if(!text) return;
+              var rawState=String(t.state!=null?t.state:(t.status!=null?t.status:'')).trim().toLowerCase();
+              var state='pending';
+              if(rawState==='processed'||rawState==='已处理') state='processed';
+              else if(rawState==='submitted'||rawState==='已提交') state='submitted';
               var done = t.done===true || t.completed===true || normStatus(t.status||t.state)==='done';
-              out.push({ text:text, done:done });
+              if(done) state='done';
+              out.push({ text:text, done:done, state:state, result:pickStr(t, ['result','resultText','outcome'])||'' });
             }
           });
           return out; // 写了空数组 = 这条线暂无待办，照实显示
@@ -819,15 +854,217 @@
           wrap.appendChild(card);
           return card;
         }
+        // ===== 待办直接回复：点选项 -> 回答框 -> 发到 Google 表单信箱，后台定时查表处理 =====
+        var REPLY_FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSckl1nYVLKeRzER7iI8QC1qps3YF3tsuKiXDZ7--UbCiH_u0A/formResponse';
+        var REPLY_ENTRY='entry.1890274485';
+        var REPLY_OPTIONS=[
+          { label:'取消', prefill:'我不想做这个，取消' },
+          { label:'开始做', prefill:'开始做这个' },
+          { label:'以后再说', prefill:'以后再说，先放着' },
+          { label:'自定义', prefill:'' }
+        ];
+        var localTaskState={};  // 线名+待办原文 -> {state:'submitted'|'confirmed', text, at}，同时存 localStorage
+        var taskDrafts={};      // 线名+待办原文 -> {option, text, errorMsg}，轮询重绘时不丢正在写的回答
+        var confirmErrors={};   // 线名+待办原文 -> true，确认没发出去时按钮显示「没发出去，点重试」
+        var cardTaskData={};    // cardId -> 最近一次的 tasks（卡片和详情面板共用同一份）
+        var cardTaskSig={};     // cardId -> 上次渲染的 tasks 签名，没变化时轮询不重绘
+        function taskKey(line, text){ return line+'\n'+text; }
+        function getLocalState(line, text){
+          var k=taskKey(line, text);
+          if(localTaskState[k]) return localTaskState[k];
+          try{
+            var raw=window.localStorage.getItem('wb-task-reply:'+k);
+            if(raw){ var v=JSON.parse(raw); if(v && v.state){ localTaskState[k]=v; return v; } }
+          }catch(e){}
+          return null;
+        }
+        function setLocalState(line, text, state, textVal){
+          var v={ state:state, text:textVal||'', at:Date.now() };
+          localTaskState[taskKey(line, text)]=v;
+          try{ window.localStorage.setItem('wb-task-reply:'+taskKey(line, text), JSON.stringify(v)); }catch(e){}
+        }
+        // 发给后台的线名用短名（圣诞树线 -> 圣诞树），和 status.json 里的线名对齐
+        function lineNameForCard(card){
+          var h=card?card.querySelector('h3'):null;
+          var name=h?h.textContent.trim():'';
+          return name.replace(/\s*线$/,'') || name;
+        }
+        function postReply(payload){
+          var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+          var timer=ctrl?setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },15000):null;
+          var opts={ method:'POST', mode:'no-cors',
+            headers:{ 'Content-Type':'application/x-www-form-urlencoded' },
+            body:REPLY_ENTRY+'='+encodeURIComponent(JSON.stringify(payload)) };
+          if(ctrl) opts.signal=ctrl.signal;
+          return fetch(REPLY_FORM_URL, opts).then(function(res){
+            if(timer) clearTimeout(timer); return res;
+          }, function(err){
+            if(timer) clearTimeout(timer); throw err;
+          });
+        }
+        // 这条待办现在该显示什么状态：后台 state 优先，本地已提交/已确认兜底
+        function effectiveState(line, t){
+          if(t.done || t.state==='done') return 'done';
+          var local=getLocalState(line, t.text);
+          if(t.state==='processed') return (local && local.state==='confirmed') ? 'confirmed' : 'processed';
+          if(t.state==='submitted') return 'submitted';
+          if(local && local.state==='submitted') return 'submitted';
+          if(local && local.state==='confirmed') return 'confirmed';
+          return 'pending';
+        }
+        function refreshCardTasks(card){
+          renderTasks(card, cardTaskData[card.id] || cardTasks(card), true);
+          if(openCardId && card.id===openCardId) fillPanel(card, true);
+        }
+        function focusAnswer(card, line, text){
+          var scope=(openCardId && card.id===openCardId) ? document.getElementById('linePanel') : card;
+          if(!scope) return;
+          var k=taskKey(line, text), found=null;
+          scope.querySelectorAll('textarea[data-reply-key]').forEach(function(ta){
+            if(ta.getAttribute('data-reply-key')===k) found=ta;
+          });
+          if(found){ found.focus(); try{ found.setSelectionRange(found.value.length, found.value.length); }catch(e){} }
+        }
+        function captureFocus(container){
+          var a=document.activeElement;
+          if(!container || !a || a.tagName!=='TEXTAREA' || !container.contains(a)) return null;
+          return { key:a.getAttribute('data-reply-key'), start:a.selectionStart, end:a.selectionEnd };
+        }
+        function restoreFocus(container, cap){
+          if(!container || !cap) return;
+          container.querySelectorAll('textarea[data-reply-key]').forEach(function(ta){
+            if(ta.getAttribute('data-reply-key')===cap.key){
+              ta.focus();
+              try{ ta.setSelectionRange(cap.start, cap.end); }catch(e){}
+            }
+          });
+        }
+        // 一条待办的完整 DOM：原文 + （选项/回答框 | 已提交 | 处理结果+确认 | 已确认）
+        function buildTaskItem(card, t, i){
+          var line=lineNameForCard(card);
+          var k=taskKey(line, t.text);
+          var state=effectiveState(line, t);
+          var li=document.createElement('li');
+          if(state==='done') li.className='done';
+          if(state==='processed') li.className='is-processed';
+          var main=document.createElement('div'); main.className='t-main';
+          var no=document.createElement('span'); no.className='t-no'; no.textContent=(state==='done')?'✓':String(i+1);
+          var tx=document.createElement('span'); tx.className='t-text'; tx.textContent=t.text;
+          main.appendChild(no); main.appendChild(tx); li.appendChild(main);
+
+          if(state==='submitted' || state==='confirmed'){
+            var st=document.createElement('div'); st.className='t-state '+state;
+            st.textContent = state==='submitted' ? '✓ 已提交，等乖乖处理' : '✓ 已确认，等刷新消失';
+            li.appendChild(st);
+            return li;
+          }
+          if(state==='processed'){
+            var box=document.createElement('div'); box.className='t-result';
+            var b=document.createElement('b'); b.textContent='已处理：';
+            box.appendChild(b);
+            box.appendChild(document.createTextNode(t.result || '处理好了，等你确认'));
+            box.appendChild(document.createElement('br'));
+            var cbtn=document.createElement('button'); cbtn.type='button'; cbtn.className='t-confirm';
+            cbtn.textContent = confirmErrors[k] ? '没发出去，点重试' : '确认';
+            cbtn.addEventListener('click', function(){
+              cbtn.disabled=true; cbtn.textContent='确认中…';
+              postReply({ line:line, task:t.text, type:'confirm' }).then(function(){
+                delete confirmErrors[k];
+                setLocalState(line, t.text, 'confirmed', '');
+                refreshCardTasks(card);
+              }).catch(function(){
+                confirmErrors[k]=true;
+                refreshCardTasks(card);
+              });
+            });
+            box.appendChild(cbtn);
+            li.appendChild(box);
+            return li;
+          }
+          if(state!=='pending') return li;
+
+          var draft=taskDrafts[k] || null;
+          var actions=document.createElement('div'); actions.className='t-actions';
+          REPLY_OPTIONS.forEach(function(opt){
+            var btn=document.createElement('button'); btn.type='button'; btn.className='t-opt';
+            btn.textContent=opt.label;
+            btn.setAttribute('aria-pressed', (draft && draft.option===opt.label) ? 'true' : 'false');
+            btn.addEventListener('click', function(){
+              var cur=taskDrafts[k];
+              taskDrafts[k]={
+                option:opt.label,
+                text:(cur && cur.option===opt.label) ? cur.text : opt.prefill,
+                errorMsg:''
+              };
+              refreshCardTasks(card);
+              focusAnswer(card, line, t.text);
+            });
+            actions.appendChild(btn);
+          });
+          li.appendChild(actions);
+
+          if(draft){
+            var ans=document.createElement('div'); ans.className='t-answer';
+            var ta=document.createElement('textarea');
+            ta.rows=2; ta.value=draft.text;
+            ta.placeholder='写你的解决办法…';
+            ta.setAttribute('aria-label','回答这条待办：'+t.text);
+            ta.setAttribute('data-reply-key', k);
+            ta.addEventListener('input', function(){
+              var cur=taskDrafts[k] || { option:'自定义', text:'', errorMsg:'' };
+              cur.text=ta.value; taskDrafts[k]=cur;
+            });
+            ans.appendChild(ta);
+            var row=document.createElement('div'); row.className='t-answer-row';
+            var send=document.createElement('button'); send.type='button'; send.className='t-send';
+            send.textContent = (draft.errorMsg==='没发出去，点重试') ? '重试' : '发送';
+            send.addEventListener('click', function(){
+              var text=ta.value.trim();
+              if(!text){
+                taskDrafts[k]={ option:draft.option, text:ta.value, errorMsg:'先写一句解决办法再发送' };
+                refreshCardTasks(card); focusAnswer(card, line, t.text); return;
+              }
+              send.disabled=true; send.textContent='发送中…';
+              postReply({ line:line, task:t.text, type:'decision', text:text }).then(function(){
+                delete taskDrafts[k];
+                setLocalState(line, t.text, 'submitted', text);
+                refreshCardTasks(card);
+              }).catch(function(){
+                taskDrafts[k]={ option:draft.option, text:ta.value, errorMsg:'没发出去，点重试' };
+                refreshCardTasks(card); focusAnswer(card, line, t.text);
+              });
+            });
+            row.appendChild(send);
+            var fold=document.createElement('button'); fold.type='button'; fold.className='t-fold';
+            fold.textContent='收起';
+            fold.addEventListener('click', function(){ delete taskDrafts[k]; refreshCardTasks(card); });
+            row.appendChild(fold);
+            if(draft.errorMsg){
+              var err=document.createElement('span'); err.className='t-error'; err.textContent=draft.errorMsg;
+              row.appendChild(err);
+            }
+            ans.appendChild(row);
+            li.appendChild(ans);
+          }
+          return li;
+        }
         // 把 tasks 渲染进卡片的待办清单（没有容器就建一个，动态新线也一样）
-        function renderTasks(card, tasks){
+        // 轮询时 tasks 没变就不重绘，免得冲掉正在写的回答；force=true 时强制重绘（本地状态变化）
+        function renderTasks(card, tasks, force){
           if(!card || tasks==null) return;
+          cardTaskData[card.id]=tasks;
           var box=card.querySelector('[data-tasks]');
           if(!box){
             box=document.createElement('div'); box.className='tasks'; box.setAttribute('data-tasks','');
             var nx0=card.querySelector('.next');
             if(nx0) card.insertBefore(box, nx0); else card.appendChild(box);
           }
+          var sig=lineNameForCard(card)+'|'+JSON.stringify(tasks.map(function(t){
+            return [t.text, !!t.done, t.state||'pending', t.result||''];
+          }));
+          if(!force && cardTaskSig[card.id]===sig && box.querySelector('.task-list, .tasks-empty')) return;
+          cardTaskSig[card.id]=sig;
+          var cap=captureFocus(box);
           var pending=tasks.filter(function(t){return !t.done;}).length;
           var doneN=tasks.length-pending;
           box.innerHTML='';
@@ -846,28 +1083,40 @@
             box.appendChild(em); return;
           }
           var ul=document.createElement('ul'); ul.className='task-list';
-          tasks.forEach(function(t,i){
-            var li=document.createElement('li'); if(t.done) li.className='done';
-            var no=document.createElement('span'); no.className='t-no'; no.textContent=t.done?'✓':String(i+1);
-            var tx=document.createElement('span'); tx.className='t-text'; tx.textContent=t.text;
-            li.appendChild(no); li.appendChild(tx); ul.appendChild(li);
-          });
+          tasks.forEach(function(t,i){ ul.appendChild(buildTaskItem(card, t, i)); });
           box.appendChild(ul);
+          restoreFocus(box, cap);
         }
         function cardTasks(card){
+          if(!card) return [];
+          if(cardTaskData[card.id]) return cardTaskData[card.id];
           var out=[];
-          if(!card) return out;
           card.querySelectorAll('[data-tasks] .task-list li').forEach(function(li){
             var tx=li.querySelector('.t-text');
-            out.push({ text: tx?tx.textContent:li.textContent, done: li.classList.contains('done') });
+            var done=li.classList.contains('done');
+            out.push({ text: tx?tx.textContent:li.textContent, done:done, state:done?'done':'pending', result:'' });
           });
+          if(out.length) cardTaskData[card.id]=out;
           return out;
         }
         // 工位详情面板：点 3D 工位或卡片按钮打开，内容直接读卡片，轮询更新后自动跟着刷新
         var openCardId=null;
-        function fillPanel(card){
+        var panelSig=null;
+        function fillPanel(card, force){
           if(!card) return;
           var st=card.getAttribute('data-status')||'doing';
+          var head0=card.querySelector('.headline');
+          var nx0=card.querySelector('.next');
+          var tasks0=cardTasks(card);
+          var line0=lineNameForCard(card);
+          // 内容没变时轮询不重绘面板，免得冲掉正在写的回答（本地状态/草稿开合也算变化）
+          var sig=card.id+'|'+st+'|'+(head0?head0.textContent:'')+'|'+(nx0?nx0.textContent:'')+'|'+
+            (card.getAttribute('data-progress')||'')+'|'+JSON.stringify(tasks0.map(function(t){
+              var d=taskDrafts[taskKey(line0, t.text)];
+              return [t.text, !!t.done, t.state||'pending', t.result||'', effectiveState(line0, t), d?d.option:''];
+            }));
+          if(!force && panelSig===sig) return;
+          panelSig=sig;
           document.getElementById('lpName').textContent=cardName(card);
           var en=card.querySelector('.en'); document.getElementById('lpEn').textContent=en?en.textContent:'';
           var pill=document.getElementById('lpPill'); pill.className='pill s-'+st;
@@ -885,20 +1134,24 @@
           var tasks=cardTasks(card);
           var pending=tasks.filter(function(t){return !t.done;}).length;
           document.getElementById('lpTasksTitle').textContent='待办清单'+(tasks.length?('（'+pending+' 件待办'+(tasks.length-pending>0?'，已完成 '+(tasks.length-pending)+'/'+tasks.length:'')+'）'):'');
-          var host=document.getElementById('lpTasks'); host.innerHTML='';
-          var src=card.querySelector('[data-tasks]');
-          if(src){ var clone=src.cloneNode(true); clone.removeAttribute('data-tasks');
-            var ch=clone.querySelector('.tasks-head'); if(ch) ch.remove();
-            clone.className=''; host.appendChild(clone);
+          var host=document.getElementById('lpTasks');
+          var cap=captureFocus(host);
+          host.innerHTML='';
+          if(tasks.length){
+            // 面板里也用同一套待办 DOM，选项/回答框/确认按钮在这里一样能用
+            var ul=document.createElement('ul'); ul.className='task-list';
+            tasks.forEach(function(t,i){ ul.appendChild(buildTaskItem(card, t, i)); });
+            host.appendChild(ul);
           } else {
             var em=document.createElement('p'); em.className='tasks-empty'; em.textContent='这条线还没有待办清单，等 status.json 更新后会自动出现。';
             host.appendChild(em);
           }
+          restoreFocus(host, cap);
         }
         function openLinePanel(cardId){
           var card=cardId?document.getElementById(cardId):null;
           if(!card) return false;
-          openCardId=cardId; fillPanel(card);
+          openCardId=cardId; fillPanel(card, true);
           var panel=document.getElementById('linePanel'), bd=document.getElementById('linePanelBackdrop');
           panel.hidden=false; panel.classList.add('on'); bd.classList.add('on');
           document.getElementById('lpClose').focus();
@@ -923,6 +1176,11 @@
           card.appendChild(btn);
         }
         document.querySelectorAll('.card[data-status]').forEach(ensureOpenBtn);
+        // 页面自带快照的待办也立刻带上回复按钮，不等第一次同步（断网时也能回复）
+        document.querySelectorAll('.card[data-status]').forEach(function(card){
+          var t=cardTasks(card);
+          if(t.length) renderTasks(card, t, true);
+        });
         function applyLine(key, info){
           if(info) registerLine(key, info.name, info.en);
           var card=CARD_IDS[key] ? document.getElementById(CARD_IDS[key]) : null;
