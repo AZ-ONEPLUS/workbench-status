@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:21:00+08:00",
+  "updated_at": "2026-12-08T10:29:00+08:00",
   "lines": [
     {
       "name": "短剧",
@@ -26,80 +26,27 @@
       "name": "AI热点",
       "status": "进行中",
       "note": "每日 07:30 推送，首跑 12-08",
-      "tasks": [
-        {
-          "text": "首跑已完成（12-08 07:31，7条已发主聊天+微信），看选题和口播味儿对不对",
-          "state": "processed",
-          "result": "已确认，每天 07:30 准时推送"
-        }
-      ]
+      "tasks": []
     },
     {
       "name": "Workbuddy",
       "status": "已收尾",
       "note": "5 个包已过审，剩下 8 个不做了",
-      "tasks": [
-        {
-          "text": "专家订阅包你两次说先不做，暂缓着",
-          "state": "processed",
-          "result": "先不做，过段时间再说"
-        }
-      ]
+      "tasks": []
     },
     {
       "name": "圣诞树",
       "status": "等你拍板",
       "note": "按瞳Iris原版已交付，等用户照片和标题",
       "tasks": [
-        {
-          "text": "等你提供照片（最多 21 张）和标题",
-          "state": "processed",
-          "result": "已停，等你发新的照片和标题"
-        },
-        {
-          "text": "卖视频还是卖互动页，还没定",
-          "state": "processed",
-          "result": "等你发网站链接再定"
-        },
-        {
-          "text": "泥嚎糕手圣诞小镇复刻还没做",
-          "state": "processed",
-          "result": "开始做了，正在复刻"
-        },
-        "DSH 皮肤学哪部分，等你定",
-        {
-          "text": "手机真机测试还没确认",
-          "state": "processed",
-          "result": "已发到手机，请测试"
-        }
+        "DSH 皮肤学哪部分，等你定"
       ]
     },
     {
       "name": "视频拆解",
       "status": "卡住",
       "note": "抖音全自动下载已停，Viggle 待试",
-      "tasks": [
-        {
-          "text": "Viggle 测试等你拍板（需登录 + 角色图）",
-          "state": "processed",
-          "result": "30 分钟后提醒你（10:43）"
-        },
-        {
-          "text": "红果扒片等你发可播的录屏或 jackotom 结果",
-          "state": "processed",
-          "result": "已停，项目结束"
-        },
-        {
-          "text": "羊叔视频完整逐字稿，要你发视频文件",
-          "state": "processed",
-          "result": "已停"
-        },
-        {
-          "text": "Xpert 链接等你选：要入口还是先存着",
-          "state": "processed",
-          "result": "已重发 Xpert 说明"
-        }
-      ]
+      "tasks": []
     },
     {
       "name": "山岚小镇",
