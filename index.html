@@ -150,7 +150,7 @@
       .card .en{ font-size:11.5px; color:var(--muted); letter-spacing:.12em; margin-top:3px; }
       .pill{ flex:none; font-size:12.5px; font-weight:700; border-radius:99px; padding:4px 11px; display:inline-flex; align-items:center; gap:6px; }
       .pill::before{ content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
-      .s-doing{ background:var(--doing-bg); color:var(--doing); } .s-wait{ background:var(--wait-bg); color:var(--wait); } .s-stuck{ background:var(--stuck-bg); color:var(--stuck); } .s-done{ background:var(--done-bg); color:var(--done); }
+      .s-doing{ background:var(--doing-bg); color:var(--doing); } .s-wait{ background:var(--wait-bg); color:var(--wait); } .s-stuck{ background:var(--stuck-bg); color:var(--stuck); } .s-done{ background:var(--done-bg); color:var(--done); } .s-long{ background:#ece6ff; color:#6a4fd0; }
       .card .headline{ font-size:15px; font-weight:700; line-height:1.55; margin:0; }
       .card ul{ margin:0; padding-left:18px; font-size:14px; line-height:1.75; color:var(--ink); }
       .card ul li::marker{ color:var(--muted); }
@@ -331,22 +331,22 @@
               <button id="xrayBtn" type="button" aria-pressed="false">透视楼体</button>
               <button id="resetCam" type="button">复位视角</button>
             </div>
-            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，全部 7 条线的详情都在下面的楼层列表里。</div></div>
+            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，全部 5 条线的详情都在下面的楼层列表里。</div></div>
             <div class="gl-loading" id="glLoading"><div><span class="live-dot" aria-hidden="true"></span>3D 办公室搭建中…</div></div>
           </div>
         </section>
-        <a class="hero-scroll" href="#contentStart">往下看 7 条线详情 ↓</a>
+        <a class="hero-scroll" href="#contentStart">往下看 5 条线详情 ↓</a>
       </div>
 
       <div class="wrap" id="contentStart">
         <header class="intro">
           <div>
             <h1>五条线，一栋<em>真 3D</em> 的楼。</h1>
-            <p>四层办公室：一楼执行、二楼运营、三楼董事长办公室、四楼已结束层，大屏 16.9 × 7.1 立在后墙上。楼能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一层层走完；点任意工位，就能看到它的待办清单和进度；点四楼已结束层的工位，能看到那个项目的总结。</p>
+            <p>五层流水线：1F 等我决定、2F 正在运行、3F 等待最终确认、4F 已完成归档、5F 长期任务，大屏 16.9 × 7.1 立在后墙上。楼能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一层层走完；点任意工位，就能看到它的待办清单和进度；点四楼已完成归档的工位，能看到那个项目的总结。任务状态一变，工位自动挪到对应楼层。</p>
           </div>
           <div class="stamp">
             <div>进度截至 <b>2026 年 12 月 7 日 14:09</b></div>
-            <div class="mono">FLOORS 4 · LINES 5 · SCREEN 16.9 × 7.1</div>
+            <div class="mono">FLOORS 5 · LINES 5 · SCREEN 16.9 × 7.1</div>
             <div class="live-status" id="liveStatus"><span class="live-dot" aria-hidden="true"></span><span id="liveText">实时同步：正在连接…</span><span>最后更新 <b id="lastUpdated">尚未同步</b></span></div>
             <div style="font-size:12.5px">每 60 秒自动从 GitHub 取一次状态，取不到时显示上次的内容</div>
           </div>
@@ -355,24 +355,24 @@
         <!-- 大屏数据条 -->
         <section class="strip" aria-label="大屏数据">
           <div class="strip-grid">
-            <div class="stat"><div class="num mono" id="stripTotal">7</div><div class="lab">项目线总数</div></div>
-            <div class="stat"><div class="num mono" id="stripDoing" style="color:#3ddc84">2</div><div class="lab"><span class="dot d-doing"></span>正在干</div></div>
-            <div class="stat"><div class="num mono" id="stripWait" style="color:#e8a33d">3</div><div class="lab"><span class="dot d-wait"></span>等你拍板</div></div>
+            <div class="stat"><div class="num mono" id="stripTotal">5</div><div class="lab">项目线总数</div></div>
+            <div class="stat"><div class="num mono" id="stripDoing" style="color:#3ddc84">3</div><div class="lab"><span class="dot d-doing"></span>正在干</div></div>
+            <div class="stat"><div class="num mono" id="stripWait" style="color:#e8a33d">1</div><div class="lab"><span class="dot d-wait"></span>等你拍板</div></div>
             <div class="stat"><div class="num mono" id="stripStuck" style="color:#f2604d">1</div><div class="lab"><span class="dot d-stuck"></span>卡住</div></div>
           </div>
-          <div class="bar" id="statusBar" role="img" aria-label="状态分布：正在干 2 条，等你拍板 3 条，卡住 1 条，已收尾 1 条">
-            <i id="barDoing" style="width:28.6%;background:#2fbf71"></i><i id="barWait" style="width:42.9%;background:#e8a33d"></i><i id="barStuck" style="width:14.3%;background:#f2604d"></i><i id="barDone" style="width:14.3%;background:#8fa398"></i>
+          <div class="bar" id="statusBar" role="img" aria-label="状态分布：正在干 3 条，等你拍板 1 条，卡住 1 条，已结束 2 个项目">
+            <i id="barDoing" style="width:60%;background:#2fbf71"></i><i id="barWait" style="width:20%;background:#e8a33d"></i><i id="barStuck" style="width:20%;background:#f2604d"></i><i id="barDone" style="width:0%;background:#8fa398"></i>
           </div>
           <div class="strip-foot">
-            <span id="stripRecent">最近节点：<b>AI 热点明早 07:30 首次推送</b>（简报 + 口播稿，主聊天和微信各一份）</span>
-            <span id="stripDoneNote">已收尾 1 条：化学 3D</span>
+            <span id="stripRecent">最近节点：<b>AI 热点每天 07:30 准时推送</b>（简报 + 口播稿，主聊天和微信各一份）</span>
+            <span id="stripDoneNote">已结束 2 个项目：Workbuddy、化学 3D</span>
             <span>最后更新 <b id="stripUpdated">尚未同步</b></span>
           </div>
         </section>
 
         <!-- 工具栏 -->
         <div class="toolbar" role="group" aria-label="按状态筛选">
-          <button class="chip" data-filter="all" aria-pressed="true">全部 7 条</button>
+          <button class="chip" data-filter="all" aria-pressed="true">全部 5 条</button>
           <button class="chip" data-filter="doing" aria-pressed="false">正在干</button>
           <button class="chip" data-filter="wait" aria-pressed="false">等你拍板</button>
           <button class="chip" data-filter="stuck" aria-pressed="false">卡住</button>
@@ -387,23 +387,23 @@
           <button id="tourEnd">结束巡视</button>
         </div>
 
-        <!-- 1F -->
+        <!-- 1F · 等我决定 -->
         <section class="floor" id="floor1">
-          <div class="floor-rail"><div class="floor-no mono">1F</div><div class="floor-name">执行层</div><div class="floor-line"></div></div>
+          <div class="floor-rail"><div class="floor-no mono">1F</div><div class="floor-name">等我决定</div><div class="floor-line"></div></div>
           <div class="floor-body">
-            <h2>一楼 · 执行工位</h2>
-            <p class="sub">每天实际在跑的活都在这层：定时推送、视频拆解。3D 楼里一楼就是这两个工位。</p>
-            <div class="cards">
-              <article class="card" id="card-ai" data-status="doing">
-                <div class="card-top"><div><h3>AI 热点线</h3><div class="en mono">AI DAILY BRIEF</div></div><span class="pill s-doing">正在干</span></div>
-                <p class="headline">每天 07:30 自动出简报，第一跑就在明早。</p>
+            <h2>一楼 · 等我决定</h2>
+            <p class="sub">新任务先落在这层：做不做、怎么做，等你一句话。点了开始做，就往上挪到二楼开干。</p>
+            <div class="cards" id="floor1Cards">
+              <article class="card" id="card-tree" data-status="wait">
+                <div class="card-top"><div><h3>圣诞树线</h3><div class="en mono">PARTICLE TREE</div></div><span class="pill s-wait">等你拍板</span></div>
+                <p class="headline">v5 已按原版重做交付，就差定怎么卖。</p>
                 <ul>
-                  <li>每天 5–8 条 AI 热点：标题 + 是什么 + 选题角度 + 来源链接</li>
-                  <li>附一份口播稿（每条 30–60 秒），已按「像真人跟朋友聊天」的风格重写，不套模板、不每段喊关注</li>
-                  <li>简报和口播文件同时发主聊天和微信两边</li>
+                  <li>v1–v4 都被否：画面语言不行，不是粒子数不够</li>
+                  <li>v5 按瞳 Iris 的拾光包和提示词原样重做，冰雪星蓝主题，15MB ZIP 已交付（电脑双击 bat 打开，手势需摄像头）</li>
+                  <li>手机单文件是另外做的简化版，手机端打开仍是交付瓶颈</li>
                 </ul>
-                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">1 件待办</span></div><ul class="task-list"><li><span class="t-no">1</span><span class="t-text">明天 07:30 首跑后看效果：选题和口播味儿对不对</span></li></ul></div>
-                <div class="next"><b>下一步：</b>2026-12-08 07:30 首跑，看第一期的选题和口播味儿对不对。</div>
+                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count clear">暂无待办</span></div><p class="tasks-empty">这条线现在没有待办。</p></div>
+                <div class="next wait"><b>等你定：</b>按瞳Iris原版已交付，等用户照片和标题</div>
               </article>
 
               <article class="card" id="card-video" data-status="stuck">
@@ -414,96 +414,72 @@
                   <li>乙待秋那套工作流（下热门视频 → 即梦动作捕捉 → 免费网站生成）已确认要试</li>
                   <li>那个免费网站最可能是 Viggle AI：免费版每天 5 条、带水印</li>
                 </ul>
-                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">4 件待办</span></div><ul class="task-list"><li><span class="t-no">1</span><span class="t-text">Viggle 测试等你拍板</span></li><li><span class="t-no">2</span><span class="t-text">红果扒片等你发可播的录屏或 jackotom 结果</span></li><li><span class="t-no">3</span><span class="t-text">羊叔视频完整逐字稿等你发视频文件</span></li><li><span class="t-no">4</span><span class="t-text">Xpert 链接选要入口还是先存着</span></li></ul></div>
-                <div class="next stuck"><b>卡点：</b>Viggle 没有连接器、免费档不开放 API，只能在你登录后用浏览器代你上传和点生成。</div>
+                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count clear">暂无待办</span></div><p class="tasks-empty">这条线现在没有待办。</p></div>
+                <div class="next stuck"><b>卡点：</b>抖音全自动下载已停，Viggle 待试</div>
               </article>
 
-            </div>
-            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
-          </div>
-        </section>
-
-        <!-- 2F -->
-        <section class="floor" id="floor2">
-          <div class="floor-rail"><div class="floor-no mono">2F</div><div class="floor-name">运营层</div><div class="floor-line"></div></div>
-          <div class="floor-body">
-            <h2>二楼 · 运营</h2>
-            <p class="sub">对外卖的活在这层：圣诞树等你定卖法。</p>
-            <div class="cards">
-
-              <article class="card" id="card-tree" data-status="wait">
-                <div class="card-top"><div><h3>圣诞树线</h3><div class="en mono">PARTICLE TREE</div></div><span class="pill s-wait">等你拍板</span></div>
-                <p class="headline">v5 已按原版重做交付，就差定怎么卖。</p>
-                <ul>
-                  <li>v1–v4 都被否：画面语言不行，不是粒子数不够</li>
-                  <li>v5 按瞳 Iris 的拾光包和提示词原样重做，冰雪星蓝主题，15MB ZIP 已交付（电脑双击 bat 打开，手势需摄像头）</li>
-                  <li>手机单文件是另外做的简化版，手机端打开仍是交付瓶颈</li>
-                </ul>
-                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">5 件待办</span></div><ul class="task-list"><li><span class="t-no">1</span><span class="t-text">等你提供照片（最多 21 张）和标题</span></li><li><span class="t-no">2</span><span class="t-text">定卖视频还是卖互动页</span></li><li><span class="t-no">3</span><span class="t-text">泥嚎糕手圣诞小镇复刻还没做</span></li><li><span class="t-no">4</span><span class="t-text">DSH 皮肤学哪部分等你定</span></li><li><span class="t-no">5</span><span class="t-text">手机真机测试还没确认</span></li></ul></div>
-                <div class="next wait"><b>等你定：</b>卖录好的视频，还是卖能上手玩的互动页？定了我再往下推。</div>
-              </article>
-            </div>
-            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
-          </div>
-        </section>
-
-        <!-- 3F -->
-        <section class="floor" id="floor3">
-          <div class="floor-rail"><div class="floor-no mono">3F</div><div class="floor-name">决策层</div></div>
-          <div class="floor-body">
-            <h2>三楼 · 董事长办公室</h2>
-            <p class="sub">这层只放要你点头的事：定稿的剧本，和攒着等统一处理的清单。3D 楼里三楼有你的办公桌和一块待办板。</p>
-            <div class="cards">
-              <article class="card" id="card-drama" data-status="wait">
-                <div class="card-top"><div><h3>短剧线</h3><div class="en mono">SHORT DRAMA</div></div><span class="pill s-wait">等你拍板</span></div>
-                <p class="headline">《他还在出差》V1.11 已定稿，工具也配齐了。</p>
-                <ul>
-                  <li>剧本 V1.11 定稿：34 集、34 个钩子，正片 0 违禁词，Google Doc 已同步</li>
-                  <li>5 个专属短剧 skill（生成 / 分镜 / 反推 / 换皮 / 换骨）已全部交付，前 4 个你已认可</li>
-                  <li>红果扒片实验（《婆婆撑腰，我横着走》）等你发能正常播的录屏再开工</li>
-                </ul>
-                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">4 件待办</span></div><ul class="task-list"><li><span class="t-no">1</span><span class="t-text">待改清单：EP02 顾芸「评分没体现」半项 + 评审新增 3 项</span></li><li><span class="t-no">2</span><span class="t-text">Gemini 改 EP02 等你说继续</span></li><li><span class="t-no">3</span><span class="t-text">EP01 投流版两个决定：字幕留不留、结尾气声加不加</span></li><li><span class="t-no">4</span><span class="t-text">换骨 skill 等你评论</span></li></ul></div>
-                <div class="next wait"><b>等你定：</b>待改清单还剩 EP02 顾芸「评分没体现」半项 + 评审新增 3 项，按你的规矩攒着，后期统一改。</div>
-              </article>
             </div>
             <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
 
             <div class="decide">
-              <h3 id="decideTitle">董事长待办 · 等你拍板（3 件）</h3>
+              <h3 id="decideTitle">等我决定 · 待拍板（1 件）</h3>
               <ol id="decideList">
                 <li><b>圣诞树卖法</b> —— 卖视频还是卖互动页，定了才能继续推交付。</li>
-                <li><b>短剧待改清单</b> —— 剩下半项 + 3 项，什么时候统一开改，你说了算。</li>
-                <li><b>山岚小镇方向</b> —— 学拆解、复刻、私信，还是先放着，你选一个再往下推。</li>
               </ol>
             </div>
           </div>
         </section>
 
-        <!-- 新增线：status.json 里出现的新线自动落在这里 -->
-        <section class="floor" id="floorDyn">
-          <div class="floor-rail"><div class="floor-no mono">+</div><div class="floor-name">新增线</div></div>
+        <!-- 2F · 正在运行 -->
+        <section class="floor" id="floor2">
+          <div class="floor-rail"><div class="floor-no mono">2F</div><div class="floor-name">正在运行</div><div class="floor-line"></div></div>
           <div class="floor-body">
-            <h2>新增线 · 自动工位</h2>
-            <p class="sub">status.json 里新加的线会自动在这里建卡、计入总数和统计，等你拍板状态的还会自动进上面的待办清单；3D 楼里也会给它留工位（山岚小镇在二楼正中）。</p>
-            <div class="cards" id="dynamicCards">
-              <article class="card" id="card-shanlan" data-status="wait">
-                <div class="card-top"><div><h3>山岚小镇</h3><div class="en mono">SHANLAN TOWN</div></div><span class="pill s-wait">等你拍板</span></div>
-                <p class="headline">新加的线：山岚的纯代码视频先放这儿，方向等你选。</p>
+            <h2>二楼 · 正在运行</h2>
+            <p class="sub">你点了开始做的都在这层跑着。做完了就往上挪到三楼，等你最后确认。</p>
+            <div class="cards" id="floor2Cards">
+              <article class="card" id="card-drama" data-status="doing">
+                <div class="card-top"><div><h3>短剧线</h3><div class="en mono">SHORT DRAMA</div></div><span class="pill s-doing">正在干</span></div>
+                <p class="headline">《他还在出差》V1.11 已定稿，工具也配齐了。</p>
                 <ul>
-                  <li>山岚的两个纯代码视频你已经拿来分析过，这条线就是从那儿开出来的</li>
-                  <li>这条线是新加进 status.json 的，工作台已经能自动认出它了</li>
+                  <li>剧本 V1.11 定稿：34 集、34 个钩子，正片 0 违禁词，Google Doc 已同步</li>
+                  <li>5 个专属短剧 skill（生成 / 分镜 / 反推 / 换皮 / 换骨）已全部交付，前 4 个你已认可，换骨已收藏</li>
+                  <li>待改清单、Gemini 改 EP02、EP01 投流版都已停，换骨 skill 已收藏</li>
                 </ul>
-                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">1 件待办</span></div><ul class="task-list"><li><span class="t-no">1</span><span class="t-text">选方向：A 学拆解 / B 复刻成 MP4 / C 自己私信作者 / D 先放着</span></li></ul></div>
-                <div class="next wait"><b>等你定：</b>学拆解、复刻、私信，还是先放着？你选一个我再往下推。</div>
+                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count clear">暂无待办</span></div><p class="tasks-empty">这条线现在没有待办。</p></div>
+                <div class="next"><b>下一步：</b>用户 12-08：待改清单、Gemini 改 EP02、EP01 投流版都已停；换骨 skill 已收藏</div>
+              </article>
+
+              <article class="card" id="card-shanlan" data-status="doing">
+                <div class="card-top"><div><h3>山岚小镇</h3><div class="en mono">SHANLAN TOWN</div></div><span class="pill s-doing">正在干</span></div>
+                <p class="headline">已选 A 学拆解，正在拆解学习。</p>
+                <ul>
+                  <li>山岚的两个纯代码视频：13 秒圣诞小镇环绕、16 秒街景透视推进</li>
+                  <li>拆解笔记已出：Three.js 程序化场景 + 相机路径 + Bloom/动态模糊 + 录屏</li>
+                  <li>最小场景 + Bloom、完整版街景推进都已跑通，效果你已认可</li>
+                </ul>
+                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count clear">暂无待办</span></div><p class="tasks-empty">这条线现在没有待办。</p></div>
+                <div class="next"><b>下一步：</b>已选 A 学拆解，正在拆解学习</div>
               </article>
             </div>
             <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
           </div>
         </section>
 
-        <!-- 已完成项目 · 归档：status.json 顶层 completed 数组驱动，默认收起 -->
+        <!-- 3F · 等待最终确认 -->
+        <section class="floor" id="floor3">
+          <div class="floor-rail"><div class="floor-no mono">3F</div><div class="floor-name">等待确认</div></div>
+          <div class="floor-body">
+            <h2>三楼 · 等待最终确认</h2>
+            <p class="sub">做完的任务先到这层：等你最后确认——归档，还是打回去重新优化。确认归档就进四楼，重新优化就回二楼。</p>
+            <div class="cards" id="floor3Cards">
+            </div>
+            <p class="empty" data-empty>这一层暂时是空的，做完的任务会挪到这里等你确认。</p>
+          </div>
+        </section>
+
+        <!-- 4F · 已完成归档 -->
         <section class="floor archive" id="archiveFloor">
-          <div class="floor-rail"><div class="floor-no mono">✓</div><div class="floor-name">归档</div><div class="floor-line"></div></div>
+          <div class="floor-rail"><div class="floor-no mono">4F</div><div class="floor-name">已完成归档</div><div class="floor-line"></div></div>
           <div class="floor-body">
             <h2>已完成项目 · 归档</h2>
             <p class="sub">已经结束的项目都收在这里：每条有完成时间和一句话总结，以后想溯源干过什么，直接来这层翻。</p>
@@ -536,6 +512,29 @@
           </div>
         </section>
 
+        <!-- 5F · 长期任务 -->
+        <section class="floor" id="floor5">
+          <div class="floor-rail"><div class="floor-no mono">5F</div><div class="floor-name">长期任务</div><div class="floor-line"></div></div>
+          <div class="floor-body">
+            <h2>五楼 · 长期任务</h2>
+            <p class="sub">长期、每天重复的任务一直住在顶层，不参与流动。</p>
+            <div class="cards" id="floor5Cards">
+              <article class="card" id="card-ai" data-status="doing">
+                <div class="card-top"><div><h3>AI 热点线</h3><div class="en mono">AI DAILY BRIEF</div></div><span style="display:flex;gap:6px"><span class="pill s-doing">正在干</span><span class="pill s-long">长期</span></span></div>
+                <p class="headline">每天 07:30 准时推送，首跑 12-08 已完成，你已确认。</p>
+                <ul>
+                  <li>每天 5–8 条 AI 热点：标题 + 是什么 + 选题角度 + 来源链接</li>
+                  <li>附一份口播稿（每条 30–60 秒），已按「像真人跟朋友聊天」的风格重写，不套模板、不每段喊关注</li>
+                  <li>简报和口播文件同时发主聊天和微信两边</li>
+                </ul>
+                <div class="tasks" data-tasks><div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count clear">暂无待办</span></div><p class="tasks-empty">这条线现在没有待办。</p></div>
+                <div class="next"><b>下一步：</b>每日 07:30 推送，首跑 12-08</div>
+              </article>
+            </div>
+            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
+          </div>
+        </section>
+
         <!-- 桌面快捷方式 -->
         <section class="shortcut" id="shortcut">
           <h2>把工作台放到电脑桌面</h2>
@@ -565,7 +564,7 @@
         </section>
 
         <footer class="foot">
-          巡视顺序：一楼工位 → 大屏 → 二楼运营 → 三楼收尾 → 四楼已结束，点上面「开始巡视」，3D 镜头会按这个顺序飞一遍。状态和每条线的待办清单每 60 秒自动从 GitHub 上的 status.json 同步一次，更新了就自动刷新；断网取不到时，页面会继续显示上次取到的内容，不会变空白。
+          巡视顺序：一楼等我决定 → 大屏 → 二楼正在运行 → 三楼等待最终确认 → 四楼已完成归档 → 五楼长期任务，点上面「开始巡视」，3D 镜头会按这个顺序飞一遍。状态和每条线的待办清单每 60 秒自动从 GitHub 上的 status.json 同步一次，更新了就自动刷新；断网取不到时，页面会继续显示上次取到的内容，不会变空白。
         </footer>
       </div>
     </div>
@@ -645,12 +644,12 @@
       // 巡视：相机沿 一楼工位 → 大屏 → 二楼 → 三楼 移动（无 WebGL 时退回滚动定位）
       (function(){
         var steps=[
-          {pose:'floor1', el:'floor1', name:'一楼工位', desc:'执行层：AI 热点每天 07:30 推送，视频拆解卡在 Viggle。'},
-          {pose:'screen', el:'stage3d', name:'大屏', desc:'后墙大屏 16.9 × 7.1：5 条活动线，2 条正在干、2 条等你拍板、1 条卡住。'},
-          {pose:'floor2', el:'floor2', name:'二楼运营', desc:'圣诞树 v5 已交付，就等你定卖法；山岚小镇在二楼正中。'},
-          {pose:'floor3', el:'floor3', name:'三楼收尾', desc:'董事长办公室：短剧 V1.11 定稿，待办清单等你拍板。'},
-          {pose:'floor4', el:'archiveFloor', name:'四楼已结束', desc:'已结束层：Workbuddy 和化学 3D 都收在这里，点工位看总结。'},
-          {pose:'floor2', el:'floorDyn', name:'新增线工位', desc:'新加的线会自动出现在这里，3D 楼二楼正中就是它的工位。巡视到此结束。'}
+          {pose:'floor1', el:'floor1', name:'一楼 · 等我决定', desc:'新任务先落在这层：圣诞树等你定卖法，视频拆解卡在 Viggle。'},
+          {pose:'screen', el:'stage3d', name:'大屏', desc:'后墙大屏 16.9 × 7.1：5 条活动线，3 条正在干、1 条等你拍板、1 条卡住。'},
+          {pose:'floor2', el:'floor2', name:'二楼 · 正在运行', desc:'正在干的活：短剧 V1.11 定稿，山岚小镇正在学拆解。'},
+          {pose:'floor3', el:'floor3', name:'三楼 · 等待最终确认', desc:'做完的任务先到这层，等你最后确认：归档，还是打回去重新优化。'},
+          {pose:'floor4', el:'archiveFloor', name:'四楼 · 已完成归档', desc:'已完成归档：Workbuddy 和化学 3D 都收在这里，点工位看总结。'},
+          {pose:'floor5', el:'floor5', name:'五楼 · 长期任务', desc:'长期任务住在顶层不流动：AI 热点每天早上 07:30 准时推送。巡视到此结束。'}
         ];
         var bar=document.getElementById('tourbar'), stepEl=document.getElementById('tourStep'), descEl=document.getElementById('tourDesc');
         var idx=-1;
@@ -726,6 +725,17 @@
           if(raw.indexOf('收尾')>-1||raw.indexOf('完成')>-1) return 'done';
           return null;
         }
+        // stage：5 层流水线分层（longterm 5F / archived 4F / confirm 3F / running 2F / pending 1F）
+        function normStage(v){
+          if(v == null) return null;
+          var s = String(v).trim().toLowerCase();
+          if(s==='longterm'||s==='long-term'||s==='long_term'||s==='长期'||s==='长期任务') return 'longterm';
+          if(s==='archived'||s==='archive'||s==='done'||s==='已完成归档'||s==='已归档'||s==='归档') return 'archived';
+          if(s==='confirm'||s==='review'||s==='等待最终确认'||s==='等确认'||s==='待确认') return 'confirm';
+          if(s==='running'||s==='doing'||s==='in_progress'||s==='in-progress'||s==='正在运行'||s==='正在干'||s==='进行中') return 'running';
+          if(s==='pending'||s==='wait'||s==='waiting'||s==='decision'||s==='等我决定'||s==='等你拍板'||s==='待决定') return 'pending';
+          return null;
+        }
         function pickStr(obj, keys){
           for(var i=0;i<keys.length;i++){ var v=obj[keys[i]]; if(typeof v==='string' && v.trim()) return v.trim(); }
           return null;
@@ -782,7 +792,7 @@
             var named = { name: NAMES[key] || displayName, en: (entry && typeof entry==='object') ? pickStr(entry, ['en','english']) : null };
             if(typeof entry==='string'){
               var st = normStatus(entry);
-              out[key] = { status: st, label: st ? null : entry, headline:null, next:null, items:null, tasks:null, progress:null, name:named.name, en:named.en };
+              out[key] = { status: st, label: st ? null : entry, headline:null, next:null, items:null, tasks:null, progress:null, name:named.name, en:named.en, stage:null };
               return;
             }
             if(typeof entry!=='object') return;
@@ -791,6 +801,7 @@
             if(label && normStatus(label)===status) label = null; // label 只是状态词时用默认文案
             out[key] = {
               status: status,
+              stage: normStage(entry.stage || entry.floor || entry.layer),
               label: label,
               headline: pickStr(entry, ['headline','title','summary','desc','description']),
               next: pickStr(entry, ['next','nextStep','note','remark']),
@@ -866,8 +877,20 @@
           if(name && !NAMES[key]) NAMES[key]=name;
           if(en && !ENS[key]) ENS[key]=en;
         }
+        // stage → 楼层：卡片按 stage 落到对应楼层的列表里，stage 一变就自动挪过去
+        var STAGE_FLOORS = { pending:'floor1', running:'floor2', confirm:'floor3', archived:'archiveFloor', longterm:'floor5' };
+        var STAGE_CARD_HOSTS = { pending:'floor1Cards', running:'floor2Cards', confirm:'floor3Cards', longterm:'floor5Cards' };
+        function placeCardByStage(card, stage){
+          if(!card || !stage) return;
+          var hostId = STAGE_CARD_HOSTS[stage];
+          if(!hostId) return; // archived 由归档区处理
+          var host = document.getElementById(hostId);
+          if(!host || card.parentNode === host) return;
+          host.appendChild(card);
+        }
         function createCard(key, info){
-          var wrap=document.getElementById('dynamicCards');
+          var stage=(info && info.stage) || 'pending';
+          var wrap=document.getElementById(STAGE_CARD_HOSTS[stage] || 'floor1Cards');
           if(!wrap) return null;
           registerLine(key, info && info.name, info && info.en);
           var st=(info && info.status) || 'doing';
@@ -880,7 +903,10 @@
           var enEl=document.createElement('div'); enEl.className='en mono'; enEl.textContent=ENS[key]||String(key).toUpperCase();
           left.appendChild(h); left.appendChild(enEl);
           var pill=document.createElement('span'); pill.className='pill s-'+st; pill.textContent=(info && info.label) || LABELS[st] || st;
-          top.appendChild(left); top.appendChild(pill);
+          var pillWrap=document.createElement('span'); pillWrap.style.display='flex'; pillWrap.style.gap='6px';
+          pillWrap.appendChild(pill);
+          if(stage==='longterm'){ var lg=document.createElement('span'); lg.className='pill s-long'; lg.textContent='长期'; pillWrap.appendChild(lg); }
+          top.appendChild(left); top.appendChild(pillWrap);
           card.appendChild(top);
           var head=document.createElement('p'); head.className='headline'; head.textContent=(info && info.headline) || '新加的线，已经自动建好工位。';
           card.appendChild(head);
@@ -1228,7 +1254,16 @@
           if(!card && info) card=createCard(key, info);
           if(window.WB3D && window.WB3D.ensureLine && info){
             var st0=info.status || (card ? card.getAttribute('data-status') : 'doing');
-            window.WB3D.ensureLine(key, { name: NAMES[key] || info.name || key, en: ENS[key] || '', status: st0, label: info.label || LABELS[st0] || '', color: COLORS[st0] || '#2fbf71', tasks: info.tasks });
+            window.WB3D.ensureLine(key, { name: NAMES[key] || info.name || key, en: ENS[key] || '', status: st0, label: info.label || LABELS[st0] || '', color: COLORS[st0] || '#2fbf71', tasks: info.tasks, stage: info.stage });
+          }
+          if(card && info && info.stage){
+            placeCardByStage(card, info.stage);
+            var lp0=card.querySelector('.pill.s-long');
+            if(info.stage==='longterm' && !lp0){
+              var stPill=card.querySelector('.pill');
+              if(stPill){ var lg0=document.createElement('span'); lg0.className='pill s-long'; lg0.textContent='长期'; stPill.insertAdjacentElement('afterend', lg0); }
+            } else if(info.stage!=='longterm' && lp0){ lp0.remove(); }
+            if(window.WB3D && window.WB3D.setLineStage) window.WB3D.setLineStage(key, info.stage);
           }
           if(card && info){
             if(info.status){
@@ -1264,7 +1299,7 @@
           // 同步 3D 工位（颜色 + 标签 + 待办件数）
           if(window.WB3D && window.WB3D.setLineStatus){
             var st2=info && info.status ? info.status : (card ? card.getAttribute('data-status') : null);
-            if(st2) window.WB3D.setLineStatus(key, { status:st2, label:(info && info.label) || LABELS[st2], color:COLORS[st2], tasks:(info ? info.tasks : null) });
+            if(st2) window.WB3D.setLineStatus(key, { status:st2, label:(info && info.label) || LABELS[st2], color:COLORS[st2], tasks:(info ? info.tasks : null), stage:(info && info.stage), card:CARD_IDS[key] });
           }
         }
         function allCards(){
@@ -1330,7 +1365,7 @@
               dl.appendChild(li);
             });
             var dt=document.getElementById('decideTitle');
-            if(dt) dt.textContent='董事长待办 · 等你拍板（'+counts.wait+' 件）';
+            if(dt) dt.textContent='等我决定 · 待拍板（'+counts.wait+' 件）';
           }
           return counts;
         }
@@ -1450,13 +1485,13 @@
         function fail(){ errEl.classList.add('on'); var lv=document.getElementById('glLoading'); if(lv) lv.classList.add('off'); var t=document.querySelector('.gl-tools'); if(t) t.style.display='none'; var h=document.querySelector('.gl-hint'); if(h) h.style.display='none'; }
 
         var LINES = {
-          ai:    { name:'AI 热点线',   en:'AI DAILY BRIEF',     status:'doing', label:'正在干',   color:'#2fbf71', card:'card-ai', tasks:['明天 07:30 首跑后看效果'] },
-          video: { name:'视频拆解线', en:'VIDEO BREAKDOWN',    status:'stuck', label:'卡住',     color:'#f2604d', card:'card-video', tasks:['Viggle 测试等你拍板','红果扒片等可播录屏','羊叔逐字稿等视频文件','Xpert 链接等你选'] },
-          chem:  { name:'化学3D',  en:'CHEMISTRY 3D',       status:'done',  label:'已结束',   color:'#9fb4a8', card:'card-arch-chem', tasks:[] },
-          wb:    { name:'Workbuddy',en:'WORKBUDDY PACKAGES', status:'done', label:'已结束',   color:'#9fb4a8', card:'card-arch-wb', tasks:[] },
-          tree:  { name:'圣诞树线',    en:'PARTICLE TREE',      status:'wait',  label:'等你拍板', color:'#e8a33d', card:'card-tree', tasks:['等你提供照片和标题','定卖视频还是互动页','圣诞小镇复刻还没做','DSH 皮肤学哪部分','手机真机测试未确认'] },
-          drama: { name:'短剧线',      en:'SHORT DRAMA',        status:'wait',  label:'等你拍板', color:'#e8a33d', card:'card-drama', tasks:['待改清单剩半项+3项','Gemini 改 EP02 等继续','EP01 投流版两个决定','换骨 skill 等你评论'] },
-          shanlan:{ name:'山岚小镇',   en:'SHANLAN TOWN',       status:'wait',  label:'等你拍板', color:'#e8a33d', card:'card-shanlan', tasks:['选 A/B/C/D 方向'] }
+          ai:    { name:'AI 热点线',   en:'AI DAILY BRIEF',     status:'doing', label:'长期任务', color:'#7c5cff', card:'card-ai', stage:'longterm', tasks:[] },
+          video: { name:'视频拆解线', en:'VIDEO BREAKDOWN',    status:'stuck', label:'卡住',     color:'#f2604d', card:'card-video', stage:'pending', tasks:[] },
+          chem:  { name:'化学3D',  en:'CHEMISTRY 3D',       status:'done',  label:'已结束',   color:'#9fb4a8', card:'card-arch-chem', stage:'archived', tasks:[] },
+          wb:    { name:'Workbuddy',en:'WORKBUDDY PACKAGES', status:'done', label:'已结束',   color:'#9fb4a8', card:'card-arch-wb', stage:'archived', tasks:[] },
+          tree:  { name:'圣诞树线',    en:'PARTICLE TREE',      status:'wait',  label:'等你拍板', color:'#e8a33d', card:'card-tree', stage:'pending', tasks:[] },
+          drama: { name:'短剧线',      en:'SHORT DRAMA',        status:'doing', label:'正在干',   color:'#2fbf71', card:'card-drama', stage:'running', big:true, tasks:[] },
+          shanlan:{ name:'山岚小镇',   en:'SHANLAN TOWN',       status:'doing', label:'正在干',   color:'#2fbf71', card:'card-shanlan', stage:'running', tasks:[] }
         };
         var FONT = '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
 
@@ -1551,25 +1586,25 @@
           var x=c.getContext('2d');
           x.fillStyle='#101713'; x.fillRect(0,0,640,800);
           x.fillStyle='#e8a33d'; x.fillRect(0,0,640,12);
-          x.fillStyle='#eef4f0'; x.font='900 46px '+FONT; x.fillText('董事长待办',44,86);
-          x.fillStyle='#e8a33d'; x.font='700 36px '+FONT; x.fillText('等你拍板 · 3 件',44,140);
+          x.fillStyle='#eef4f0'; x.font='900 46px '+FONT; x.fillText('等待最终确认',44,86);
+          x.fillStyle='#e8a33d'; x.font='700 36px '+FONT; x.fillText('归档，还是重新优化',44,140);
           x.strokeStyle='rgba(255,255,255,0.16)'; x.lineWidth=2; x.beginPath(); x.moveTo(44,176); x.lineTo(596,176); x.stroke();
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('1',44,248);
-          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('圣诞树卖法',104,246);
+          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('做完的任务',104,246);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('卖视频还是卖互动页',104,300);
-          x.fillText('定了才能继续推交付',104,346);
+          x.fillText('到这层等你最后确认',104,300);
+          x.fillText('',104,346);
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('2',44,452);
-          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('短剧待改清单',104,450);
+          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('确认归档',104,450);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('剩半项 + 评审新增 3 项',104,504);
-          x.fillText('什么时候统一开改，你说了算',104,550);
+          x.fillText('进四楼已完成归档',104,504);
+          x.fillText('',104,550);
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('3',44,642);
-          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('山岚小镇方向',104,640);
+          x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('重新优化',104,640);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('学拆解 / 复刻 / 私信 / 先放着',104,694);
+          x.fillText('打回二楼继续做',104,694);
           x.fillStyle='#5f7267'; x.font='600 30px "IBM Plex Mono",monospace';
-          x.fillText('SNAPSHOT 2026-12-07 14:09',44,758);
+          x.fillText('5 层流水线 · 状态一变自动挪层',44,758);
           var t=new THREE.CanvasTexture(c); t.anisotropy=4; t.colorSpace=THREE.SRGBColorSpace; return t;
         }
 
@@ -1587,6 +1622,7 @@
           setFilter: function(f){ if(WB.setFilter) WB.setFilter(f); },
           ensureLine: function(key, info){ if(WB.ensureLine) WB.ensureLine(key, info); else { (WB.pendingLines = WB.pendingLines || {})[key] = info; } },
           setLineStatus: function(key, info){ if(WB.setLineStatus) WB.setLineStatus(key, info); else { (WB.pendingLive = WB.pendingLive || {})[key] = info; } },
+          setLineStage: function(key, stage){ if(WB.setLineStage) WB.setLineStage(key, stage); else { (WB.pendingStage = WB.pendingStage || {})[key] = stage; } },
           setCompleted: function(items){ if(WB.setCompleted) WB.setCompleted(items); else { WB.pendingCompleted = items; } },
           tickClock: function(d){
             var p=function(v){return String(v).padStart(2,'0');};
@@ -1612,13 +1648,13 @@
           scene.fog = new THREE.Fog(0x0d1210, 58, 115);
 
           var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
-          camera.position.set(18, 13.5, 23);
+          camera.position.set(18, 17, 25);
 
           var pmrem = new THREE.PMREMGenerator(renderer);
           if(THREE.RoomEnvironment){ scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture; }
 
           var controls = new THREE.OrbitControls(camera, renderer.domElement);
-          controls.target.set(0, 5.6, 0);
+          controls.target.set(0, 7.5, 0);
           controls.enableDamping = true; controls.dampingFactor = 0.06;
           controls.minDistance = 7; controls.maxDistance = 60;
           controls.maxPolarAngle = Math.PI * 0.55;
@@ -1661,8 +1697,8 @@
             (parent||building).add(m); return m;
           }
 
-          var floorNames = ['1F · 执行层','2F · 运营层','3F · 董事长办公室','4F · 已结束层'];
-          for(var f=0; f<4; f++){
+          var floorNames = ['1F · 等我决定','2F · 正在运行','3F · 等待最终确认','4F · 已完成归档','5F · 长期任务'];
+          for(var f=0; f<5; f++){
             var base = f*FH, top = base+0.36;
             var slab = box3(W, 0.36, D, slabMat, 0, base+0.18, 0);
             box3(W, 0.1, 0.12, slabEdge, 0, base+0.05, D/2+0.02);
@@ -1686,15 +1722,15 @@
             tag.position.set(-W/2+2.1, base+0.18, D/2+0.09); building.add(tag);
           }
           // roof
-          box3(W, 0.36, D, slabMat, 0, 4*FH+0.18, 0);
-          box3(W+0.5, 0.14, D+0.5, slabEdge, 0, 4*FH+0.42, 0);
+          box3(W, 0.36, D, slabMat, 0, 5*FH+0.18, 0);
+          box3(W+0.5, 0.14, D+0.5, slabEdge, 0, 5*FH+0.42, 0);
           // columns
           [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
-            var col = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 4*FH+0.4, 14), colMat);
-            col.position.set(c[0]*(W/2-0.3), (4*FH)/2, c[1]*(D/2-0.3)); col.castShadow = true; building.add(col);
+            var col = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 5*FH+0.4, 14), colMat);
+            col.position.set(c[0]*(W/2-0.3), (5*FH)/2, c[1]*(D/2-0.3)); col.castShadow = true; building.add(col);
           });
           // elevator shaft
-          var shaft = box3(1.7, 4*FH, 2.3, new THREE.MeshPhysicalMaterial({ color:0x5f7d8c, roughness:0.15, metalness:0.4, transparent:true, opacity:0.5 }), W/2-1.15, (4*FH)/2, -D/2+1.35);
+          var shaft = box3(1.7, 5*FH, 2.3, new THREE.MeshPhysicalMaterial({ color:0x5f7d8c, roughness:0.15, metalness:0.4, transparent:true, opacity:0.5 }), W/2-1.15, (5*FH)/2, -D/2+1.35);
           shaft.castShadow = false;
 
           // big screen 16.9 x 7.1 on back wall, spanning 1F-2F
@@ -1816,6 +1852,10 @@
             if(info.label) st.line.label = info.label;
             if(info.color) st.line.color = info.color;
             if(info.tasks!=null) st.line.tasks = info.tasks;
+            if(info.stage) st.line.stage = info.stage;
+            if(info.card){ st.line.card = info.card; if(st.rec.hit) st.rec.hit.userData.cardId = info.card; }
+            // 长期任务（5F）固定用紫色 +「长期任务」标签，不跟 status 颜色走
+            if(st.line.stage === 'longterm'){ st.line.color = '#7c5cff'; st.line.label = '长期任务'; }
             st.rec.status = st.line.status;
             var c = new THREE.Color(st.line.color);
             st.ringMat.emissive.copy(c);
@@ -1830,53 +1870,86 @@
           };
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
           WB.hitMeshes = [];
-          var F1 = 0.36, F2 = FH+0.36, F3 = 2*FH+0.36, F4 = 3*FH+0.36;
-          makeStation('ai', LINES.ai,    { x:-5.9, floorY:F1, z:1.7 });
-          makeStation('video', LINES.video, { x: 0,   floorY:F1, z:2.1 });
-          makeStation('shanlan', LINES.shanlan, { x: 0, floorY:F2, z:2.0 });
-          makeStation('tree', LINES.tree,  { x: 4.6, floorY:F2, z:1.8 });
-          makeStation('drama', LINES.drama, { x: 0,   floorY:F3, z:-0.6, big:true });
-          // 4F 已结束层：Workbuddy / 化学3D 各一个工位（灰色收尾样式，点工位看总结）
-          makeStation('wb', LINES.wb,    { x:-4.6, floorY:F4, z:1.8 });
-          makeStation('chem', LINES.chem,  { x: 4.6, floorY:F4, z:1.8 });
+          var F1 = 0.36, F2 = FH+0.36, F3 = 2*FH+0.36, F4 = 3*FH+0.36, F5 = 4*FH+0.36;
+          // ---- 楼层工位槽位：stage 一变，工位按这张表挪到对应楼层 ----
+          // 每层前排 z=1.8、后排 z=-3.4；2F 中央留给短剧大桌；3F 左侧是沙发、右侧是确认板，只用右前和后排
+          var STAGE_FLOOR_Y = { pending:F1, running:F2, confirm:F3, archived:F4, longterm:F5 };
+          var STAGE_SLOTS = {
+            pending:  [ {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:-5.9,z:-3.4}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
+            running:  [ {x:0,z:-0.6}, {x:4.6,z:1.8}, {x:-4.6,z:1.8}, {x:-4.6,z:-3.4}, {x:4.6,z:-3.4} ],
+            confirm:  [ {x:4.6,z:1.8}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
+            archived: [ {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:-5.9,z:-3.4}, {x:0,z:-3.4}, {x:5.9,z:-3.4} ],
+            longterm: [ {x:0,z:1.8}, {x:-4.6,z:1.8}, {x:4.6,z:1.8}, {x:0,z:-3.4} ]
+          };
+          var slotTaken = {};
+          function takeSlot(stage, preferIdx){
+            var arr = STAGE_SLOTS[stage] || STAGE_SLOTS.pending;
+            if(preferIdx!=null && arr[preferIdx] && !slotTaken[stage+'/'+preferIdx]){ slotTaken[stage+'/'+preferIdx]=true; return {slot:arr[preferIdx], idx:preferIdx}; }
+            for(var i=0;i<arr.length;i++){ if(!slotTaken[stage+'/'+i]){ slotTaken[stage+'/'+i]=true; return {slot:arr[i], idx:i}; } }
+            return null;
+          }
+          function freeSlot(stage, idx){ if(stage!=null && idx!=null) delete slotTaken[stage+'/'+idx]; }
+          function placeStation(key, line, stage, slotIdx){
+            var st = stage || line.stage || 'pending';
+            var taken = takeSlot(st, slotIdx);
+            if(!taken) return null;
+            var g = makeStation(key, line, { x:taken.slot.x, floorY:STAGE_FLOOR_Y[st], z:taken.slot.z, big:!!line.big });
+            var rec = WB.stationByKey[key].rec;
+            rec.slot = { stage: st, idx: taken.idx };
+            return g;
+          }
+          // 初始工位按 stage 落位：1F 圣诞树/视频拆解，2F 短剧大桌/山岚小镇，4F Workbuddy/化学3D，5F AI热点
+          placeStation('tree', LINES.tree, 'pending', 0);
+          placeStation('video', LINES.video, 'pending', 1);
+          placeStation('drama', LINES.drama, 'running', 0);
+          placeStation('shanlan', LINES.shanlan, 'running', 1);
+          placeStation('wb', LINES.wb, 'archived', 0);
+          placeStation('chem', LINES.chem, 'archived', 1);
+          placeStation('ai', LINES.ai, 'longterm', 0);
           WB.completedKeys = { wb: WB.stationByKey['wb'].rec, chem: WB.stationByKey['chem'].rec };
-          WB.completedKeys['wb'].f4Slot = 0;
-          WB.completedKeys['chem'].f4Slot = 1;
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
-          // 动态新线工位：没见过的线自动在后排空位补一个工位，工位满了也不报错（卡片照常显示）
-          var dynSlots=[
-            { x:-5.9, floorY:F1, z:-3.4 }, { x:0, floorY:F1, z:-3.4 }, { x:5.9, floorY:F1, z:-3.4 },
-            { x:-4.6, floorY:F2, z:-3.4 }, { x:4.6, floorY:F2, z:-3.4 },
-            { x:5.8, floorY:F3, z:2.0 }, { x:-5.8, floorY:F3, z:-3.0 }
-          ];
-          var dynSlotIdx=0;
+          // 动态新线工位：没见过的线按它的 stage 落到对应楼层（没写 stage 默认 1F 等我决定），工位满了也不报错（卡片照常显示）
           WB.ensureLine=function(key, info){
             if(WB.stationByKey[key]) return;
-            if(dynSlotIdx>=dynSlots.length) return;
             var st=(info && info.status) || 'doing';
-            var line={ name:(info && info.name) || key, en:(info && info.en) || String(key).toUpperCase(), status:st, label:(info && info.label) || st, color:(info && info.color) || '#2fbf71', tasks:(info && info.tasks) || null, card:'card-'+String(key).replace(/[^a-z0-9_-]/gi,'-') };
-            makeStation(key, line, dynSlots[dynSlotIdx++]);
+            var stage=(info && info.stage) || 'pending';
+            var line={ name:(info && info.name) || key, en:(info && info.en) || String(key).toUpperCase(), status:st, label:(info && info.label) || st, color:(info && info.color) || '#2fbf71', tasks:(info && info.tasks) || null, card:'card-'+String(key).replace(/[^a-z0-9_-]/gi,'-'), stage:stage };
+            if(stage==='longterm'){ line.color='#7c5cff'; line.label='长期任务'; }
+            placeStation(key, line, stage, null);
           };
+          // stage 一变就挪工位：改 status.json 里某条线的 stage，下次 60 秒同步就自动把它挪到对应楼层，不用改 HTML
+          WB.setLineStage=function(key, stage){
+            var st=WB.stationByKey[key];
+            if(!st || !stage || !STAGE_SLOTS[stage]) return;
+            var rec=st.rec;
+            var cur=rec.slot;
+            if(cur && cur.stage===stage) return;
+            var taken=takeSlot(stage, null);
+            if(!taken) return;
+            if(cur) freeSlot(cur.stage, cur.idx);
+            rec.slot={ stage:stage, idx:taken.idx };
+            st.line.stage=stage;
+            rec.group.position.set(taken.slot.x, STAGE_FLOOR_Y[stage], taken.slot.z);
+          };
+          if(WB.pendingStage){ Object.keys(WB.pendingStage).forEach(function(k){ WB.setLineStage(k, WB.pendingStage[k]); }); WB.pendingStage=null; }
           if(WB.pendingLines){ Object.keys(WB.pendingLines).forEach(function(k){ WB.ensureLine(k, WB.pendingLines[k]); }); WB.pendingLines=null; }
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
 
-          // 4F 已结束层：工位从 status.json 的 completed 数组渲染（新增的已结束项目自动补位，撤掉的不再显示）
-          var F4_SLOTS=[
-            { x:-4.6, floorY:F4, z:1.8 }, { x:4.6, floorY:F4, z:1.8 },
-            { x:-5.9, floorY:F4, z:-3.4 }, { x:0, floorY:F4, z:-3.4 }, { x:5.9, floorY:F4, z:-3.4 }
-          ];
-          var f4SlotUsed=[true, true, false, false, false];
+          // 4F 已完成归档：工位从 status.json 的 completed 数组渲染（新增的已结束项目自动补位，撤掉的不再显示）
+          // 已有工位但还没进归档的（比如刚从 3F 确认归档），直接挪到 4F 并刷成已结束样式
           WB.setCompleted=function(items){
             if(!items) return;
             var seen={};
             items.forEach(function(it){
               if(!it || !it.key) return;
               seen[it.key]=true;
-              var line={ name:it.name||it.key, en:it.en||'', status:'done', label:'已结束', color:'#9fb4a8', card:'card-arch-'+it.key, tasks:[] };
+              var line={ name:it.name||it.key, en:it.en||'', status:'done', label:'已结束', color:'#9fb4a8', card:'card-arch-'+it.key, tasks:[], stage:'archived' };
               var st=WB.stationByKey[it.key];
-              if(st && WB.completedKeys[it.key]){
-                st.line.name=line.name; st.line.en=line.en; st.line.status='done'; st.line.label='已结束'; st.line.color='#9fb4a8'; st.line.tasks=[];
+              if(st){
+                WB.setLineStage(it.key, 'archived');
+                st.line.name=line.name; st.line.en=line.en; st.line.status='done'; st.line.label='已结束'; st.line.color='#9fb4a8'; st.line.tasks=[]; st.line.stage='archived'; st.line.card=line.card;
                 st.rec.status='done';
+                if(st.rec.hit) st.rec.hit.userData.cardId=line.card;
                 var c=new THREE.Color('#9fb4a8');
                 st.ringMat.emissive.copy(c); st.beaconMat.emissive.copy(c); st.mugMat.color.copy(c);
                 var oldLabel=st.sprite.material.map;
@@ -1884,27 +1957,24 @@
                 if(oldLabel) oldLabel.dispose();
                 var newMon=monitorTexture(st.line);
                 st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.emissiveMap=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); });
-              } else if(!st){
-                var slotIdx=-1;
-                for(var i=0;i<F4_SLOTS.length;i++){ if(!f4SlotUsed[i]){ slotIdx=i; break; } }
-                if(slotIdx<0) return;
-                f4SlotUsed[slotIdx]=true;
-                makeStation(it.key, line, { x:F4_SLOTS[slotIdx].x, floorY:F4_SLOTS[slotIdx].floorY, z:F4_SLOTS[slotIdx].z });
-                WB.completedKeys[it.key]=WB.stationByKey[it.key].rec;
-                WB.completedKeys[it.key].f4Slot=slotIdx;
+                WB.completedKeys[it.key]=st.rec;
+              } else {
+                placeStation(it.key, line, 'archived', null);
+                if(WB.stationByKey[it.key]) WB.completedKeys[it.key]=WB.stationByKey[it.key].rec;
               }
             });
             Object.keys(WB.completedKeys).forEach(function(k){
               if(seen[k]) return;
               var rec=WB.completedKeys[k];
               var st2=WB.stationByKey[k];
-              if(st2){
+              // 还在 4F 才删工位；已经挪回活动楼层的（比如取消归档），只从归档登记里去掉
+              if(st2 && rec.slot && rec.slot.stage==='archived'){
                 building.remove(st2.rec.group);
                 if(st2.rec.hit){ var hi=WB.hitMeshes.indexOf(st2.rec.hit); if(hi>=0) WB.hitMeshes.splice(hi,1); }
                 var si=WB.stations.indexOf(st2.rec); if(si>=0) WB.stations.splice(si,1);
+                freeSlot(rec.slot.stage, rec.slot.idx);
                 delete WB.stationByKey[k];
               }
-              if(rec && rec.f4Slot!=null) f4SlotUsed[rec.f4Slot]=false;
               delete WB.completedKeys[k];
             });
           };
@@ -1947,12 +2017,13 @@
 
           // ---- camera poses & patrol ----
           var POSES = {
-            home:   { p:[18, 13.5, 23],   t:[0, 5.6, 0] },
+            home:   { p:[18, 17, 25],     t:[0, 7.5, 0] },
             floor1: { p:[5.4, 2.6, 12.8], t:[-0.8, 1.6, 0.6] },
             screen: { p:[0, 4.9, 16],     t:[0, 4.7, -5.2] },
             floor2: { p:[-13, 7.8, 12],   t:[0, 5.4, 0] },
             floor3: { p:[10.5, 12, 12.5], t:[0, 8.7, -0.4] },
-            floor4: { p:[10.5, 15.5, 13], t:[0, 11.9, 0] }
+            floor4: { p:[10.5, 15.5, 13], t:[0, 11.9, 0] },
+            floor5: { p:[10.5, 19, 13],   t:[0, 15.5, 0] }
           };
           WB.flyTo = function(name){
             var pose = POSES[name]; if(!pose) return;
