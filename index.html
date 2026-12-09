@@ -141,6 +141,15 @@
       #archiveDetails summary{ cursor:pointer; color:var(--muted); font-size:14px; font-weight:700; margin:2px 0 12px; list-style-position:inside; }
       #archiveDetails summary:hover{ color:var(--ink); }
       .archive-card{ opacity:.94; }
+      /* 日常记录 · 按天溯源 */
+      .daily-log .floor-no{ font-size:30px; }
+      .daily-list{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+      .daily-list li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:14.5px; line-height:1.6; }
+      .daily-list .d-date{ font-size:13px; color:var(--muted); font-weight:700; }
+      .daily-list .d-task{ font-weight:900; }
+      .daily-list .d-note{ color:var(--muted); font-size:13.5px; flex-basis:100%; }
+      .daily-list li.done .d-task{ color:var(--muted); }
+      .daily-list li .pill{ margin-left:auto; }
       .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:10px; }
       .card.hidden{ display:none; }
@@ -534,6 +543,21 @@
           </div>
         </section>
 
+        <!-- 日常记录 · 按天溯源 -->
+        <section class="floor daily-log" id="dailyLogSection">
+          <div class="floor-rail"><div class="floor-no mono">日志</div><div class="floor-name">日常记录</div></div>
+          <div class="floor-body">
+            <h2>日常记录 · 按天溯源</h2>
+            <p class="sub">提醒、每日推送这类日常小事也记在这里：哪天提醒过、哪天做完了，以后直接按日期翻。</p>
+            <ul class="daily-list" id="dailyLogList">
+              <li class="done"><span class="d-date mono">2026-12-09</span><span class="d-task">改开题报告</span><span class="d-note">12-08 让你 10:00 提醒，10:00 已提醒，你今天说完成了</span><span class="pill s-done">已完成</span></li>
+              <li><span class="d-date mono">2026-12-09</span><span class="d-task">搞反重力（下载 Windows 版，先免费试 Hydrogen）</span><span class="d-note">09:30 已提醒；安装包已下好（Downloads 里两个 166MB 的 Antigravity-x64.exe），等你双击安装</span><span class="pill s-wait">待办</span></li>
+              <li class="done"><span class="d-date mono">2026-12-09</span><span class="d-task">AI 每日热点推送</span><span class="d-note">07:30 推送已发主聊天，口播文件已附</span><span class="pill s-done">已完成</span></li>
+            </ul>
+            <p class="empty" id="dailyLogEmpty" hidden>还没有日常记录。</p>
+          </div>
+        </section>
+
         <div class="line-panel-backdrop" id="linePanelBackdrop"></div>
         <section class="line-panel" id="linePanel" role="dialog" aria-modal="true" aria-labelledby="lpName" hidden>
           <div class="lp-top">
@@ -759,7 +783,7 @@
         function normalize(json){
           var out = {};
           var src = null;
-          if(!json || typeof json!=='object') return { lines:out, completed:null, updated:null, recent:null };
+          if(!json || typeof json!=='object') return { lines:out, completed:null, daily_log:null, updated:null, recent:null };
           if(Array.isArray(json.lines)) src = json.lines;
           else if(json.lines && typeof json.lines==='object') src = json.lines;
           else if(Array.isArray(json.items)) src = json.items;
@@ -836,9 +860,27 @@
               return null;
             }).filter(function(x){ return x && x.name; });
           }
+          // 顶层 daily_log 数组：日常记录 [{date, task, status, completed_at, note, source}]，最新在前
+          var dailyLog = null;
+          if(Array.isArray(json.daily_log)){
+            dailyLog = json.daily_log.map(function(e){
+              if(typeof e==='string') return { date:'', task:e, status:'todo', completed_at:'', note:'' };
+              if(e && typeof e==='object'){
+                return {
+                  date: pickStr(e, ['date','day']) || '',
+                  task: pickStr(e, ['task','title','name']) || '',
+                  status: pickStr(e, ['status','state']) || 'todo',
+                  completed_at: pickStr(e, ['completed_at','completedAt','finished_at']) || '',
+                  note: pickStr(e, ['note','remark','desc','description']) || ''
+                };
+              }
+              return null;
+            }).filter(function(x){ return x && x.task; });
+          }
           return {
             lines: out,
             completed: completed,
+            daily_log: dailyLog,
             updated: pickStr(json, ['updated','updated_at','updatedAt','lastUpdated','last_updated','time']),
             recent: pickStr(json, ['recent','latest'])
           };
@@ -1545,12 +1587,43 @@
             ensureOpenBtn(card);
           });
         }
+        // 日常记录：按 status.json 的 daily_log 数组重绘；没写 daily_log 就保留页面自带快照
+        function renderDailyLog(items){
+          var host=document.getElementById('dailyLogList');
+          var empty=document.getElementById('dailyLogEmpty');
+          if(!host) return;
+          if(!items || !items.length){
+            host.innerHTML='';
+            if(empty) empty.hidden=false;
+            return;
+          }
+          if(empty) empty.hidden=true;
+          host.innerHTML='';
+          items.forEach(function(it){
+            var li=document.createElement('li');
+            var done = it.status==='done' || it.status==='completed' || it.status==='finished' || it.status==='已完成' || it.status==='完成';
+            if(done) li.className='done';
+            var d=document.createElement('span'); d.className='d-date mono'; d.textContent=it.date||it.completed_at||'';
+            var t=document.createElement('span'); t.className='d-task'; t.textContent=it.task||'';
+            li.appendChild(d); li.appendChild(t);
+            if(it.note){
+              var n=document.createElement('span'); n.className='d-note'; n.textContent=it.note;
+              li.appendChild(n);
+            }
+            var pill=document.createElement('span'); pill.className='pill '+(done?'s-done':'s-wait'); pill.textContent=done?'已完成':'待办';
+            li.appendChild(pill);
+            host.appendChild(li);
+          });
+        }
         function applyData(norm, fetchedAt){
           // 先处理归档：已结束的线先挪到 4F，腾出前排工位槽位，新线进来才能落到前排而不是后排
           // （找朋友就是这么被挤到一楼后排、藏在圣诞树工位后面的：视频拆解归档前占着前排槽位）
           if(norm.completed){
             renderArchive(norm.completed);
             if(window.WB3D && window.WB3D.setCompleted) window.WB3D.setCompleted(norm.completed);
+          }
+          if(norm.daily_log){
+            renderDailyLog(norm.daily_log);
           }
           Object.keys(norm.lines).forEach(function(k){ applyLine(k, norm.lines[k]); });
           // 已结束的线不在 lines 里了：把对应的快照卡片从主列表撤下（归档卡片没有 data-status，不受影响）
