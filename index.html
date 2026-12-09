@@ -311,6 +311,8 @@
       .wrap.list-collapsed > section.floor{ display:none; }
       .wrap.focus-mode > section.floor{ display:none; }
       .wrap.focus-mode > section.floor.focus-show{ display:grid; }
+      /* 筛选：没有符合条件的楼层整层藏起来（.filter-hide），而不是留空壳子 */
+      .wrap > section.floor.filter-hide{ display:none; }
       #listToggle{ margin-top:16px; font-weight:700; }
       .wrap.list-collapsed > #collapseBottomWrap{ display:none; }
     </style>
@@ -644,8 +646,12 @@
       })();
 
       // 状态筛选（同步 3D 工位变暗）
+      // 点了哪个筛选，下面详情就只留那类所在的楼层：没有符合条件的楼层整层藏起来，
+      // 不再留着“这间没有符合当前筛选的线”的空壳子；点“全部”就全回来。
+      // 只绑工具栏里带 data-filter 的 5 个筛选按钮——“展开/收起全部详情”也是 .chip，
+      // 以前也被绑上，点它会把 f 取成 null、误把全部卡片藏掉。
       (function(){
-        var chips=document.querySelectorAll('.chip');
+        var chips=document.querySelectorAll('.toolbar .chip[data-filter]');
         chips.forEach(function(chip){
           chip.addEventListener('click',function(){
             chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
@@ -659,6 +665,14 @@
               var vis=fl.querySelectorAll('.card[data-status]:not(.hidden)').length;
               var em=fl.querySelector('[data-empty]');
               if(em) em.style.display = vis===0 ? 'block':'none';
+              var show;
+              if(f==='all') show=true;
+              // 归档卡片是重绘的、没有 data-status，所以归档楼层按“已收尾”单独算
+              else if(fl.id==='archiveFloor') show = f==='done' && fl.querySelectorAll('.archive-card').length>0;
+              // 日常记录不是线，筛选时先收起来，点“全部”再回来
+              else if(fl.id==='dailyLogSection') show=false;
+              else show = vis>0;
+              fl.classList.toggle('filter-hide', !show);
             });
             if(window.WB3D && window.WB3D.setFilter) window.WB3D.setFilter(f);
           });
