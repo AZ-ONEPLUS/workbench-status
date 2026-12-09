@@ -107,5 +107,31 @@
       ]
     }
   ],
-  "updated_at": "2026-12-09T09:41:00+08:00"
+  "updated_at": "2026-12-09T10:29:00+08:00",
+  "daily_log": [
+    {
+      "date": "2026-12-09",
+      "task": "改开题报告",
+      "status": "done",
+      "completed_at": "2026-12-09",
+      "note": "12-08 让你 10:00 提醒，10:00 已提醒，你今天说完成了",
+      "source": "reminder"
+    },
+    {
+      "date": "2026-12-09",
+      "task": "搞反重力（下载 Windows 版，先免费试 Hydrogen）",
+      "status": "todo",
+      "completed_at": "",
+      "note": "09:30 已提醒；安装包已下好（Downloads 里两个 166MB 的 Antigravity-x64.exe），等你双击安装",
+      "source": "reminder"
+    },
+    {
+      "date": "2026-12-09",
+      "task": "AI 每日热点推送",
+      "status": "done",
+      "completed_at": "2026-12-09",
+      "note": "07:30 推送已发主聊天，口播文件已附",
+      "source": "daily"
+    }
+  ]
 }
