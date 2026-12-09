@@ -357,7 +357,7 @@
       <div class="hero">
         <div class="topbar">
           <div class="back-wrap">
-            <a class="back-btn" id="backChat" href="https://muse.ai" target="_blank" rel="noopener noreferrer">← 回到乖乖对话</a>
+            <a class="back-btn" id="backChat" href="https://muse.ai/?__pwa=1" target="_blank" rel="noopener noreferrer">← 回到乖乖对话</a>
             <div class="back-cap">点它在新标签页打开 Muse 对话入口（muse.ai），在对话列表里点开和乖乖的对话。从桌面文件打开也能用，不靠返回上一页。</div>
           </div>
           <span class="spacer"></span>
@@ -604,7 +604,7 @@
             </div>
           </div>
           <div class="lp-actions">
-            <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">回到乖乖对话 ↗</a>
+            <a href="https://muse.ai/?__pwa=1" target="_blank" rel="noopener noreferrer">回到乖乖对话 ↗</a>
             <button id="lpClose2" type="button">关掉，继续看屋</button>
           </div>
         </section>
@@ -638,7 +638,7 @@
         btn.addEventListener('click',function(e){
           // 链接本身已指向 https://muse.ai 且 target=_blank，这里再兜底一次，确保 file:// 打开时也新开标签页
           e.preventDefault();
-          window.open('https://muse.ai','_blank','noopener,noreferrer');
+          window.open('https://muse.ai/?__pwa=1','_blank','noopener,noreferrer');
           if(toast) toast.classList.add('on');
         });
       })();
@@ -2449,7 +2449,7 @@
             if(hits.length){
               var cid = hits[0].object.userData.cardId;
               if(!(window.WBOpenLine && window.WBOpenLine(cid))){
-                window.open('https://muse.ai', '_blank', 'noopener,noreferrer');
+                window.open('https://muse.ai/?__pwa=1', '_blank', 'noopener,noreferrer');
                 var toast = document.getElementById('backToast');
                 if(toast) toast.classList.add('on');
               }
