@@ -298,6 +298,22 @@
         .hero-scroll{ bottom:64px; }
       }
     </style>
+      <style id="layoutV2">
+      .strip-topwrap{ max-width:1180px; margin:12px auto 14px; padding:0 14px; }
+      html[data-hatch-view="widget"] .strip-topwrap{ display:none; }
+      .strip-slim{ margin-top:0; padding:12px 16px 10px; }
+      .strip-slim .stat .num{ font-size:clamp(22px,3vw,30px); }
+      .strip-slim .bar{ height:6px; margin-top:10px; }
+      .strip-slim .strip-foot{ margin-top:8px; font-size:12.5px; }
+      .intro-fold{ margin:4px 0 8px; }
+      .intro-fold > summary{ cursor:pointer; font-weight:700; font-size:15.5px; padding:8px 2px; }
+      .intro-fold .intro{ margin-top:8px; }
+      .wrap.list-collapsed > section.floor{ display:none; }
+      .wrap.focus-mode > section.floor{ display:none; }
+      .wrap.focus-mode > section.floor.focus-show{ display:grid; }
+      #listToggle{ margin-top:16px; font-weight:700; }
+      .wrap.list-collapsed > #collapseBottomWrap{ display:none; }
+    </style>
   </head>
   <body>
     <!-- Widget view -->
@@ -317,7 +333,27 @@
     </section>
 
     <div id="appView">
-      <!-- 全屏 3D 主页：打开就是这栋楼，点工位回对话 -->
+      <div class="strip-topwrap">
+        <!-- 大屏数据条 -->
+        <section class="strip strip-slim" aria-label="大屏数据">
+          <div class="strip-grid">
+            <div class="stat"><div class="num mono" id="stripTotal">5</div><div class="lab">项目线总数</div></div>
+            <div class="stat"><div class="num mono" id="stripDoing" style="color:#3ddc84">3</div><div class="lab"><span class="dot d-doing"></span>正在干</div></div>
+            <div class="stat"><div class="num mono" id="stripWait" style="color:#e8a33d">1</div><div class="lab"><span class="dot d-wait"></span>等你拍板</div></div>
+            <div class="stat"><div class="num mono" id="stripStuck" style="color:#f2604d">1</div><div class="lab"><span class="dot d-stuck"></span>卡住</div></div>
+          </div>
+          <div class="bar" id="statusBar" role="img" aria-label="状态分布：正在干 3 条，等你拍板 1 条，卡住 1 条，已结束 2 个项目">
+            <i id="barDoing" style="width:60%;background:#2fbf71"></i><i id="barWait" style="width:20%;background:#e8a33d"></i><i id="barStuck" style="width:20%;background:#f2604d"></i><i id="barDone" style="width:0%;background:#8fa398"></i>
+          </div>
+          <div class="strip-foot">
+            <span id="stripRecent">最近节点：<b>AI 热点每天 07:30 准时推送</b>（简报 + 口播稿，主聊天和微信各一份）</span>
+            <span id="stripDoneNote">已结束 2 个项目：Workbuddy、化学 3D</span>
+            <span>最后更新 <b id="stripUpdated">尚未同步</b></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 全屏 3D 主页：打开就是这间平层屋，点工位回对话 -->
       <div class="hero">
         <div class="topbar">
           <div class="back-wrap">
@@ -336,47 +372,31 @@
             <button class="gl-filter" id="glFilterBadge" type="button"></button>
             <div class="gl-hint">拖动旋转 · 滚轮 / 双指缩放 · 右键拖动平移<br />点任意一个工位，就能看到这条线的待办清单和进度，面板里也能回到乖乖对话。</div>
             <div class="gl-tools">
-              <button id="xrayBtn" type="button" aria-pressed="false">透视楼体</button>
+              <button id="xrayBtn" type="button" aria-pressed="false">透视墙体</button>
               <button id="resetCam" type="button">复位视角</button>
             </div>
-            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，全部 5 条线的详情都在下面的楼层列表里。</div></div>
+            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，全部 5 条线的详情都在下面的分区列表里。</div></div>
             <div class="gl-loading" id="glLoading"><div><span class="live-dot" aria-hidden="true"></span>3D 办公室搭建中…</div></div>
           </div>
         </section>
         <a class="hero-scroll" href="#contentStart">往下看 5 条线详情 ↓</a>
       </div>
 
-      <div class="wrap" id="contentStart">
+      <div class="wrap list-collapsed" id="contentStart">
+        <details class="intro-fold" id="introFold"><summary>五条线，一间真 3D 的平层屋 · 说明与同步状态（点开看）</summary>
         <header class="intro">
           <div>
-            <h1>五条线，一栋<em>真 3D</em> 的楼。</h1>
-            <p>五层流水线：1F 等我决定、2F 正在运行、3F 等待最终确认、4F 已完成归档、5F 长期任务，大屏 16.9 × 7.1 立在后墙上。楼能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一层层走完；点任意工位，就能看到它的待办清单和进度；点四楼已完成归档的工位，能看到那个项目的总结。任务状态一变，工位自动挪到对应楼层。</p>
+            <h1>五条线，一间<em>真 3D</em> 的平层屋。</h1>
+            <p>五个分区：等我决定、正在运行、等待最终确认、已完成归档、长期任务，大屏 16.9 × 7.1 立在后墙上。屋子能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一间间走完；点任意工位，就能看到它的待办清单和进度；点已完成归档那间的工位，能看到那个项目的总结。任务状态一变，工位自动挪到对应房间。</p>
           </div>
           <div class="stamp">
             <div>进度截至 <b>2026 年 12 月 7 日 14:09</b></div>
-            <div class="mono">FLOORS 5 · LINES 5 · SCREEN 16.9 × 7.1</div>
+            <div class="mono">ROOMS 5 · LINES 5 · SCREEN 16.9 × 7.1</div>
             <div class="live-status" id="liveStatus"><span class="live-dot" aria-hidden="true"></span><span id="liveText">实时同步：正在连接…</span><span>最后更新 <b id="lastUpdated">尚未同步</b></span></div>
             <div style="font-size:12.5px">每 60 秒自动从 GitHub 取一次状态，取不到时显示上次的内容</div>
           </div>
         </header>
-
-        <!-- 大屏数据条 -->
-        <section class="strip" aria-label="大屏数据">
-          <div class="strip-grid">
-            <div class="stat"><div class="num mono" id="stripTotal">5</div><div class="lab">项目线总数</div></div>
-            <div class="stat"><div class="num mono" id="stripDoing" style="color:#3ddc84">3</div><div class="lab"><span class="dot d-doing"></span>正在干</div></div>
-            <div class="stat"><div class="num mono" id="stripWait" style="color:#e8a33d">1</div><div class="lab"><span class="dot d-wait"></span>等你拍板</div></div>
-            <div class="stat"><div class="num mono" id="stripStuck" style="color:#f2604d">1</div><div class="lab"><span class="dot d-stuck"></span>卡住</div></div>
-          </div>
-          <div class="bar" id="statusBar" role="img" aria-label="状态分布：正在干 3 条，等你拍板 1 条，卡住 1 条，已结束 2 个项目">
-            <i id="barDoing" style="width:60%;background:#2fbf71"></i><i id="barWait" style="width:20%;background:#e8a33d"></i><i id="barStuck" style="width:20%;background:#f2604d"></i><i id="barDone" style="width:0%;background:#8fa398"></i>
-          </div>
-          <div class="strip-foot">
-            <span id="stripRecent">最近节点：<b>AI 热点每天 07:30 准时推送</b>（简报 + 口播稿，主聊天和微信各一份）</span>
-            <span id="stripDoneNote">已结束 2 个项目：Workbuddy、化学 3D</span>
-            <span>最后更新 <b id="stripUpdated">尚未同步</b></span>
-          </div>
-        </section>
+        </details>
 
         <!-- 工具栏 -->
         <div class="toolbar" role="group" aria-label="按状态筛选">
@@ -395,12 +415,14 @@
           <button id="tourEnd">结束巡视</button>
         </div>
 
+        <button class="chip" id="listToggle" type="button" aria-expanded="false">展开全部详情（5 条线 · 归档 · 日常记录） ↓</button>
+
         <!-- 1F · 等我决定 -->
         <section class="floor" id="floor1">
           <div class="floor-rail"><div class="floor-no mono">1F</div><div class="floor-name">等我决定</div><div class="floor-line"></div></div>
           <div class="floor-body">
-            <h2>一楼 · 等我决定</h2>
-            <p class="sub">新任务先落在这层：做不做、怎么做，等你一句话。点了开始做，就往上挪到二楼开干。</p>
+            <h2>等我决定</h2>
+            <p class="sub">新任务先落在这间：做不做、怎么做，等你一句话。点了开始做，就挪到隔壁正在运行那间开干。</p>
             <div class="cards" id="floor1Cards">
               <article class="card" id="card-tree" data-status="wait">
                 <div class="card-top"><div><h3>圣诞树线</h3><div class="en mono">PARTICLE TREE</div></div><span class="pill s-wait">等你拍板</span></div>
@@ -427,7 +449,7 @@
               </article>
 
             </div>
-            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
+            <p class="empty" data-empty>这间没有符合当前筛选的线。</p>
 
             <div class="decide">
               <h3 id="decideTitle">等我决定 · 待拍板（1 件）</h3>
@@ -442,8 +464,8 @@
         <section class="floor" id="floor2">
           <div class="floor-rail"><div class="floor-no mono">2F</div><div class="floor-name">正在运行</div><div class="floor-line"></div></div>
           <div class="floor-body">
-            <h2>二楼 · 正在运行</h2>
-            <p class="sub">你点了开始做的都在这层跑着。做完了就往上挪到三楼，等你最后确认。</p>
+            <h2>正在运行</h2>
+            <p class="sub">你点了开始做的都在这间跑着。做完了就挪到等待最终确认那间，等你最后确认。</p>
             <div class="cards" id="floor2Cards">
               <article class="card" id="card-drama" data-status="doing">
                 <div class="card-top"><div><h3>短剧线</h3><div class="en mono">SHORT DRAMA</div></div><span class="pill s-doing">正在干</span></div>
@@ -469,7 +491,7 @@
                 <div class="next"><b>下一步：</b>已选 A 学拆解，正在拆解学习</div>
               </article>
             </div>
-            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
+            <p class="empty" data-empty>这间没有符合当前筛选的线。</p>
           </div>
         </section>
 
@@ -477,11 +499,11 @@
         <section class="floor" id="floor3">
           <div class="floor-rail"><div class="floor-no mono">3F</div><div class="floor-name">等待确认</div></div>
           <div class="floor-body">
-            <h2>三楼 · 等待最终确认</h2>
-            <p class="sub">做完的任务先到这层：等你最后确认——归档，还是打回去重新优化。确认归档就进四楼，重新优化就回二楼。</p>
+            <h2>等待最终确认</h2>
+            <p class="sub">做完的任务先到这间：等你最后确认——归档，还是打回去重新优化。确认归档就进已完成归档那间，重新优化就回正在运行那间。</p>
             <div class="cards" id="floor3Cards">
             </div>
-            <p class="empty" data-empty>这一层暂时是空的，做完的任务会挪到这里等你确认。</p>
+            <p class="empty" data-empty>这间暂时是空的，做完的任务会挪到这里等你确认。</p>
           </div>
         </section>
 
@@ -490,7 +512,7 @@
           <div class="floor-rail"><div class="floor-no mono">4F</div><div class="floor-name">已完成归档</div><div class="floor-line"></div></div>
           <div class="floor-body">
             <h2>已完成项目 · 归档</h2>
-            <p class="sub">已经结束的项目都收在这里：每条有完成时间和一句话总结，以后想溯源干过什么，直接来这层翻。</p>
+            <p class="sub">已经结束的项目都收在这里：每条有完成时间和一句话总结，以后想溯源干过什么，直接来这间翻。</p>
             <details id="archiveDetails">
               <summary><span id="archiveCount">2 个已完成项目，点击展开</span></summary>
               <div class="cards" id="archiveCards">
@@ -524,8 +546,8 @@
         <section class="floor" id="floor5">
           <div class="floor-rail"><div class="floor-no mono">5F</div><div class="floor-name">长期任务</div><div class="floor-line"></div></div>
           <div class="floor-body">
-            <h2>五楼 · 长期任务</h2>
-            <p class="sub">长期、每天重复的任务一直住在顶层，不参与流动。</p>
+            <h2>长期任务</h2>
+            <p class="sub">长期、每天重复的任务一直住在这间，不参与流动。</p>
             <div class="cards" id="floor5Cards">
               <article class="card" id="card-ai" data-status="doing">
                 <div class="card-top"><div><h3>AI 热点线</h3><div class="en mono">AI DAILY BRIEF</div></div><span style="display:flex;gap:6px"><span class="pill s-doing">正在干</span><span class="pill s-long">长期</span></span></div>
@@ -539,7 +561,7 @@
                 <div class="next"><b>下一步：</b>每日 07:30 推送，首跑 12-08</div>
               </article>
             </div>
-            <p class="empty" data-empty>这一层没有符合当前筛选的线。</p>
+            <p class="empty" data-empty>这间没有符合当前筛选的线。</p>
           </div>
         </section>
 
@@ -559,6 +581,8 @@
         </section>
 
         <div class="line-panel-backdrop" id="linePanelBackdrop"></div>
+        <div id="collapseBottomWrap" style="margin:18px 0 4px"><button class="chip" id="listCollapseBottom" type="button">收起全部详情 ↑ 回到 3D</button></div>
+
         <section class="line-panel" id="linePanel" role="dialog" aria-modal="true" aria-labelledby="lpName" hidden>
           <div class="lp-top">
             <div><h2 id="lpName">工位</h2><div class="lp-en mono" id="lpEn"></div></div>
@@ -581,12 +605,12 @@
           </div>
           <div class="lp-actions">
             <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">回到乖乖对话 ↗</a>
-            <button id="lpClose2" type="button">关掉，继续看楼</button>
+            <button id="lpClose2" type="button">关掉，继续看屋</button>
           </div>
         </section>
 
         <footer class="foot">
-          巡视顺序：一楼等我决定 → 大屏 → 二楼正在运行 → 三楼等待最终确认 → 四楼已完成归档 → 五楼长期任务，点上面「开始巡视」，3D 镜头会按这个顺序飞一遍。状态和每条线的待办清单每 60 秒自动从 GitHub 上的 status.json 同步一次，更新了就自动刷新；断网取不到时，页面会继续显示上次取到的内容，不会变空白。
+          巡视顺序：等我决定 → 大屏 → 正在运行 → 等待最终确认 → 已完成归档 → 长期任务，点上面「开始巡视」，3D 镜头会按这个顺序一间间飞过去。状态和每条线的待办清单每 60 秒自动从 GitHub 上的 status.json 同步一次，更新了就自动刷新；断网取不到时，页面会继续显示上次取到的内容，不会变空白。
         </footer>
       </div>
     </div>
@@ -641,15 +665,15 @@
         });
       })();
 
-      // 巡视：相机沿 一楼工位 → 大屏 → 二楼 → 三楼 移动（无 WebGL 时退回滚动定位）
+      // 巡视：相机沿 等我决定工位 → 大屏 → 正在运行 → 等待最终确认 移动（无 WebGL 时退回滚动定位）
       (function(){
         var steps=[
-          {pose:'floor1', el:'floor1', name:'一楼 · 等我决定', desc:'新任务先落在这层：圣诞树等你定卖法，视频拆解卡在 Viggle。'},
+          {pose:'floor1', el:'floor1', name:'等我决定', desc:'新任务先落在这间：圣诞树等你定卖法，视频拆解卡在 Viggle。'},
           {pose:'screen', el:'stage3d', name:'大屏', desc:'后墙大屏 16.9 × 7.1：5 条活动线，3 条正在干、1 条等你拍板、1 条卡住。'},
-          {pose:'floor2', el:'floor2', name:'二楼 · 正在运行', desc:'正在干的活：短剧 V1.11 定稿，山岚小镇正在学拆解。'},
-          {pose:'floor3', el:'floor3', name:'三楼 · 等待最终确认', desc:'做完的任务先到这层，等你最后确认：归档，还是打回去重新优化。'},
-          {pose:'floor4', el:'archiveFloor', name:'四楼 · 已完成归档', desc:'已完成归档：Workbuddy 和化学 3D 都收在这里，点工位看总结。'},
-          {pose:'floor5', el:'floor5', name:'五楼 · 长期任务', desc:'长期任务住在顶层不流动：AI 热点每天早上 07:30 准时推送。巡视到此结束。'}
+          {pose:'floor2', el:'floor2', name:'正在运行', desc:'正在干的活：短剧 V1.11 定稿，山岚小镇正在学拆解。'},
+          {pose:'floor3', el:'floor3', name:'等待最终确认', desc:'做完的任务先到这间，等你最后确认：归档，还是打回去重新优化。'},
+          {pose:'floor4', el:'archiveFloor', name:'已完成归档', desc:'已完成归档：Workbuddy 和化学 3D 都收在这里，点工位看总结。'},
+          {pose:'floor5', el:'floor5', name:'长期任务', desc:'长期任务住在这间不流动：AI 热点每天早上 07:30 准时推送。巡视到此结束。'}
         ];
         var bar=document.getElementById('tourbar'), stepEl=document.getElementById('tourStep'), descEl=document.getElementById('tourDesc');
         var idx=-1;
@@ -1796,19 +1820,19 @@
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('1',44,248);
           x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('做完的任务',104,246);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('到这层等你最后确认',104,300);
+          x.fillText('到这间等你最后确认',104,300);
           x.fillText('',104,346);
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('2',44,452);
           x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('确认归档',104,450);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('进四楼已完成归档',104,504);
+          x.fillText('进已完成归档那间',104,504);
           x.fillText('',104,550);
           x.fillStyle='#e8a33d'; x.font='900 44px '+FONT; x.fillText('3',44,642);
           x.fillStyle='#eef4f0'; x.font='900 42px '+FONT; x.fillText('重新优化',104,640);
           x.fillStyle='#9db3a6'; x.font='500 33px '+FONT;
-          x.fillText('打回二楼继续做',104,694);
+          x.fillText('打回正在运行那间',104,694);
           x.fillStyle='#5f7267'; x.font='600 30px "IBM Plex Mono",monospace';
-          x.fillText('5 层流水线 · 状态一变自动挪层',44,758);
+          x.fillText('五个分区 · 状态一变自动挪房间',44,758);
           var t=new THREE.CanvasTexture(c); t.anisotropy=4; t.colorSpace=THREE.SRGBColorSpace; return t;
         }
 
@@ -1837,7 +1861,7 @@
 
         function init(){
           if(!window.THREE || !THREE.WebGLRenderer || !THREE.OrbitControls) throw new Error('no three');
-          var W=18, D=11, FH=3.6;
+          var W=38, D=21, FH=3.6;
           var renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.5));
           // 显卡上下文丢失（驱动重置、GPU 压力大时可能发生）：默认不处理会静默冻住画面。
@@ -1855,51 +1879,52 @@
           renderer.shadowMap.enabled = true;
           renderer.shadowMap.type = THREE.PCFShadowMap;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.12;
+          renderer.toneMappingExposure = 1.18;
           if(THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
           box.insertBefore(renderer.domElement, box.firstChild);
 
           var scene = new THREE.Scene();
-          scene.background = new THREE.Color(0x0d1210);
-          scene.fog = new THREE.Fog(0x0d1210, 58, 115);
+          scene.background = new THREE.Color(0xeeddc0);
+          scene.fog = new THREE.Fog(0xeeddc0, 75, 155);
 
           var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
-          camera.position.set(18, 17, 25);
+          camera.position.set(33, 30, 45);
 
           var pmrem = new THREE.PMREMGenerator(renderer);
           if(THREE.RoomEnvironment){ scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture; }
 
           var controls = new THREE.OrbitControls(camera, renderer.domElement);
-          controls.target.set(0, 7.5, 0);
+          controls.target.set(0, 0.4, 0);
           controls.enableDamping = true; controls.dampingFactor = 0.06;
-          controls.minDistance = 7; controls.maxDistance = 60;
+          controls.minDistance = 7; controls.maxDistance = 95;
           controls.maxPolarAngle = Math.PI * 0.5; // 不许转到水平面以下：从下往上看时楼板会挡住各层工位
           var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           controls.autoRotate = !reduced; controls.autoRotateSpeed = -0.55;
           renderer.domElement.addEventListener('pointerdown', function(){ controls.autoRotate=false; WB.fly=null; });
 
           // lights
-          scene.add(new THREE.HemisphereLight(0xd6ecdd, 0x131a16, 0.55));
-          var key = new THREE.DirectionalLight(0xfff1dc, 2.4);
+          scene.add(new THREE.HemisphereLight(0xfff3dd, 0x6f5b3d, 0.75));
+          var key = new THREE.DirectionalLight(0xfff1dc, 3.1);
           key.position.set(16, 24, 15); key.castShadow = true;
           key.shadow.mapSize.set(1024, 1024);
-          key.shadow.camera.left=-17; key.shadow.camera.right=17; key.shadow.camera.top=18; key.shadow.camera.bottom=-6;
+          key.shadow.camera.left=-37; key.shadow.camera.right=37; key.shadow.camera.top=37; key.shadow.camera.bottom=-27;
           key.shadow.camera.near=2; key.shadow.camera.far=70; key.shadow.bias=-0.0004;
           scene.add(key);
           var fill = new THREE.DirectionalLight(0xbcd6ff, 0.55); fill.position.set(-15, 10, -9); scene.add(fill);
           var rim = new THREE.DirectionalLight(0x9fe8c0, 0.5); rim.position.set(-6, 14, 20); scene.add(rim);
 
           // ground + plinth
-          var ground = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color:0x101613, roughness:1, metalness:0 }));
+          var ground = new THREE.Mesh(new THREE.CircleGeometry(80, 48), new THREE.MeshStandardMaterial({ color:0xd3c096, roughness:1, metalness:0 }));
           ground.rotation.x = -Math.PI/2; ground.position.y = -0.52; ground.receiveShadow = true; scene.add(ground);
-          var plinth = new THREE.Mesh(new THREE.BoxGeometry(22.5, 0.5, 15), new THREE.MeshStandardMaterial({ color:0x1a211d, roughness:0.9 }));
+          var plinth = new THREE.Mesh(new THREE.BoxGeometry(56, 0.5, 38), new THREE.MeshStandardMaterial({ color:0x9c7c50, roughness:0.9 }));
           plinth.position.y = -0.25; plinth.receiveShadow = true; scene.add(plinth);
 
           // shared materials
-          var slabMat  = new THREE.MeshStandardMaterial({ color:0x39443e, roughness:0.75, metalness:0.15 });
-          var slabEdge = new THREE.MeshStandardMaterial({ color:0x232b27, roughness:0.8 });
+          var slabMat  = new THREE.MeshStandardMaterial({ color:0xa99572, roughness:0.85, metalness:0.02 });
+          var woodFloorMat = new THREE.MeshStandardMaterial({ color:0xcfa96f, roughness:0.7, metalness:0.02 });
+          var slabEdge = new THREE.MeshStandardMaterial({ color:0x4e3a1e, roughness:0.6, metalness:0.1 });
           var glassMat = new THREE.MeshPhysicalMaterial({ color:0xa8c8d8, roughness:0.08, metalness:0, transparent:true, opacity:0.15, side:THREE.DoubleSide, depthWrite:false });
-          var colMat   = new THREE.MeshStandardMaterial({ color:0x9aa39d, roughness:0.32, metalness:0.9 });
+          var colMat   = new THREE.MeshStandardMaterial({ color:0xb08d57, roughness:0.35, metalness:0.65 });
           var darkMetal= new THREE.MeshStandardMaterial({ color:0x1c2320, roughness:0.5, metalness:0.6 });
           WB.xrayMats = [
             { m:slabMat, off:1, on:0.25 }, { m:slabEdge, off:1, on:0.25 },
@@ -1913,53 +1938,81 @@
             (parent||building).add(m); return m;
           }
 
-          var floorNames = ['1F · 等我决定','2F · 正在运行','3F · 等待最终确认','4F · 已完成归档','5F · 长期任务'];
-          for(var f=0; f<5; f++){
-            var base = f*FH, top = base+0.36;
-            var slab = box3(W, 0.36, D, slabMat, 0, base+0.18, 0);
-            box3(W, 0.1, 0.12, slabEdge, 0, base+0.05, D/2+0.02);
-            // back + side glass
-            var bw = new THREE.Mesh(new THREE.PlaneGeometry(W-0.4, FH-0.4), glassMat);
-            bw.position.set(0, top+(FH-0.4)/2, -D/2+0.02); building.add(bw);
-            [-1,1].forEach(function(s){
-              var sw = new THREE.Mesh(new THREE.PlaneGeometry(D-0.4, FH-0.4), glassMat);
-              sw.rotation.y = Math.PI/2; sw.position.set(s*(W/2-0.02), top+(FH-0.4)/2, 0); building.add(sw);
-            });
-            for(var mx=-3; mx<=3; mx++) box3(0.07, FH-0.36, 0.07, colMat, mx*(W/6), top+(FH-0.36)/2, -D/2+0.05);
-            // ceiling light panels
-            [-4.4, 4.4].forEach(function(px){
-              var p = box3(4.6, 0.05, 1.3, new THREE.MeshStandardMaterial({ color:0x2a2f2c, emissive:0xfff0d6, emissiveIntensity:1.1, roughness:0.6 }), px, base+FH-0.06, 0.6);
-              p.castShadow = false;
-            });
-            var pt = new THREE.PointLight(0xffd9a3, 26, 17, 2); pt.position.set(0, top+2.7, 1.2); building.add(pt);
-            // floor tag on slab front edge
-            var tag = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 0.45),
-              new THREE.MeshBasicMaterial({ map: tagTexture(floorNames[f]), transparent:true }));
-            tag.position.set(-W/2+2.1, base+0.18, D/2+0.09); building.add(tag);
+          var floorNames = ['等我决定','正在运行','等待最终确认','已完成归档','长期任务'];
+          var ZONES = [ {x:-19,z:9}, {x:0,z:11.5}, {x:19,z:9}, {x:-13,z:-10.5}, {x:13,z:-10.5} ];
+          var HUB = { x:0, z:-0.5 };
+          var zoneAccent = ['#e8a33d', '#2fbf71', '#3d9bd6', '#9fb4a8', '#7c5cff'];
+          function zoneTagTexture(txt, accent){
+            var c=document.createElement('canvas'); c.width=640; c.height=120;
+            var x=c.getContext('2d');
+            x.fillStyle='rgba(24,20,14,0.88)'; rr(x,6,6,628,108,28); x.fill();
+            x.strokeStyle='rgba(255,255,255,0.3)'; x.lineWidth=3; rr(x,6,6,628,108,28); x.stroke();
+            x.fillStyle=accent; x.beginPath(); x.arc(52,60,17,0,Math.PI*2); x.fill();
+            x.fillStyle='#f7f1e5'; x.font='900 54px '+FONT; x.textBaseline='middle';
+            x.fillText(txt, 92, 62);
+            var t=new THREE.CanvasTexture(c); t.anisotropy=4; t.colorSpace=THREE.SRGBColorSpace; return t;
           }
-          // roof
-          box3(W, 0.36, D, slabMat, 0, 5*FH+0.18, 0);
-          box3(W+0.5, 0.14, D+0.5, slabEdge, 0, 5*FH+0.42, 0);
-          // columns
-          [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(c){
-            var col = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 5*FH+0.4, 14), colMat);
-            col.position.set(c[0]*(W/2-0.3), (5*FH)/2, c[1]*(D/2-0.3)); col.castShadow = true; building.add(col);
+          // ---- 分区隔离方式：独立浮岛 + 中央枢纽 + 桥（参考 AGENTS OFFICE V3） ----
+          // 每座岛是一座抬高的独立平台，岛与岛之间留空、只用桥相连——俯瞰不挡视线，分区一眼分清
+          var bridgeMat = new THREE.MeshStandardMaterial({ color:0x9a743e, roughness:0.65 });
+          WB.pulses = [];
+          WB.signMeshes = [];
+          ZONES.forEach(function(zn, zi){
+            box3(12.6, 1.3, 10.6, slabMat, zn.x, 0.65, zn.z);
+            box3(12.95, 0.22, 10.95, slabEdge, zn.x, 0.2, zn.z);
+            var isl = new THREE.Mesh(new THREE.PlaneGeometry(11.9, 9.9), woodFloorMat);
+            isl.rotation.x = -Math.PI/2; isl.position.set(zn.x, 1.305, zn.z); isl.receiveShadow = true; building.add(isl);
+            var ac = new THREE.Color(zoneAccent[zi]);
+            var padMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(0xc9a06b).lerp(ac, 0.45), roughness:0.85 });
+            var pad = new THREE.Mesh(new THREE.PlaneGeometry(11.2, 9.2), padMat);
+            pad.rotation.x = -Math.PI/2; pad.position.set(zn.x, 1.31 + zi*0.0012, zn.z); pad.receiveShadow = true; building.add(pad);
+            var sign = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.05),
+              new THREE.MeshBasicMaterial({ map: zoneTagTexture(floorNames[zi], zoneAccent[zi]), transparent:true }));
+            sign.position.set(zn.x-2.3, 1.98, zn.z+5.5); building.add(sign);
+            sign.userData.zoneStage = ['pending','running','confirm','archived','longterm'][zi];
+            WB.signMeshes.push(sign);
+            var post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 8), colMat);
+            post.position.set(zn.x-5.05, 1.87, zn.z+5.5); building.add(post);
+            var ptl = new THREE.PointLight(0xffd9a3, 20, 16, 2); ptl.position.set(zn.x, 4.1, zn.z); building.add(ptl);
+            // bridge: hub -> island, with light pulses travelling along it
+            var dx = zn.x-HUB.x, dz = zn.z-HUB.z, dist = Math.hypot(dx, dz), ux = dx/dist, uz = dz/dist;
+            var from = { x:HUB.x+ux*3.45, z:HUB.z+uz*3.45 }, to = { x:zn.x-ux*5.2, z:zn.z-uz*5.2 };
+            var blen = Math.hypot(to.x-from.x, to.z-from.z);
+            var bg = new THREE.Group();
+            bg.position.set((from.x+to.x)/2, 1.16, (from.z+to.z)/2);
+            bg.rotation.y = Math.atan2(to.x-from.x, to.z-from.z);
+            var deck = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.26, blen), bridgeMat);
+            deck.castShadow = true; deck.receiveShadow = true; bg.add(deck);
+            [-0.8, 0.8].forEach(function(rx){
+              var rail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, blen), colMat);
+              rail.position.set(rx, 0.2, 0); bg.add(rail);
+            });
+            building.add(bg);
+            for(var pi2=0; pi2<2; pi2++){
+              var pm = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10),
+                new THREE.MeshBasicMaterial({ color: new THREE.Color(zoneAccent[zi]) }));
+              building.add(pm);
+              WB.pulses.push({ m:pm, from:from, to:to, ph: pi2*0.5 + zi*0.17, sp: 0.045 + (zi%3)*0.01 });
+            }
           });
-          // elevator shaft
-          var shaft = box3(1.7, 5*FH, 2.3, new THREE.MeshPhysicalMaterial({ color:0x5f7d8c, roughness:0.15, metalness:0.4, transparent:true, opacity:0.5 }), W/2-1.15, (5*FH)/2, -D/2+1.35);
-          shaft.castShadow = false;
+          // central hub island (大屏立在这里，是全屋的中枢)
+          var hub = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 1.3, 6), slabMat);
+          hub.position.set(HUB.x, 0.65, HUB.z); hub.castShadow = true; hub.receiveShadow = true; building.add(hub);
+          var hubTop = new THREE.Mesh(new THREE.CircleGeometry(2.95, 6), woodFloorMat);
+          hubTop.rotation.x = -Math.PI/2; hubTop.rotation.z = Math.PI/6; hubTop.position.set(HUB.x, 1.305, HUB.z);
+          hubTop.receiveShadow = true; building.add(hubTop);
 
           // big screen 16.9 x 7.1 on back wall, spanning 1F-2F
           screenCanvas = document.createElement('canvas'); screenCanvas.width = 2048; screenCanvas.height = 860;
           screenCtx = screenCanvas.getContext('2d');
           screenTex = new THREE.CanvasTexture(screenCanvas); screenTex.colorSpace = THREE.SRGBColorSpace; screenTex.anisotropy = 8;
           drawScreen('', '');
-          var SW = 12.7, SH = SW*7.1/16.9;
-          box3(SW+0.45, SH+0.45, 0.2, darkMetal, 0, 4.85, -D/2+0.14);
+          var SW = 5.6, SH = SW*7.1/16.9;
+          box3(SW+0.45, SH+0.45, 0.2, darkMetal, HUB.x, 2.68, HUB.z-1.9);
           var scr = new THREE.Mesh(new THREE.PlaneGeometry(SW, SH),
             new THREE.MeshStandardMaterial({ color:0x000000, emissive:0xffffff, emissiveMap:screenTex, map:screenTex, roughness:0.35, metalness:0 }));
-          scr.position.set(0, 4.85, -D/2+0.26); building.add(scr);
-          var glow = box3(SW+0.7, 0.07, 0.07, new THREE.MeshStandardMaterial({ color:0x111111, emissive:0x3ddc84, emissiveIntensity:1.6 }), 0, 4.85-SH/2-0.32, -D/2+0.24);
+          scr.position.set(HUB.x, 2.68, HUB.z-1.78); building.add(scr);
+          var glow = box3(SW+0.7, 0.07, 0.07, new THREE.MeshStandardMaterial({ color:0x111111, emissive:0x3ddc84, emissiveIntensity:1.6 }), HUB.x, 2.68-SH/2-0.32, HUB.z-1.8);
           glow.castShadow = false;
 
           // ---- workstations ----
@@ -1970,15 +2023,58 @@
             var big = !!opts.big;
             var dw = big ? 3.4 : 2.4;
             var col = new THREE.Color(line.color);
-            var deskMat  = new THREE.MeshStandardMaterial({ color: big?0x8a6a44:0x8a684c, roughness:0.55, metalness:0.05 });
+            var deskMat  = new THREE.MeshStandardMaterial({ color: big?0xa87c4c:0xb0824f, roughness:0.55, metalness:0.05 });
             var darkMat  = new THREE.MeshStandardMaterial({ color:0x22282d, roughness:0.6, metalness:0.3 });
-            var chairMat = new THREE.MeshStandardMaterial({ color: big?0x4a3428:0x272d33, roughness:0.85 });
+            var chairMat = new THREE.MeshStandardMaterial({ color: big?0x7a4b32:0x5b4a3a, roughness:0.85 });
             // rug + status ring
-            var rug = new THREE.Mesh(new THREE.CircleGeometry(big?2.1:1.55, 36), new THREE.MeshStandardMaterial({ color:0x1b231f, roughness:1 }));
-            rug.rotation.x = -Math.PI/2; rug.position.y = 0.012; rug.receiveShadow = true; g.add(rug);
+            var rug = new THREE.Mesh(new THREE.CylinderGeometry(big?2.1:1.55, big?2.1:1.55, 0.03, 6), new THREE.MeshStandardMaterial({ color:0x3a3128, roughness:1 }));
+            rug.rotation.y = Math.PI/6; rug.position.y = 0.015; rug.receiveShadow = true; g.add(rug);
             var ringMat = new THREE.MeshStandardMaterial({ color:0x111111, emissive:col, emissiveIntensity:1.5, roughness:0.5, side:THREE.DoubleSide });
-            var ring = new THREE.Mesh(new THREE.RingGeometry(big?1.95:1.4, big?2.08:1.52, 44), ringMat);
+            var ring = new THREE.Mesh(new THREE.RingGeometry(big?1.95:1.4, big?2.08:1.52, 6), ringMat);
             ring.rotation.x = -Math.PI/2; ring.position.y = 0.02; g.add(ring);
+            var isArch = opts.stage === 'archived';
+            if(isArch){
+            // ---- 归档休息区：沙发 + 茶几 + 归档架（活干完了，坐着歇，不再办公） ----
+            var sofa = new THREE.Group(); sofa.position.set(0, 0, 0.92); g.add(sofa);
+            var sSeat = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.8, 0.3, 0.8, 2, 0.05), chairMat);
+            sSeat.position.y = 0.33; sSeat.castShadow = true; sSeat.receiveShadow = true; sofa.add(sSeat);
+            var sBack = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.8, 0.85, 0.24, 2, 0.05), chairMat);
+            sBack.position.set(0, 0.72, 0.36); sBack.castShadow = true; sofa.add(sBack);
+            [-0.98, 0.98].forEach(function(ax){
+              var sArm = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.24, 0.3, 0.8, 2, 0.05), chairMat);
+              sArm.position.set(ax, 0.6, 0); sArm.castShadow = true; sofa.add(sArm);
+            });
+            var cushion = new THREE.Mesh(new THREE.RoundedBoxGeometry(0.55, 0.14, 0.5, 2, 0.05),
+              new THREE.MeshStandardMaterial({ color: col, roughness:0.9 }));
+            cushion.position.set(-0.5, 0.55, 0.18); cushion.rotation.y = 0.3; sofa.add(cushion);
+            var ctab = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.25, 0.07, 0.55, 2, 0.02), deskMat);
+            ctab.position.set(0, 0.32, 0.05); ctab.castShadow = true; g.add(ctab);
+            [[-0.5,-0.18],[0.5,-0.18],[-0.5,0.18],[0.5,0.18]].forEach(function(lp){
+              var cleg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.3, 0.05), darkMat);
+              cleg.position.set(lp[0], 0.15, 0.05 + lp[1]); g.add(cleg);
+            });
+            var book = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.3),
+              new THREE.MeshStandardMaterial({ color: col, roughness:0.7 }));
+            book.position.set(0.18, 0.39, 0.05); book.rotation.y = -0.4; book.castShadow = true; g.add(book);
+            var shelf = new THREE.Group(); shelf.position.set(0, 0, -0.85); g.add(shelf);
+            [-0.85, 0.85].forEach(function(px){
+              var spost = new THREE.Mesh(new THREE.BoxGeometry(0.07, 1.5, 0.4), darkMat);
+              spost.position.set(px, 0.75, 0); spost.castShadow = true; shelf.add(spost);
+            });
+            [0.25, 0.8, 1.35].forEach(function(sy, si){
+              var board = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.05, 0.4), deskMat);
+              board.position.set(0, sy, 0); shelf.add(board);
+              var n = si === 1 ? 2 : 3;
+              for(var bi = 0; bi < n; bi++){
+                var bx = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.3),
+                  new THREE.MeshStandardMaterial({ color: bi % 2 ? 0xcfc0a4 : 0xb8a888, roughness:0.9 }));
+                bx.position.set(-0.55 + bi * 0.55, sy + 0.18, 0); bx.castShadow = true; shelf.add(bx);
+                var lid = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.32),
+                  new THREE.MeshStandardMaterial({ color: col, roughness:0.7 }));
+                lid.position.set(-0.55 + bi * 0.55, sy + 0.35, 0); shelf.add(lid);
+              }
+            });
+            } else {
             // desk
             var top3 = new THREE.Mesh(new THREE.RoundedBoxGeometry(dw, 0.1, 1.15, 3, 0.03), deskMat);
             top3.position.y = 0.78; top3.castShadow = true; top3.receiveShadow = true; g.add(top3);
@@ -2022,6 +2118,7 @@
             var base5 = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.36, 0.05, 18), darkMat);
             base5.position.y = 0.03; chair.add(base5);
             g.add(chair);
+            }
             // plant
             var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.26, 12),
               new THREE.MeshStandardMaterial({ color:0x71563d, roughness:0.8 }));
@@ -2036,6 +2133,30 @@
             var beacon = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), bMat);
             beacon.position.set(dw/2+0.28, 0.66, -0.35); g.add(beacon);
             WB.beacons.push({ mat: bMat, phase: Math.random()*6.28 });
+            // ---- AgenticView 式球形机器人：坐在工位前，会打字、会起身在工位旁走动 ----
+            var robot = new THREE.Group(); robot.position.set(0, 0, 0.92); g.add(robot);
+            robot.userData.rest = isArch; if(isArch) robot.position.y = -0.05;
+            var robotBodyMat = new THREE.MeshStandardMaterial({ color: col, roughness:0.35, metalness:0.08 });
+            var robotBody = new THREE.Mesh(new THREE.SphereGeometry(0.30, 24, 18), robotBodyMat);
+            robotBody.scale.set(1, 0.92, 0.95); robotBody.position.y = 0.78; robotBody.castShadow = true; robot.add(robotBody);
+            var robotHeadMat = new THREE.MeshStandardMaterial({ color:0xf7f1e5, roughness:0.3, metalness:0.05 });
+            var robotHead = new THREE.Mesh(new THREE.SphereGeometry(0.215, 24, 18), robotHeadMat);
+            robotHead.position.y = 1.24; robotHead.castShadow = true; robot.add(robotHead);
+            var visor = new THREE.Mesh(new THREE.SphereGeometry(0.185, 24, 18), new THREE.MeshStandardMaterial({ color:0x232a30, roughness:0.25, metalness:0.3 }));
+            visor.scale.set(0.92, 0.62, 0.55); visor.position.set(0, 1.27, -0.10); robot.add(visor);
+            var eyeMat = new THREE.MeshBasicMaterial({ color:0x9fe8ff });
+            [-0.065, 0.065].forEach(function(ex){
+              var eye = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), eyeMat);
+              eye.position.set(ex, 1.29, -0.185); robot.add(eye);
+            });
+            var antStem = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.16, 8), darkMat);
+            antStem.position.y = 1.50; robot.add(antStem);
+            var antBall = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 10), bMat);
+            antBall.position.y = 1.60; robot.add(antBall);
+            var armGeo = new THREE.CylinderGeometry(0.045, 0.04, 0.42, 10);
+            var armL = new THREE.Mesh(armGeo, robotBodyMat); armL.position.set(-0.32, 0.82, -0.12); armL.rotation.x = -0.9; robot.add(armL);
+            var armR = new THREE.Mesh(armGeo, robotBodyMat); armR.position.set(0.32, 0.82, -0.12); armR.rotation.x = -0.9; robot.add(armR);
+            var robotAnim = { grp: robot, body: robotBody, head: robotHead, armL: armL, armR: armR, bodyMat: robotBodyMat, phase: Math.random()*10, side: (Math.random()<0.5?-1:1) };
             // label sprite
             var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(line), transparent:true, depthWrite:false }));
             sp.scale.set(3.5, 0.96, 1); sp.position.set(0, 2.5, 0); g.add(sp);
@@ -2056,7 +2177,7 @@
                 });
               }
             });
-            var stationRec = { group: g, status: line.status, mats: mats, hit: hit };
+            var stationRec = { group: g, status: line.status, mats: mats, hit: hit, robot: robotAnim };
             WB.stations.push(stationRec);
             WB.stationByKey[lineKey] = { rec: stationRec, line: line, ringMat: ringMat, beaconMat: bMat, mugMat: mugMat, sprite: sp, monitorFaceMats: monitorFaceMats };
             return g;
@@ -2077,6 +2198,7 @@
             st.ringMat.emissive.copy(c);
             st.beaconMat.emissive.copy(c);
             st.mugMat.color.copy(c);
+            if(st.rec.robot) st.rec.robot.bodyMat.color.copy(c);
             var oldLabel = st.sprite.material.map;
             st.sprite.material.map = labelTexture(st.line);
             st.sprite.material.needsUpdate = true;
@@ -2089,17 +2211,17 @@
           };
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
           WB.hitMeshes = [];
-          var F1 = 0.36, F2 = FH+0.36, F3 = 2*FH+0.36, F4 = 3*FH+0.36, F5 = 4*FH+0.36;
+          var F1 = 1.3, F2 = 1.3, F3 = 1.3, F4 = 1.3, F5 = 1.3; // 浮岛版：岛体加厚，岛面抬高到 1.3
           // ---- 楼层工位槽位：stage 一变，工位按这张表挪到对应楼层 ----
           // 前排工位尽量靠前（z=3.6，离楼板前沿只剩约 1.9）：从低角度正面看时，楼板前沿才不会挡住桌面；
           // 后排 z=-1.8；2F 中央留给短剧大桌（z=1.2）；3F 左侧是沙发、右侧是确认板，只用右前和后排
           var STAGE_FLOOR_Y = { pending:F1, running:F2, confirm:F3, archived:F4, longterm:F5 };
           var STAGE_SLOTS = {
-            pending:  [ {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:-5.9,z:-1.8}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
-            running:  [ {x:0,z:1.2}, {x:4.6,z:3.6}, {x:-4.6,z:3.6}, {x:-4.6,z:-1.8}, {x:4.6,z:-1.8} ],
-            confirm:  [ {x:4.6,z:3.6}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
-            archived: [ {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:-5.9,z:-1.8}, {x:0,z:-1.8}, {x:5.9,z:-1.8} ],
-            longterm: [ {x:0,z:3.6}, {x:-4.6,z:3.6}, {x:4.6,z:3.6}, {x:0,z:-1.8} ]
+            pending:  [ {x:-21.6,z:10.6}, {x:-16.4,z:10.6}, {x:-22.2,z:7.8}, {x:-19,z:7.8}, {x:-15.8,z:7.8} ],
+            running:  [ {x:0,z:12.1}, {x:2.6,z:13.1}, {x:-2.6,z:13.1}, {x:-2.6,z:10.1}, {x:2.6,z:10.1} ],
+            confirm:  [ {x:19,z:10.6}, {x:16.4,z:7.8}, {x:21.6,z:7.8} ],
+            archived: [ {x:-15.6,z:-8.9}, {x:-10.4,z:-8.9}, {x:-16.2,z:-11.7}, {x:-13,z:-11.7}, {x:-9.8,z:-11.7} ],
+            longterm: [ {x:13,z:-8.9}, {x:10.4,z:-8.9}, {x:15.6,z:-8.9}, {x:13,z:-11.7} ]
           };
           var slotTaken = {};
           function takeSlot(stage, preferIdx){
@@ -2113,7 +2235,7 @@
             var st = stage || line.stage || 'pending';
             var taken = takeSlot(st, slotIdx);
             if(!taken) return null;
-            var g = makeStation(key, line, { x:taken.slot.x, floorY:STAGE_FLOOR_Y[st], z:taken.slot.z, big:!!line.big });
+            var g = makeStation(key, line, { x:taken.slot.x, floorY:STAGE_FLOOR_Y[st], z:taken.slot.z, big:!!line.big, stage:st });
             var rec = WB.stationByKey[key].rec;
             rec.slot = { stage: st, idx: taken.idx };
             return g;
@@ -2203,7 +2325,7 @@
 
           // 3F sofa + coffee table + 待办板
           var sofaMat = new THREE.MeshStandardMaterial({ color:0x39544a, roughness:0.9 });
-          var sofa = new THREE.Group(); sofa.position.set(-5.9, F3, 2.2); sofa.rotation.y = 0.55;
+          var sofa = new THREE.Group(); sofa.position.set(15.3, F3, 12.9); sofa.rotation.y = 0.55;
           var sBase = new THREE.Mesh(new THREE.RoundedBoxGeometry(2.5, 0.5, 1.05, 2, 0.05), sofaMat);
           sBase.position.y = 0.3; sBase.castShadow = true; sofa.add(sBase);
           var sBack = new THREE.Mesh(new THREE.RoundedBoxGeometry(2.5, 0.85, 0.28, 2, 0.05), sofaMat);
@@ -2219,7 +2341,7 @@
           var tableLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 10), darkMetal);
           tableLeg.position.set(-4.6, F3+0.15, 3.1); building.add(tableLeg);
 
-          var board = new THREE.Group(); board.position.set(5.6, F3, -2.4); board.rotation.y = -0.5;
+          var board = new THREE.Group(); board.position.set(22.4, F3, 12.7); board.rotation.y = -0.5;
           var bFrame = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.85, 2.3, 0.08, 2, 0.02), darkMetal);
           bFrame.position.y = 1.55; bFrame.castShadow = true; board.add(bFrame);
           var bFace = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.14),
@@ -2238,13 +2360,13 @@
 
           // ---- camera poses & patrol ----
           var POSES = {
-            home:   { p:[18, 17, 25],     t:[0, 7.5, 0] },
-            floor1: { p:[5.4, 2.6, 12.8], t:[-0.8, 1.6, 0.6] },
-            screen: { p:[0, 4.9, 16],     t:[0, 4.7, -5.2] },
-            floor2: { p:[-13, 7.8, 12],   t:[0, 5.4, 0] },
-            floor3: { p:[10.5, 12, 12.5], t:[0, 8.7, -0.4] },
-            floor4: { p:[10.5, 15.5, 13], t:[0, 11.9, 0] },
-            floor5: { p:[10.5, 19, 13],   t:[0, 15.5, 0] }
+            home:   { p:[33, 30, 45],    t:[0, 0.6, 0] },
+            floor1: { p:[-19, 8, 24],    t:[-19, 1.2, 9] },
+            screen: { p:[0, 3.6, 10],    t:[0, 2.6, -2.4] },
+            floor2: { p:[0, 8, 26],      t:[0, 1.2, 11.5] },
+            floor3: { p:[19, 8, 24],     t:[19, 1.2, 9] },
+            floor4: { p:[-13, 9, 5],     t:[-13, 1.2, -10.5] },
+            floor5: { p:[13, 9, 5],      t:[13, 1.2, -10.5] }
           };
           WB.flyTo = function(name){
             var pose = POSES[name]; if(!pose) return;
@@ -2317,6 +2439,13 @@
             ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
             ray.setFromCamera(ptr, camera);
             var hits = ray.intersectObjects(WB.hitMeshes, false);
+            var sHits = ray.intersectObjects(WB.signMeshes || [], false);
+            if(sHits.length && (!hits.length || sHits[0].distance < hits[0].distance)){
+              var stage = sHits[0].object.userData.zoneStage;
+              if(window.WBScrollToStage){ window.WBScrollToStage(stage); }
+              else if(WB.flyTo){ WB.flyTo({pending:'floor1', running:'floor2', confirm:'floor3', archived:'floor4', longterm:'floor5'}[stage]); }
+              return;
+            }
             if(hits.length){
               var cid = hits[0].object.userData.cardId;
               if(!(window.WBOpenLine && window.WBOpenLine(cid))){
@@ -2349,6 +2478,52 @@
               for(var i=0; i<WB.beacons.length; i++){
                 WB.beacons[i].mat.emissiveIntensity = 1.7 + Math.sin(t*2.6 + WB.beacons[i].phase) * 1.0;
               }
+              // 球形机器人：大部分时间在工位打字，一段时间起身走到工位旁活动一下再回来（只动工位内部，不改槽位/楼层）
+              WB.stations.forEach(function(st){
+                var rb = st.robot; if(!rb) return;
+                if(rb.grp.userData.rest){
+                  rb.grp.position.x = 0; rb.grp.position.z = 0.92; rb.grp.position.y = -0.05;
+                  rb.grp.rotation.y = Math.sin(t*0.5 + rb.phase) * 0.28;
+                  rb.armL.rotation.x = -0.3; rb.armR.rotation.x = -0.3;
+                  rb.body.rotation.z = 0.04 * Math.sin(t*1.3 + rb.phase);
+                  rb.body.position.y = 0.78 + Math.sin(t*1.6 + rb.phase) * 0.008;
+                  rb.head.rotation.y = Math.sin(t*0.6 + rb.phase) * 0.35;
+                  return;
+                }
+                var tt = (t + rb.phase*3.7) % 18;
+                var dx = 0, dz = 0.92, moving = 0, typing = 0;
+                var sideX = rb.side * 1.25;
+                function sm(k){ return k*k*(3-2*k); }
+                if(tt < 9){ typing = 1; }
+                else if(tt < 11){ var k1 = sm((tt-9)/2); dx = sideX*k1; dz = 0.92 - 0.1*k1; moving = 1; }
+                else if(tt < 14){ dx = sideX; dz = 0.82; }
+                else if(tt < 16){ var k2 = sm((tt-14)/2); dx = sideX*(1-k2); dz = 0.82 + 0.1*k2; moving = 1; }
+                else { typing = 1; }
+                rb.grp.position.x = dx;
+                rb.grp.position.z = dz;
+                rb.grp.position.y = moving ? Math.abs(Math.sin(t*9 + rb.phase))*0.055 : 0;
+                if(moving){
+                  var dirx = (tt < 11 ? sideX : -sideX);
+                  rb.grp.rotation.y = Math.atan2(-dirx, 0.1);
+                  rb.body.rotation.z = 0.06 * Math.sin(t*9 + rb.phase);
+                } else if(typing){
+                  rb.grp.rotation.y = 0;
+                  rb.body.rotation.z = 0;
+                  rb.armL.rotation.x = -0.9 + Math.sin(t*11 + rb.phase)*0.22;
+                  rb.armR.rotation.x = -0.9 + Math.cos(t*12.3 + rb.phase)*0.22;
+                  rb.body.position.y = 0.78 + Math.sin(t*2.2 + rb.phase)*0.012;
+                } else {
+                  rb.grp.rotation.y = Math.sin(t*0.9 + rb.phase)*0.5;
+                  rb.armL.rotation.x = -0.25; rb.armR.rotation.x = -0.25;
+                }
+                rb.head.rotation.y = typing ? Math.sin(t*0.7 + rb.phase)*0.14 : Math.sin(t*1.1 + rb.phase)*0.3;
+              });
+              // 桥上的光点：任务/消息在枢纽和各岛之间流动的信号
+              (WB.pulses || []).forEach(function(pu){
+                var pt = (t*pu.sp + pu.ph) % 1; if(pt < 0) pt += 1;
+                var pk = pt < 0.5 ? pt*2 : 2 - pt*2;
+                pu.m.position.set(pu.from.x + (pu.to.x-pu.from.x)*pk, 1.55, pu.from.z + (pu.to.z-pu.from.z)*pk);
+              });
               if(WB.fly){
                 var k = Math.min(1, (performance.now() - WB.fly.start) / WB.fly.dur);
                 var e = ease(k);
@@ -2372,6 +2547,58 @@
         if(document.readyState === 'loading'){
           document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 30); });
         } else { setTimeout(start, 30); }
+      })();
+    </script>
+      <script>
+      // 布局 v2：详情列表默认折叠；点筛选 chip 或「往下看详情」时自动展开
+      (function(){
+        var wrap = document.getElementById('contentStart');
+        var btn = document.getElementById('listToggle');
+        if(!wrap || !btn) return;
+        function clearFocus(){
+          wrap.classList.remove('focus-mode');
+          wrap.querySelectorAll('section.floor.focus-show').forEach(function(f){ f.classList.remove('focus-show'); });
+        }
+        function expand(){
+          clearFocus();
+          wrap.classList.remove('list-collapsed');
+          btn.setAttribute('aria-expanded','true');
+          btn.textContent = '收起全部详情 ↑';
+        }
+        function collapse(){
+          clearFocus();
+          wrap.classList.add('list-collapsed');
+          btn.setAttribute('aria-expanded','false');
+          btn.textContent = '展开全部详情（5 条线 · 归档 · 日常记录） ↓';
+        }
+        btn.addEventListener('click', function(){
+          if(wrap.classList.contains('list-collapsed') || wrap.classList.contains('focus-mode')) expand();
+          else collapse();
+        });
+        document.querySelectorAll('.toolbar .chip').forEach(function(c){
+          c.addEventListener('click', expand);
+        });
+        var hs = document.querySelector('.hero-scroll');
+        if(hs) hs.addEventListener('click', expand);
+        var bb = document.getElementById('listCollapseBottom');
+        if(bb) bb.addEventListener('click', function(){
+          collapse();
+          var st = document.getElementById('stage3d');
+          if(st) st.scrollIntoView({behavior:'smooth', block:'start'});
+        });
+        // 3D 里点分区招牌 -> 展开列表并滚到对应分区（pending/running/confirm/archived/longterm）
+        window.WBScrollToStage = function(stage){
+          var ids = { pending:'floor1', running:'floor2', confirm:'floor3', archived:'archiveFloor', longterm:'floor5' };
+          var el = document.getElementById(ids[stage] || 'floor1');
+          if(!el) return;
+          wrap.classList.remove('list-collapsed');
+          clearFocus();
+          wrap.classList.add('focus-mode');
+          el.classList.add('focus-show');
+          btn.setAttribute('aria-expanded','true');
+          btn.textContent = '显示全部详情 ↓';
+          setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+        };
       })();
     </script>
   </body>
