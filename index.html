@@ -149,6 +149,8 @@
       .daily-list .d-task{ font-weight:900; }
       .daily-list .d-note{ color:var(--muted); font-size:13.5px; flex-basis:100%; }
       .daily-list li.done .d-task{ color:var(--muted); }
+      .daily-list li.act-date{ background:transparent; border:none; padding:2px 4px 0; font-weight:900; font-size:13.5px; color:var(--muted); }
+      .act-tag{ display:inline-block; font-size:12px; font-weight:700; border:1px solid var(--line); border-radius:999px; padding:1px 9px; color:var(--muted); white-space:nowrap; }
       .daily-list li .pill{ margin-left:auto; }
       .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
       .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:10px; }
@@ -582,6 +584,21 @@
           </div>
         </section>
 
+        <!-- 活动记录 · 干了什么都有数 -->
+        <section class="floor daily-log" id="activityLogSection">
+          <div class="floor-rail"><div class="floor-no mono">记录</div><div class="floor-name">活动记录</div></div>
+          <div class="floor-body">
+            <h2>活动记录 · 干了什么都有数</h2>
+            <p class="sub">新建任务、完成待办、归档一条线、提醒和推送，干了什么就记一条，带时间，往下翻就能回忆起来。<span id="activityLogCount" class="mono"></span></p>
+            <p id="activityLogEmpty" class="empty" hidden>还没有活动记录。</p>
+            <ul class="daily-list" id="activityLogList">
+              <li><span class="d-date mono">2026-12-10 17:28</span><span class="act-tag">新建</span><span class="d-task">测试了：微信新建的测试任务</span></li>
+              <li><span class="d-date mono">2026-12-10 07:30</span><span class="act-tag">推送</span><span class="d-task">AI热点：AI 每日热点推送已发主聊天，口播文件已附</span></li>
+              <li><span class="d-date mono">2026-12-09</span><span class="act-tag">完成</span><span class="d-task">日常：改开题报告已完成</span></li>
+            </ul>
+          </div>
+        </section>
+
         <div class="line-panel-backdrop" id="linePanelBackdrop"></div>
         <div id="collapseBottomWrap" style="margin:18px 0 4px"><button class="chip" id="listCollapseBottom" type="button">收起全部详情 ↑ 回到 3D</button></div>
 
@@ -821,7 +838,7 @@
         function normalize(json){
           var out = {};
           var src = null;
-          if(!json || typeof json!=='object') return { lines:out, completed:null, daily_log:null, updated:null, recent:null };
+          if(!json || typeof json!=='object') return { lines:out, completed:null, daily_log:null, activity_log:null, updated:null, recent:null };
           if(Array.isArray(json.lines)) src = json.lines;
           else if(json.lines && typeof json.lines==='object') src = json.lines;
           else if(Array.isArray(json.items)) src = json.items;
@@ -915,10 +932,28 @@
               return null;
             }).filter(function(x){ return x && x.task; });
           }
+          // 顶层 activity_log 数组：活动记录 [{time, action, line, text, source}]，文件里按时间升序，渲染时最新在前
+          var activityLog = null;
+          if(Array.isArray(json.activity_log)){
+            activityLog = json.activity_log.map(function(e){
+              if(typeof e==='string') return { time:'', action:'', line:'', text:e, source:'' };
+              if(e && typeof e==='object'){
+                return {
+                  time: pickStr(e, ['time','at','timestamp','created_at']) || '',
+                  action: pickStr(e, ['action','type','kind']) || '',
+                  line: pickStr(e, ['line','lineName']) || '',
+                  text: pickStr(e, ['text','desc','description','title','summary']) || '',
+                  source: pickStr(e, ['source','from','channel']) || ''
+                };
+              }
+              return null;
+            }).filter(function(x){ return x && x.text; });
+          }
           return {
             lines: out,
             completed: completed,
             daily_log: dailyLog,
+            activity_log: activityLog,
             updated: pickStr(json, ['updated','updated_at','updatedAt','lastUpdated','last_updated','time']),
             recent: pickStr(json, ['recent','latest'])
           };
@@ -1653,6 +1688,41 @@
             host.appendChild(li);
           });
         }
+        // 活动记录：按 status.json 的 activity_log 数组重绘，最新在前，按日期分组；没写就保留页面自带快照
+        function renderActivityLog(items){
+          var host=document.getElementById('activityLogList');
+          var empty=document.getElementById('activityLogEmpty');
+          var count=document.getElementById('activityLogCount');
+          if(!host) return;
+          if(!items || !items.length){
+            host.innerHTML='';
+            if(empty) empty.hidden=false;
+            if(count) count.textContent='还没有活动记录';
+            return;
+          }
+          if(empty) empty.hidden=true;
+          if(count) count.textContent='共 '+items.length+' 条';
+          host.innerHTML='';
+          var sorted=items.slice().sort(function(a,b){ return String(b.time||'').localeCompare(String(a.time||'')); });
+          var lastDate='';
+          sorted.forEach(function(it){
+            var d=new Date(it.time);
+            var dateStr=isNaN(d.getTime()) ? (it.time||'').slice(0,10) : (d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));
+            var timeStr=isNaN(d.getTime()) ? '' : (String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
+            if(dateStr && dateStr!==lastDate){
+              lastDate=dateStr;
+              var dh=document.createElement('li'); dh.className='act-date';
+              dh.textContent=dateStr;
+              host.appendChild(dh);
+            }
+            var li=document.createElement('li');
+            var tm=document.createElement('span'); tm.className='d-date mono'; tm.textContent=timeStr||dateStr;
+            var act=document.createElement('span'); act.className='act-tag'; act.textContent=it.action||'记录';
+            var tx=document.createElement('span'); tx.className='d-task'; tx.textContent=(it.line ? it.line+'：' : '')+it.text;
+            li.appendChild(tm); li.appendChild(act); li.appendChild(tx);
+            host.appendChild(li);
+          });
+        }
         function applyData(norm, fetchedAt){
           // 先处理归档：已结束的线先挪到 4F，腾出前排工位槽位，新线进来才能落到前排而不是后排
           // （找朋友就是这么被挤到一楼后排、藏在圣诞树工位后面的：视频拆解归档前占着前排槽位）
@@ -1662,6 +1732,9 @@
           }
           if(norm.daily_log){
             renderDailyLog(norm.daily_log);
+          }
+          if(norm.activity_log){
+            renderActivityLog(norm.activity_log);
           }
           Object.keys(norm.lines).forEach(function(k){ applyLine(k, norm.lines[k]); });
           // 已结束的线不在 lines 里了：把对应的快照卡片从主列表撤下（归档卡片没有 data-status，不受影响）
