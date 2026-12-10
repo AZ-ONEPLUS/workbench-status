@@ -127,7 +127,7 @@
    "messages": []
   }
  ],
- "updated_at": "2026-12-10T22:30:00+08:00",
+ "updated_at": "2026-12-10T22:52:00+08:00",
  "daily_log": [
   {
    "date": "2026-12-09",
@@ -237,6 +237,13 @@
    "action": "修复",
    "line": "工作台",
    "text": "3D 报错 Cannot read properties of undefined (reading 'color')：归档工位是沙发没有杯子，mugMat 为空，setLineStatus 和 setCompleted 里加了判空",
+   "source": "workbench"
+  },
+  {
+   "time": "2026-12-10T22:52:00+08:00",
+   "action": "修复",
+   "line": "工作台",
+   "text": "3D 报错 Cannot read properties of undefined (reading 'forEach')：归档工位是沙发没有显示器，monitorFaceMats 为空，setLineStatus 和 setCompleted 里加了判空",
    "source": "workbench"
   }
  ]
