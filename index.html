@@ -26,7 +26,8 @@
     <title>桌面工作台</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" /></noscript>
     <script src="three.min.js"></script>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
@@ -295,8 +296,9 @@
         .gl-clock{ top:auto; bottom:14px; left:14px; right:auto; }
         .back-wrap{ width:100%; }
         .back-btn{ width:100%; justify-content:center; }
-        .hero .gl-tag{ top:172px; }
-        .hero .gl-clock{ top:214px; bottom:auto; left:14px; right:auto; }
+        .hero .back-cap{ display:none; }
+        .hero .gl-tag{ top:70px; }
+        .hero .gl-clock{ top:112px; bottom:auto; left:14px; right:auto; }
         .hero-scroll{ bottom:64px; }
       }
     </style>
@@ -376,10 +378,10 @@
             <button class="gl-filter" id="glFilterBadge" type="button"></button>
             <div class="gl-hint">拖动旋转 · 滚轮 / 双指缩放 · 右键拖动平移<br />点任意一个工位，就能看到这条线的待办清单和进度，面板里也能回到乖乖对话。</div>
             <div class="gl-tools">
-              <button id="xrayBtn" type="button" aria-pressed="false">透视墙体</button>
+              <button id="xrayBtn" type="button" aria-pressed="false">透视底座</button>
               <button id="resetCam" type="button">复位视角</button>
             </div>
-            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，<span id="glErrorCount">全部 5 条线</span>的详情都在下面的分区列表里。</div></div>
+            <div class="gl-error" id="glError"><div>3D 没能启动：正在检查渲染环境…<br />别担心，<span id="glErrorCount">全部 4 条线</span>的详情都在下面的分区列表里。</div></div>
             <div class="gl-loading" id="glLoading"><div><span class="live-dot" aria-hidden="true"></span>3D 办公室搭建中…</div></div>
           </div>
         </section>
@@ -387,15 +389,15 @@
       </div>
 
       <div class="wrap list-collapsed" id="contentStart">
-        <details class="intro-fold" id="introFold"><summary>四条线，一间真 3D 的平层屋 · 说明与同步状态（点开看）</summary>
+        <details class="intro-fold" id="introFold"><summary id="introFoldSummary">4 条活动线 · 5 个 3D 分区浮岛 · 说明与同步状态（点开看）</summary>
         <header class="intro">
           <div>
-            <h1>五条线，一间<em>真 3D</em> 的平层屋。</h1>
-            <p>五个分区：等我决定、正在运行、等待最终确认、已完成归档、长期任务，大屏 16.9 × 7.1 立在后墙上。屋子能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一间间走完；点任意工位，就能看到它的待办清单和进度；点已完成归档那间的工位，能看到那个项目的总结。任务状态一变，工位自动挪到对应房间。</p>
+            <h1 id="introHeading">四条活动线，五座<em>真 3D</em> 浮岛工区。</h1>
+            <p>五个分区：等我决定、正在运行、等待最终确认、已完成归档、长期任务，大屏 16.9 × 7.1 立在中央枢纽上。场景能拖着转、能缩放、能透视，点「开始巡视」，镜头会带你一座座走完；点任意工位，就能看到它的待办清单、消息记录和进度；点已完成归档那区的沙发工位，能看到那个项目的总结。任务状态一变，工位自动挪到对应分区。</p>
           </div>
           <div class="stamp">
-            <div>进度截至 <b>2026 年 12 月 7 日 14:09</b></div>
-            <div class="mono">ROOMS 5 · LINES 5 · SCREEN 16.9 × 7.1</div>
+            <div>进度截至 <b id="stampTime">2026-12-10 22:30</b></div>
+            <div class="mono" id="stampMeta">ZONES 5 · LINES 4 · SCREEN 16.9 × 7.1</div>
             <div class="live-status" id="liveStatus"><span class="live-dot" aria-hidden="true"></span><span id="liveText">实时同步：正在连接…</span><span>最后更新 <b id="lastUpdated">尚未同步</b></span></div>
             <div style="font-size:12.5px">每 60 秒自动从 GitHub 取一次状态，取不到时显示上次的内容</div>
           </div>
@@ -404,7 +406,7 @@
 
         <!-- 工具栏 -->
         <div class="toolbar" role="group" aria-label="按状态筛选">
-          <button class="chip" data-filter="all" aria-pressed="true">全部 5 条</button>
+          <button class="chip" data-filter="all" aria-pressed="true">全部 4 条</button>
           <button class="chip" data-filter="doing" aria-pressed="false">正在干</button>
           <button class="chip" data-filter="wait" aria-pressed="false">等你拍板</button>
           <button class="chip" data-filter="stuck" aria-pressed="false">卡住</button>
@@ -419,7 +421,7 @@
           <button id="tourEnd">结束巡视</button>
         </div>
 
-        <button class="chip" id="listToggle" type="button" aria-expanded="false">展开全部详情（5 条线 · 归档 · 日常记录） ↓</button>
+        <button class="chip" id="listToggle" type="button" aria-expanded="false">展开全部详情（4 条活动线 · 归档 · 记录） ↓</button>
 
         <!-- 1F · 等我决定 -->
         <section class="floor" id="floor1">
@@ -686,29 +688,42 @@
               if(f==='all') show=true;
               // 归档卡片是重绘的、没有 data-status，所以归档楼层按“已收尾”单独算
               else if(fl.id==='archiveFloor') show = f==='done' && fl.querySelectorAll('.archive-card').length>0;
-              // 日常记录不是线，筛选时先收起来，点“全部”再回来
-              else if(fl.id==='dailyLogSection') show=false;
+              // 日常记录与活动记录不是项目线，筛选时先收起来，点“全部”再回来
+              else if(fl.id==='dailyLogSection' || fl.id==='activityLogSection') show=false;
               else show = vis>0;
               fl.classList.toggle('filter-hide', !show);
             });
+            if(f==='done'){ var ad=document.getElementById('archiveDetails'); if(ad) ad.open=true; }
             if(window.WB3D && window.WB3D.setFilter) window.WB3D.setFilter(f);
           });
         });
       })();
 
-      // 巡视：相机沿 等我决定工位 → 大屏 → 正在运行 → 等待最终确认 移动（无 WebGL 时退回滚动定位）
+      // 巡视：动态读取当前各区真实内容，相机沿 等我决定 → 大屏 → 正在运行 → 等待最终确认 → 已完成归档 → 长期任务 移动
       (function(){
-        var steps=[
-          {pose:'floor1', el:'floor1', name:'等我决定', desc:'新任务先落在这间：圣诞树等你定卖法，视频拆解卡在 Viggle。'},
-          {pose:'screen', el:'stage3d', name:'大屏', desc:'后墙大屏 16.9 × 7.1：5 条活动线，3 条正在干、1 条等你拍板、1 条卡住。'},
-          {pose:'floor2', el:'floor2', name:'正在运行', desc:'正在干的活：短剧 V1.11 定稿，山岚小镇正在学拆解。'},
-          {pose:'floor3', el:'floor3', name:'等待最终确认', desc:'做完的任务先到这间，等你最后确认：归档，还是打回去重新优化。'},
-          {pose:'floor4', el:'archiveFloor', name:'已完成归档', desc:'已完成归档：Workbuddy 和化学 3D 都收在这里，点工位看总结。'},
-          {pose:'floor5', el:'floor5', name:'长期任务', desc:'长期任务住在这间不流动：AI 热点每天早上 07:30 准时推送。巡视到此结束。'}
-        ];
+        function namesIn(hostId){
+          var host=document.getElementById(hostId);
+          if(!host) return [];
+          return Array.prototype.map.call(host.querySelectorAll('.card h3'), function(h){ return h.textContent.trim(); });
+        }
+        function buildSteps(){
+          var lc=window.WBLiveCounts || { total:0, doing:0, wait:0, stuck:0 };
+          var f1=namesIn('floor1Cards'), f2=namesIn('floor2Cards'), f3=namesIn('floor3Cards'), f5=namesIn('floor5Cards');
+          var archN=window.WBCompletedCount || namesIn('archiveCards').length;
+          return [
+            {pose:'floor1', el:'floor1', name:'等我决定', desc:f1.length ? ('当前 '+f1.length+' 条待拍板：'+f1.join('、')+'。') : '这间目前清空，新任务会先落在这里。'},
+            {pose:'screen', el:'stage3d', name:'大屏', desc:'中央大屏 16.9 × 7.1：'+lc.total+' 条活动线（'+lc.doing+' 正在干 · '+lc.wait+' 等你拍板 · '+lc.stuck+' 卡住），已归档 '+archN+' 个。'},
+            {pose:'floor2', el:'floor2', name:'正在运行', desc:f2.length ? ('当前正在运行 '+f2.length+' 条：'+f2.join('、')+'。') : '目前没有正在运行的线，从「等我决定」开工就会挪到这里。'},
+            {pose:'floor3', el:'floor3', name:'等待最终确认', desc:f3.length ? ('当前 '+f3.length+' 条待你最终确认：'+f3.join('、')+'。') : '做完的任务先到这间，等你最后确认：归档，还是打回去重新优化。'},
+            {pose:'floor4', el:'archiveFloor', name:'已完成归档', desc:'已完成归档共 '+archN+' 个项目（3D 归档区最多展示前 5 个沙发工位，完整列表在下方归档区）。'},
+            {pose:'floor5', el:'floor5', name:'长期任务', desc:(f5.length ? ('长期任务：'+f5.join('、')+'，') : '长期任务')+'住在这区不参与流转。巡视到此结束。'}
+          ];
+        }
+        var steps=buildSteps();
         var bar=document.getElementById('tourbar'), stepEl=document.getElementById('tourStep'), descEl=document.getElementById('tourDesc');
         var idx=-1;
         function go(i){
+          steps=buildSteps();
           idx=Math.max(0,Math.min(steps.length-1,i));
           var s=steps[idx];
           if(window.WB3D && window.WB3D.flyTo){ window.WB3D.flyTo(s.pose); }
@@ -731,9 +746,18 @@
           if(window.WB3D && window.WB3D.flyTo) window.WB3D.flyTo('home');
         });
       })();
+      // 3D 预队列桩：确保在 Three.js 初始化前执行的 embeddedStatus 渲染指令不会丢失
+      window.WB3DQueue = window.WB3DQueue || { lines:{}, live:{}, stage:{}, removed:{}, completed:null };
+      window.WB3D = window.WB3D || {
+        ensureLine: function(key, info){ window.WB3DQueue.lines[key] = info; delete window.WB3DQueue.removed[key]; },
+        setLineStatus: function(key, info){ window.WB3DQueue.live[key] = info; },
+        setLineStage: function(key, stage){ window.WB3DQueue.stage[key] = stage; },
+        setCompleted: function(items){ window.WB3DQueue.completed = items; },
+        removeLine: function(key){ window.WB3DQueue.removed[key] = true; delete window.WB3DQueue.lines[key]; delete window.WB3DQueue.live[key]; delete window.WB3DQueue.stage[key]; }
+      };
     </script>
 
-    <script id="embeddedStatus" type="application/json">{"completed":[{"completed_at":"2026-12-04","en":"WORKBUDDY PACKAGES","highlights":["已过审上架：bug-bounty-hunter-cn、seo-shi-zhan-cn、diagram-design-cn、mattpocock-skills-cn、hyperframes-cn","署名统一 AZ-one（法律必须保留原作者处除外）；收入账户已解锁","剩下 8 个不做了；专家订阅包先不做"],"name":"Workbuddy","summary":"5 个 skill 包已过审上架，收入账户已解锁；用户定性为实验，不指望赚钱。"},{"completed_at":"2026-12-08","en":"CHEMISTRY 3D","highlights":["九年级上、下册图鉴已建：100 种物质，PC 版、手机版和分单元版都有","手势版 v2（捏合缩小、张掌放大）已认可","教材核对和腾讯云账号这两项用户说停了；视频号化学课先停一段时间，获客太难"],"name":"化学3D","summary":"九年级上下册图鉴已建（100 种物质 PC 版 / 手机版 / 分单元版），手势版 v2 已认可；视频号化学课先停一段时间。"},{"completed_at":"2026-12-08","en":"SHORT DRAMA","highlights":["《他还在出差》V1.11 已定稿：34 集，34 个钩子，正片 0 违禁词，Google Doc 已同步","5 个专属短剧 skill（生成/分镜/反推/换皮/换骨）已全部交付，前 4 个已认可，换骨已收藏","待改清单、Gemini 改 EP02、EP01 投流版都已停"],"name":"短剧","summary":"《他还在出差》V1.11 已定稿（34 集，34 钩子，正片 0 违禁词，Google Doc 已同步）；5 个专属短剧 skill 已全部交付，前 4 个已认可，换骨已收藏；待改清单、Gemini 改 EP02、EP01 投流版都已停。"},{"completed_at":"2026-12-08","en":"SHANLAN TOWN","highlights":["已选 A 学拆解：拆解学习笔记已交付（Three.js 程序化场景 + 参数化相机路径 + Bloom/动态模糊）","最小场景 + Bloom 和完整版街景推进两个 HTML 演示已交付","用户 2026-12-08 在工作台上说“这个也停吧，没有必要了”，停掉"],"name":"山岚小镇","summary":"山岚两个纯代码视频已拆解学习，笔记 + 最小场景 + 完整街景推进两个 HTML 演示已交付；用户 2026-12-08 说没必要了，停掉。"},{"completed_at":"2026-12-08","en":"VIDEO DECONSTRUCTION","highlights":["抖音全自动下载三条路已证实走不通，用户 2026-12-07 说停了","Viggle AI（动作迁移）是乙待秋工作流里那个免费网站，提醒 10:43 已发，待试","用户 2026-12-08 说“感觉用处不大”，停掉；Viggle 要记住，以后再说"],"name":"视频拆解","summary":"抖音全自动下载已停，Viggle 待试；用户 2026-12-08 说用处不大，停掉，但 Viggle 这个软件要记住。"},{"completed_at":"2026-12-09","en":"FIND FRIENDS","highlights":["2026-12-08 用户确认新建，2026-12-09 决定结束，测试项目完结","未展开：没定找哪类朋友、怎么找"],"name":"找朋友","summary":"找朋友是测试项目，用户 2026-12-09 决定结束，未展开找哪类朋友、怎么找。"}],"lines":[{"name":"AI热点","note":"每日 07:30 推送，首跑 12-08","stage":"longterm","status":"进行中","tasks":[],"messages":[]},{"name":"圣诞树","note":"按瞳Iris原版已交付，等用户照片和标题","stage":"pending","status":"等你拍板","tasks":[],"messages":[{"from":"user","text":"乖乖，这个的话手机上的我看了，画面可以，但是呢，她的手势控制没有，摄像头好像也没有，我发到主对话给你看看","time":"2026-12-08T14:55:22+08:00","cid":"cmxecfuream99"},{"from":"muse","text":"看了主对话你发的截图，手机上能跑，星光云和照片球都出来了。缩略图第 4 个还是在右边缘被切掉一半；右上角“未连接”是手势模型没连上（CDN 在国内常加载失败），手指拖和点照片球能用。缩略图这个要不要我修一下？","time":"2026-12-08T14:57:34+08:00"},{"from":"user","text":"需要，乖乖，你在修一下吧，感觉不行。","time":"2026-12-09T09:39:52+08:00","cid":"cmxfgkdb97vkq"},{"from":"muse","text":"收到了。你说的感觉不行，是指摄像头窗口还是没出来、手势没反应，还是树的画面不对？还有，你现在打开的是我昨天给你的那个网址，还是之前发你电脑上的文件？本地文件是打不开摄像头的，得用网址那个。你告诉我具体卡在哪一步，我再修。","time":"2026-12-09T09:41:00+08:00"}]},{"name":"多AI并行控制台","note":"3D 办公室 + Token 账本已就绪；Claude/GPT/Gemini API 尚未直连，以后接其他 API 走这里记账","stage":"pending","status":"等你拍板","tasks":["接通 Claude API（OpenRouter），开始记 token 账"],"messages":[]},{"name":"测试了","note":"2026-12-10 微信新建的测试任务","stage":"pending","status":"等你拍板","tasks":["测试了"],"messages":[]}],"updated_at":"2026-12-10T22:52:00+08:00","daily_log":[{"date":"2026-12-09","task":"改开题报告","status":"done","completed_at":"2026-12-09","note":"12-08 让你 10:00 提醒，10:00 已提醒，你今天说完成了","source":"reminder"},{"date":"2026-12-09","task":"搞反重力（下载 Windows 版，先免费试 Hydrogen）","status":"done","completed_at":"2026-12-09","note":"09:30 已提醒；已安装并验证通过，进入 2.0 桌面版（汉化未完成，独立版无中文包，VS Code 插件路线待确认）","source":"reminder"},{"date":"2026-12-09","task":"AI 每日热点推送","status":"done","completed_at":"2026-12-09","note":"07:30 推送已发主聊天，口播文件已附","source":"daily"}],"activity_log":[{"time":"2026-12-09T07:30:00+08:00","action":"推送","line":"AI热点","text":"AI 每日热点推送已发主聊天，口播文件已附","source":"daily"},{"time":"2026-12-09T09:30:00+08:00","action":"完成","line":"日常","text":"搞反重力：已安装并验证，进入 2.0 桌面版（汉化未完成）","source":"reminder"},{"time":"2026-12-09T10:00:00+08:00","action":"完成","line":"日常","text":"改开题报告已完成","source":"reminder"},{"time":"2026-12-10T07:30:00+08:00","action":"推送","line":"AI热点","text":"AI 每日热点推送：7 条（Nano Banana 3、Claude 密码学禁令等），简报已发主聊天和微信","source":"daily"},{"time":"2026-12-10T16:01:45+08:00","action":"消息","line":"短剧","text":"工作台发来消息：结束项目归档（该线已于 12-08 归档）","source":"workbench"},{"time":"2026-12-10T16:01:56+08:00","action":"消息","line":"山岚小镇","text":"工作台发来消息：结束项目，归档（该线已于 12-08 归档）","source":"workbench"},{"time":"2026-12-10T17:28:00+08:00","action":"新建","line":"测试了","text":"微信新建的测试任务","source":"wechat"},{"time":"2026-12-10T17:57:00+08:00","action":"新建","line":"工作台","text":"Firebase手机测速页已建好，用户选先不测、Git先用着","source":"workbench"},{"time":"2026-12-10T18:07:00+08:00","action":"修复","line":"工作台","text":"手机取不到数据改同源取数，超时放宽到30秒","source":"workbench"},{"time":"2026-12-10T18:23:00+08:00","action":"修复","line":"工作台","text":"最新数据直接嵌进页面，归档指令先存着等3D起来再执行","source":"workbench"},{"time":"2026-12-10T18:43:00+08:00","action":"修复","line":"工作台","text":"Three.js改外接three.min.js，报错改显示真原因，不再一句话盖住","source":"workbench"},{"time":"2026-12-10T22:30:00+08:00","action":"修复","line":"工作台","text":"3D 报错 Cannot read properties of undefined (reading 'color')：归档工位是沙发没有杯子，mugMat 为空，setLineStatus 和 setCompleted 里加了判空","source":"workbench"},{"time":"2026-12-10T22:52:00+08:00","action":"修复","line":"工作台","text":"3D 报错 Cannot read properties of undefined (reading 'forEach')：归档工位是沙发没有显示器，monitorFaceMats 为空，setLineStatus 和 setCompleted 里加了判空","source":"workbench"}]}</script>
+    <script id="embeddedStatus" type="application/json">{"completed":[{"completed_at":"2026-12-04","en":"WORKBUDDY PACKAGES","highlights":["已过审上架：bug-bounty-hunter-cn、seo-shi-zhan-cn、diagram-design-cn、mattpocock-skills-cn、hyperframes-cn","署名统一 AZ-one（法律必须保留原作者处除外）；收入账户已解锁","剩下 8 个不做了；专家订阅包先不做"],"name":"Workbuddy","summary":"5 个 skill 包已过审上架，收入账户已解锁；用户定性为实验，不指望赚钱。"},{"completed_at":"2026-12-08","en":"CHEMISTRY 3D","highlights":["九年级上、下册图鉴已建：100 种物质，PC 版、手机版和分单元版都有","手势版 v2（捏合缩小、张掌放大）已认可","教材核对和腾讯云账号这两项用户说停了；视频号化学课先停一段时间，获客太难"],"name":"化学3D","summary":"九年级上下册图鉴已建（100 种物质 PC 版 / 手机版 / 分单元版），手势版 v2 已认可；视频号化学课先停一段时间。"},{"completed_at":"2026-12-08","en":"SHORT DRAMA","highlights":["《他还在出差》V1.11 已定稿：34 集，34 个钩子，正片 0 违禁词，Google Doc 已同步","5 个专属短剧 skill（生成/分镜/反推/换皮/换骨）已全部交付，前 4 个已认可，换骨已收藏","待改清单、Gemini 改 EP02、EP01 投流版都已停"],"name":"短剧","summary":"《他还在出差》V1.11 已定稿（34 集，34 钩子，正片 0 违禁词，Google Doc 已同步）；5 个专属短剧 skill 已全部交付，前 4 个已认可，换骨已收藏；待改清单、Gemini 改 EP02、EP01 投流版都已停。"},{"completed_at":"2026-12-08","en":"SHANLAN TOWN","highlights":["已选 A 学拆解：拆解学习笔记已交付（Three.js 程序化场景 + 参数化相机路径 + Bloom/动态模糊）","最小场景 + Bloom 和完整版街景推进两个 HTML 演示已交付","用户 2026-12-08 在工作台上说“这个也停吧，没有必要了”，停掉"],"name":"山岚小镇","summary":"山岚两个纯代码视频已拆解学习，笔记 + 最小场景 + 完整街景推进两个 HTML 演示已交付；用户 2026-12-08 说没必要了，停掉。"},{"completed_at":"2026-12-08","en":"VIDEO DECONSTRUCTION","highlights":["抖音全自动下载三条路已证实走不通，用户 2026-12-07 说停了","Viggle AI（动作迁移）是乙待秋工作流里那个免费网站，提醒 10:43 已发，待试","用户 2026-12-08 说“感觉用处不大”，停掉；Viggle 要记住，以后再说"],"name":"视频拆解","summary":"抖音全自动下载已停，Viggle 待试；用户 2026-12-08 说用处不大，停掉，但 Viggle 这个软件要记住。"},{"completed_at":"2026-12-09","en":"FIND FRIENDS","highlights":["2026-12-08 用户确认新建，2026-12-09 决定结束，测试项目完结","未展开：没定找哪类朋友、怎么找"],"name":"找朋友","summary":"找朋友是测试项目，用户 2026-12-09 决定结束，未展开找哪类朋友、怎么找。"}],"lines":[{"name":"AI热点","note":"每日 07:30 推送，首跑 12-08","stage":"longterm","status":"进行中","tasks":[],"messages":[]},{"name":"圣诞树","note":"按瞳Iris原版已交付，等用户照片和标题","stage":"pending","status":"等你拍板","tasks":[],"messages":[{"from":"user","text":"乖乖，这个的话手机上的我看了，画面可以，但是呢，她的手势控制没有，摄像头好像也没有，我发到主对话给你看看","time":"2026-12-08T14:55:22+08:00","cid":"cmxecfuream99"},{"from":"muse","text":"看了主对话你发的截图，手机上能跑，星光云和照片球都出来了。缩略图第 4 个还是在右边缘被切掉一半；右上角“未连接”是手势模型没连上（CDN 在国内常加载失败），手指拖和点照片球能用。缩略图这个要不要我修一下？","time":"2026-12-08T14:57:34+08:00"},{"from":"user","text":"需要，乖乖，你在修一下吧，感觉不行。","time":"2026-12-09T09:39:52+08:00","cid":"cmxfgkdb97vkq"},{"from":"muse","text":"收到了。你说的感觉不行，是指摄像头窗口还是没出来、手势没反应，还是树的画面不对？还有，你现在打开的是我昨天给你的那个网址，还是之前发你电脑上的文件？本地文件是打不开摄像头的，得用网址那个。你告诉我具体卡在哪一步，我再修。","time":"2026-12-09T09:41:00+08:00"}]},{"name":"多AI并行控制台","note":"3D 办公室 + Token 账本已就绪；Claude/GPT/Gemini API 尚未直连，以后接其他 API 走这里记账","stage":"pending","status":"等你拍板","tasks":["接通 Claude API（OpenRouter），开始记 token 账"],"messages":[]},{"name":"测试了","note":"2026-12-10 微信新建的测试任务","stage":"pending","status":"等你拍板","tasks":["测试了"],"messages":[]}],"updated_at":"2026-12-10T23:00:00+08:00","daily_log":[{"date":"2026-12-09","task":"改开题报告","status":"done","completed_at":"2026-12-09","note":"12-08 让你 10:00 提醒，10:00 已提醒，你今天说完成了","source":"reminder"},{"date":"2026-12-09","task":"搞反重力（下载 Windows 版，先免费试 Hydrogen）","status":"done","completed_at":"2026-12-09","note":"09:30 已提醒；已安装并验证通过，进入 2.0 桌面版（汉化未完成，独立版无中文包，VS Code 插件路线待确认）","source":"reminder"},{"date":"2026-12-09","task":"AI 每日热点推送","status":"done","completed_at":"2026-12-09","note":"07:30 推送已发主聊天，口播文件已附","source":"daily"}],"activity_log":[{"time":"2026-12-09T07:30:00+08:00","action":"推送","line":"AI热点","text":"AI 每日热点推送已发主聊天，口播文件已附","source":"daily"},{"time":"2026-12-09T09:30:00+08:00","action":"完成","line":"日常","text":"搞反重力：已安装并验证，进入 2.0 桌面版（汉化未完成）","source":"reminder"},{"time":"2026-12-09T10:00:00+08:00","action":"完成","line":"日常","text":"改开题报告已完成","source":"reminder"},{"time":"2026-12-10T07:30:00+08:00","action":"推送","line":"AI热点","text":"AI 每日热点推送：7 条（Nano Banana 3、Claude 密码学禁令等），简报已发主聊天和微信","source":"daily"},{"time":"2026-12-10T16:01:45+08:00","action":"消息","line":"短剧","text":"工作台发来消息：结束项目归档（该线已于 12-08 归档）","source":"workbench"},{"time":"2026-12-10T16:01:56+08:00","action":"消息","line":"山岚小镇","text":"工作台发来消息：结束项目，归档（该线已于 12-08 归档）","source":"workbench"},{"time":"2026-12-10T17:28:00+08:00","action":"新建","line":"测试了","text":"微信新建的测试任务","source":"wechat"},{"time":"2026-12-10T17:57:00+08:00","action":"新建","line":"工作台","text":"Firebase手机测速页已建好，用户选先不测、Git先用着","source":"workbench"},{"time":"2026-12-10T18:07:00+08:00","action":"修复","line":"工作台","text":"手机取不到数据改同源取数，超时放宽到30秒","source":"workbench"},{"time":"2026-12-10T18:23:00+08:00","action":"修复","line":"工作台","text":"最新数据直接嵌进页面，归档指令先存着等3D起来再执行","source":"workbench"},{"time":"2026-12-10T18:43:00+08:00","action":"修复","line":"工作台","text":"Three.js改外接three.min.js，报错改显示真原因，不再一句话盖住","source":"workbench"},{"time":"2026-12-10T22:30:00+08:00","action":"修复","line":"工作台","text":"3D 报错 Cannot read properties of undefined (reading 'color')：归档工位是沙发没有杯子，mugMat 为空，setLineStatus 和 setCompleted 里加了判空","source":"workbench"},{"time":"2026-12-10T22:52:00+08:00","action":"修复","line":"工作台","text":"3D 报错 Cannot read properties of undefined (reading 'forEach')：归档工位是沙发没有显示器，monitorFaceMats 为空，setLineStatus 和 setCompleted 里加了判空","source":"workbench"},{"time":"2026-12-10T23:00:00+08:00","action":"优化","line":"工作台","text":"采纳另一个 AI 的改版：WB3DQueue 预队列、归档/活动工位切换时重建家具、跳过硬编码直接按真实快照建工位、巡视按真实内容动态生成、删线彻底销毁；补回 monitorFaceMats 判空（对方版漏了，沙发工位会炸）","source":"workbench"}]}</script>
 
     <script>
       // ===== 实时状态：每 60 秒从 GitHub 取 status.json =====
@@ -885,6 +909,7 @@
               messages: normMessages(entry.messages),
               progress: (typeof entry.progress==='number' || (typeof entry.progress==='string' && entry.progress.trim())) ? entry.progress : null,
               name: named.name,
+              rawName: displayName || named.name,
               en: named.en
             };
           }
@@ -951,13 +976,22 @@
               return null;
             }).filter(function(x){ return x && x.text; });
           }
+          var recentStr = pickStr(json, ['recent','latest']);
+          if(!recentStr && activityLog && activityLog.length){
+            var latestAct = activityLog.slice().sort(function(a,b){ return String(b.time||'').localeCompare(String(a.time||'')); })[0];
+            if(latestAct && latestAct.text){
+              var actPrefix = (latestAct.action ? '['+latestAct.action+'] ' : '') + (latestAct.line ? latestAct.line+'：' : '');
+              recentStr = actPrefix + latestAct.text;
+              if(recentStr.length > 52) recentStr = recentStr.slice(0, 52) + '…';
+            }
+          }
           return {
             lines: out,
             completed: completed,
             daily_log: dailyLog,
             activity_log: activityLog,
             updated: pickStr(json, ['updated','updated_at','updatedAt','lastUpdated','last_updated','time']),
-            recent: pickStr(json, ['recent','latest'])
+            recent: recentStr
           };
         }
         function fmtTime(d){
@@ -1009,6 +1043,7 @@
           var card=document.createElement('article');
           card.className='card'; card.id=CARD_IDS[key];
           card.setAttribute('data-status', st);
+          if(info && info.rawName) card.setAttribute('data-line-name', info.rawName);
           var top=document.createElement('div'); top.className='card-top';
           var left=document.createElement('div');
           var h=document.createElement('h3'); h.textContent=NAMES[key]||key;
@@ -1020,11 +1055,17 @@
           if(stage==='longterm'){ var lg=document.createElement('span'); lg.className='pill s-long'; lg.textContent='长期'; pillWrap.appendChild(lg); }
           top.appendChild(left); top.appendChild(pillWrap);
           card.appendChild(top);
-          var head=document.createElement('p'); head.className='headline'; head.textContent=(info && info.headline) || '新加的线，已经自动建好工位。';
+          var head=document.createElement('p'); head.className='headline';
+          head.textContent=(info && (info.headline || info.next)) || ((info && info.label) || LABELS[st] || '进行中');
           card.appendChild(head);
           var ul=document.createElement('ul');
-          var li0=document.createElement('li'); li0.textContent='这条线是 status.json 里新出现的，已自动建卡并计入统计。';
-          ul.appendChild(li0); card.appendChild(ul);
+          if(info && info.items && info.items.length){
+            info.items.forEach(function(it){ var li=document.createElement('li'); li.textContent=it; ul.appendChild(li); });
+            card.appendChild(ul);
+          } else {
+            ul.style.display='none';
+            card.appendChild(ul);
+          }
           var tbox=document.createElement('div'); tbox.className='tasks'; tbox.setAttribute('data-tasks','');
           tbox.innerHTML='<div class="tasks-head"><span class="t-title">待办清单</span><span class="tasks-count">同步中…</span></div>';
           card.appendChild(tbox);
@@ -1061,8 +1102,10 @@
           localTaskState[taskKey(line, text)]=v;
           try{ window.localStorage.setItem('wb-task-reply:'+taskKey(line, text), JSON.stringify(v)); }catch(e){}
         }
-        // 发给后台的线名用短名（圣诞树线 -> 圣诞树），和 status.json 里的线名对齐
+        // 发给后台的线名优先用 status.json 的原始线名，其次短名（圣诞树线 -> 圣诞树）
         function lineNameForCard(card){
+          var raw=card?card.getAttribute('data-line-name'):'';
+          if(raw) return raw.trim();
           var h=card?card.querySelector('h3'):null;
           var name=h?h.textContent.trim():'';
           return name.replace(/\s*线$/,'') || name;
@@ -1107,7 +1150,7 @@
           var p=function(x){return String(x).padStart(2,'0');};
           return (d.getMonth()+1)+'月'+d.getDate()+'日 '+p(d.getHours())+':'+p(d.getMinutes());
         }
-        // status.json 的消息 + 本地已发送但还没进 status.json 的消息合并去重
+        // status.json 的消息 + 本地已发送但还没进 status.json 的消息合并去重并按时间排序
         function mergedMsgs(line, serverMsgs){
           var out=(serverMsgs||[]).slice();
           var sent=getLocalSent(line);
@@ -1116,11 +1159,16 @@
               if(m && m.cid && s.cid && m.cid===s.cid) return true;
               if(m && m.from==='user' && m.text===s.text && m.time){
                 var mt=new Date(m.time).getTime();
-                return !isNaN(mt) && mt>=s.at && mt<=s.at+10*60*1000;
+                return !isNaN(mt) && mt>=s.at-5*60*1000 && mt<=s.at+24*60*60*1000;
               }
               return false;
             });
             if(!dup) out.push({ from:'user', text:s.text, time:new Date(s.at).toISOString(), cid:s.cid, local:true });
+          });
+          out.sort(function(a,b){
+            var ta=a&&a.time?Date.parse(a.time):0, tb=b&&b.time?Date.parse(b.time):0;
+            if(isNaN(ta)) ta=0; if(isNaN(tb)) tb=0;
+            return ta-tb;
           });
           return out;
         }
@@ -1162,7 +1210,7 @@
           var sent=document.getElementById('lpMsgSent');
           if(sent) sent.hidden=!d.sent;
           var btn=document.getElementById('lpMsgSend');
-          if(btn){ btn.disabled=!!msgSending[line]; btn.textContent=msgSending[line]?'发送中…':(d.errorMsg==='没发出去，点重试'?'重试':'发送'); }
+          if(btn){ btn.disabled=!!msgSending[line]; btn.textContent=msgSending[line]?'发送中…':(d.errorMsg && d.errorMsg.indexOf('没发出去')===0?'重试':'发送'); }
         }
         function sendPanelMsg(card){
           var line=lineNameForCard(card);
@@ -1186,7 +1234,7 @@
             refreshMsgBox(card);
           }).catch(function(){
             msgSending[line]=false;
-            msgDrafts[line]={ text:text, errorMsg:'没发出去，点重试', sent:false };
+            msgDrafts[line]={ text:text, errorMsg:'没发出去（若在国内网络未开代理，Google 表单可能连不上），点重试', sent:false };
             refreshMsgBox(card); if(ta) ta.focus();
           });
         }
@@ -1305,7 +1353,7 @@
             ans.appendChild(ta);
             var row=document.createElement('div'); row.className='t-answer-row';
             var send=document.createElement('button'); send.type='button'; send.className='t-send';
-            send.textContent = (draft.errorMsg==='没发出去，点重试') ? '重试' : '发送';
+            send.textContent = (draft.errorMsg && draft.errorMsg.indexOf('没发出去')===0) ? '重试' : '发送';
             send.addEventListener('click', function(){
               var text=ta.value.trim();
               if(!text){
@@ -1318,7 +1366,7 @@
                 setLocalState(line, t.text, 'submitted', text);
                 refreshCardTasks(card);
               }).catch(function(){
-                taskDrafts[k]={ option:draft.option, text:ta.value, errorMsg:'没发出去，点重试' };
+                taskDrafts[k]={ option:draft.option, text:ta.value, errorMsg:'没发出去（若在国内网络未开代理，Google 表单可能连不上），点重试' };
                 refreshCardTasks(card); focusAnswer(card, line, t.text);
               });
             });
@@ -1497,6 +1545,7 @@
           if(info) registerLine(key, info.name, info.en);
           var card=CARD_IDS[key] ? document.getElementById(CARD_IDS[key]) : null;
           if(!card && info) card=createCard(key, info);
+          if(card && info && info.rawName) card.setAttribute('data-line-name', info.rawName);
           if(window.WB3D && window.WB3D.ensureLine && info){
             var st0=info.status || (card ? card.getAttribute('data-status') : 'doing');
             window.WB3D.ensureLine(key, { name: NAMES[key] || info.name || key, en: ENS[key] || '', status: st0, label: info.label || LABELS[st0] || '', color: COLORS[st0] || '#2fbf71', tasks: info.tasks, stage: info.stage });
@@ -1577,6 +1626,17 @@
           if(gec) gec.textContent='全部 '+counts.total+' 条线';
           var hs=document.querySelector('.hero-scroll');
           if(hs) hs.textContent='往下看 '+counts.total+' 条线详情 ↓';
+          var ifs=document.getElementById('introFoldSummary');
+          if(ifs) ifs.textContent=counts.total+' 条活动线 · 5 个 3D 分区浮岛 · 说明与同步状态（点开看）';
+          var ih=document.getElementById('introHeading');
+          if(ih) ih.innerHTML=counts.total+' 条活动线，五座<em>真 3D</em> 浮岛工区。';
+          var sm=document.getElementById('stampMeta');
+          if(sm) sm.textContent='ZONES 5 · LINES '+counts.total+' · SCREEN 16.9 × 7.1';
+          var lt=document.getElementById('listToggle');
+          var wrapEl=document.getElementById('contentStart');
+          if(lt && wrapEl && wrapEl.classList.contains('list-collapsed')){
+            lt.textContent='展开全部详情（'+counts.total+' 条活动线 · '+(window.WBCompletedCount||0)+' 个归档 · '+(window.WBActivityCount||0)+' 条记录） ↓';
+          }
           // 小组件：全部线按 等拍板 > 卡住 > 正在干 > 已收尾 排序，取前 5 行
           set('wWaitCount',counts.wait);
           var wsub=document.getElementById('wSub');
@@ -1705,6 +1765,7 @@
             return;
           }
           if(empty) empty.hidden=true;
+          window.WBActivityCount=items.length;
           if(count) count.textContent='共 '+items.length+' 条';
           host.innerHTML='';
           var sorted=items.slice().sort(function(a,b){ return String(b.time||'').localeCompare(String(a.time||'')); });
@@ -1742,11 +1803,14 @@
             renderActivityLog(norm.activity_log);
           }
           Object.keys(norm.lines).forEach(function(k){ applyLine(k, norm.lines[k]); });
-          // 已结束的线不在 lines 里了：把对应的快照卡片从主列表撤下（归档卡片没有 data-status，不受影响）
+          // 已结束或被删掉的线不在 lines 里了：把对应的快照卡片和 3D 工位撤下（归档卡片没有 data-status，不受影响）
           if(Object.keys(norm.lines).length){
             allCards().forEach(function(c){
               var k = c.id ? c.id.replace(/^card-/, '') : '';
-              if(k && !norm.lines[k]) c.remove();
+              if(k && !norm.lines[k]){
+                c.remove();
+                if(window.WB3D && window.WB3D.removeLine) window.WB3D.removeLine(k);
+              }
             });
           }
           if(norm.recent){
@@ -1756,7 +1820,9 @@
           }
           recount();
           // 显示最后更新时间：优先用状态文件里写的时间，没有就用本次取到的时刻
-          setUpdatedLabels(fmtUpdatedStr(norm.updated, fetchedAt));
+          var updStr = fmtUpdatedStr(norm.updated, fetchedAt);
+          setUpdatedLabels(updStr);
+          var stp=document.getElementById('stampTime'); if(stp) stp.textContent=updStr;
           setLiveState(true,'实时同步：已连接');
         }
         function fetchStatus(){
@@ -1823,10 +1889,15 @@
         var box = document.getElementById('glBox');
         var errEl = document.getElementById('glError');
         var rendered = false;
-        window.addEventListener('error', function(){
-          if(!rendered){ errEl.classList.add('on'); }
+        var failed = false;
+        window.addEventListener('error', function(ev){
+          if(!rendered && !failed && ev && ev.filename && ev.filename.indexOf('three')>=0){
+            fail(ev.error || { message: ev.message || '脚本加载或执行异常' });
+          }
         });
         function fail(e){
+          if(failed) return;
+          failed = true;
           errEl.classList.add('on');
           var lv=document.getElementById('glLoading'); if(lv) lv.classList.add('off');
           var t=document.querySelector('.gl-tools'); if(t) t.style.display='none';
@@ -1834,11 +1905,18 @@
           var reason='';
           if(!window.THREE) reason='Three.js 没加载出来';
           else if(e && e.message) reason=e.message;
+          else reason='WebGL 初始化失败（请检查浏览器硬件加速设置）';
           var d=errEl.querySelector('div');
           if(d && reason){
             var cnt=document.getElementById('glErrorCount');
             var cntTxt=cnt ? cnt.textContent : '全部 4 条线';
-            d.innerHTML='3D 没能启动：'+reason+'。<br />别担心，<span id="glErrorCount">'+cntTxt+'</span>的详情都在下面的分区列表里。';
+            d.textContent='';
+            d.appendChild(document.createTextNode('3D 没能启动：'+reason+'。'));
+            d.appendChild(document.createElement('br'));
+            d.appendChild(document.createTextNode('别担心，'));
+            var sp=document.createElement('span'); sp.id='glErrorCount'; sp.textContent=cntTxt;
+            d.appendChild(sp);
+            d.appendChild(document.createTextNode('的详情都在下面的分区列表里。'));
           }
         }
 
@@ -1974,14 +2052,20 @@
           var t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
         }
 
-        var WB = { stations:[], beacons:[], xrayMats:[], fly:null, stationByKey:{} };
+        var WB = { stations:[], beacons:[], xrayMats:[], fly:null, stationByKey:{}, currentFilter:'all' };
+        var preQ = window.WB3DQueue || { lines:{}, live:{}, stage:{}, removed:{}, completed:null };
+        WB.pendingLines = preQ.lines && Object.keys(preQ.lines).length ? preQ.lines : null;
+        WB.pendingLive = preQ.live && Object.keys(preQ.live).length ? preQ.live : null;
+        WB.pendingStage = preQ.stage && Object.keys(preQ.stage).length ? preQ.stage : null;
+        if(preQ.completed) WB.pendingCompleted = preQ.completed;
         window.WB3D = {
           flyTo: function(name){ if(WB.flyTo) WB.flyTo(name); },
-          setFilter: function(f){ if(WB.setFilter) WB.setFilter(f); },
+          setFilter: function(f){ WB.currentFilter = f || 'all'; if(WB.setFilter) WB.setFilter(f); },
           ensureLine: function(key, info){ if(WB.ensureLine) WB.ensureLine(key, info); else { (WB.pendingLines = WB.pendingLines || {})[key] = info; } },
           setLineStatus: function(key, info){ if(WB.setLineStatus) WB.setLineStatus(key, info); else { (WB.pendingLive = WB.pendingLive || {})[key] = info; } },
           setLineStage: function(key, stage){ if(WB.setLineStage) WB.setLineStage(key, stage); else { (WB.pendingStage = WB.pendingStage || {})[key] = stage; } },
           setCompleted: function(items){ if(WB.setCompleted) WB.setCompleted(items); else { WB.pendingCompleted = items; } },
+          removeLine: function(key){ if(WB.removeLine) WB.removeLine(key); else { if(WB.pendingLines) delete WB.pendingLines[key]; if(WB.pendingLive) delete WB.pendingLive[key]; if(WB.pendingStage) delete WB.pendingStage[key]; } },
           tickClock: function(d){
             var p=function(v){return String(v).padStart(2,'0');};
             var wk=['日','一','二','三','四','五','六'][d.getDay()];
@@ -2264,7 +2348,8 @@
             var bMat = new THREE.MeshStandardMaterial({ color:0x111111, emissive:col, emissiveIntensity:2, roughness:0.3 });
             var beacon = new THREE.Mesh(new THREE.SphereGeometry(0.115, 18, 14), bMat);
             beacon.position.set(dw/2+0.28, 0.66, -0.35); g.add(beacon);
-            WB.beacons.push({ mat: bMat, phase: Math.random()*6.28 });
+            var beaconEntry = { mat: bMat, phase: Math.random()*6.28 };
+            WB.beacons.push(beaconEntry);
             // ---- AgenticView 式球形机器人：坐在工位前，会打字、会起身在工位旁走动 ----
             var robot = new THREE.Group(); robot.position.set(0, 0, 0.92); g.add(robot);
             robot.userData.rest = isArch; if(isArch) robot.position.y = -0.05;
@@ -2309,10 +2394,35 @@
                 });
               }
             });
-            var stationRec = { group: g, status: line.status, mats: mats, hit: hit, robot: robotAnim };
+            var stationRec = { group: g, status: line.status, mats: mats, hit: hit, robot: robotAnim, beacon: beaconEntry, isArch: isArch };
             WB.stations.push(stationRec);
             WB.stationByKey[lineKey] = { rec: stationRec, line: line, ringMat: ringMat, beaconMat: bMat, mugMat: mugMat, sprite: sp, monitorFaceMats: monitorFaceMats };
             return g;
+          }
+          function disposeGroup(grp){
+            if(!grp) return;
+            grp.traverse(function(o){
+              if(o.geometry && o.geometry.dispose) o.geometry.dispose();
+              if(o.material){
+                var ms = Array.isArray(o.material) ? o.material : [o.material];
+                ms.forEach(function(m){
+                  if(m.map && m.map.dispose) m.map.dispose();
+                  if(m.dispose) m.dispose();
+                });
+              }
+            });
+          }
+          function destroyStation(key){
+            var st = WB.stationByKey[key];
+            if(!st) return;
+            var rec = st.rec;
+            building.remove(rec.group);
+            if(rec.hit){ var hi=WB.hitMeshes.indexOf(rec.hit); if(hi>=0) WB.hitMeshes.splice(hi,1); }
+            var si=WB.stations.indexOf(rec); if(si>=0) WB.stations.splice(si,1);
+            if(rec.beacon){ var bi=WB.beacons.indexOf(rec.beacon); if(bi>=0) WB.beacons.splice(bi,1); }
+            if(rec.slot) freeSlot(rec.slot.stage, rec.slot.idx);
+            disposeGroup(rec.group);
+            delete WB.stationByKey[key];
           }
           // 实时状态：换工位环/信标/杯子颜色，重绘标签与显示器
           WB.setLineStatus = function(key, info){
@@ -2341,19 +2451,16 @@
             // uniforms.emissiveMap.value 就会抛错、整帧中断，后面的工位全画不出来（只剩圣诞树线）。
             if(st.monitorFaceMats) st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); }); // 沙发工位没有显示器
           };
-          if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
           WB.hitMeshes = [];
           var F1 = 1.3, F2 = 1.3, F3 = 1.3, F4 = 1.3, F5 = 1.3; // 浮岛版：岛体加厚，岛面抬高到 1.3
-          // ---- 楼层工位槽位：stage 一变，工位按这张表挪到对应楼层 ----
-          // 前排工位尽量靠前（z=3.6，离楼板前沿只剩约 1.9）：从低角度正面看时，楼板前沿才不会挡住桌面；
-          // 后排 z=-1.8；2F 中央留给短剧大桌（z=1.2）；3F 左侧是沙发、右侧是确认板，只用右前和后排
+          // ---- 分区工位槽位：每座浮岛宽 11.2 × 深 9.2，槽位间距 >= 3.3 保证地毯/绿植/灯柱互不重叠 ----
           var STAGE_FLOOR_Y = { pending:F1, running:F2, confirm:F3, archived:F4, longterm:F5 };
           var STAGE_SLOTS = {
-            pending:  [ {x:-21.6,z:10.6}, {x:-16.4,z:10.6}, {x:-22.2,z:7.8}, {x:-19,z:7.8}, {x:-15.8,z:7.8} ],
-            running:  [ {x:0,z:12.1}, {x:2.6,z:13.1}, {x:-2.6,z:13.1}, {x:-2.6,z:10.1}, {x:2.6,z:10.1} ],
-            confirm:  [ {x:19,z:10.6}, {x:16.4,z:7.8}, {x:21.6,z:7.8} ],
-            archived: [ {x:-15.6,z:-8.9}, {x:-10.4,z:-8.9}, {x:-16.2,z:-11.7}, {x:-13,z:-11.7}, {x:-9.8,z:-11.7} ],
-            longterm: [ {x:13,z:-8.9}, {x:10.4,z:-8.9}, {x:15.6,z:-8.9}, {x:13,z:-11.7} ]
+            pending:  [ {x:-21.4,z:11.1}, {x:-16.6,z:11.1}, {x:-22.3,z:7.3}, {x:-19.0,z:7.3}, {x:-15.7,z:7.3} ],
+            running:  [ {x:-2.4,z:13.4}, {x:2.4,z:13.4}, {x:-3.4,z:9.6}, {x:0,z:9.6}, {x:3.4,z:9.6} ],
+            confirm:  [ {x:19.0,z:11.1}, {x:16.5,z:7.3}, {x:21.5,z:7.3} ],
+            archived: [ {x:-15.4,z:-8.2}, {x:-10.6,z:-8.2}, {x:-16.4,z:-12.1}, {x:-13.0,z:-12.1}, {x:-9.6,z:-12.1} ],
+            longterm: [ {x:10.6,z:-8.4}, {x:15.4,z:-8.4}, {x:10.6,z:-12.3}, {x:15.4,z:-12.3} ]
           };
           var slotTaken = {};
           function takeSlot(stage, preferIdx){
@@ -2367,37 +2474,54 @@
             var st = stage || line.stage || 'pending';
             var taken = takeSlot(st, slotIdx);
             if(!taken) return null;
-            var g = makeStation(key, line, { x:taken.slot.x, floorY:STAGE_FLOOR_Y[st], z:taken.slot.z, big:!!line.big, stage:st });
+            var g = makeStation(key, line, { x:taken.slot.x, floorY:STAGE_FLOOR_Y[st], z:taken.slot.z, big:(st!=='archived' && !!line.big), stage:st });
             var rec = WB.stationByKey[key].rec;
             rec.slot = { stage: st, idx: taken.idx };
             return g;
           }
-          // 初始工位按 stage 落位：1F 圣诞树/视频拆解，2F 短剧大桌/山岚小镇，4F Workbuddy/化学3D，5F AI热点
-          placeStation('tree', LINES.tree, 'pending', 0);
-          placeStation('video', LINES.video, 'pending', 1);
-          placeStation('drama', LINES.drama, 'running', 0);
-          placeStation('shanlan', LINES.shanlan, 'running', 1);
-          placeStation('wb', LINES.wb, 'archived', 0);
-          placeStation('chem', LINES.chem, 'archived', 1);
-          placeStation('ai', LINES.ai, 'longterm', 0);
-          WB.completedKeys = { wb: WB.stationByKey['wb'].rec, chem: WB.stationByKey['chem'].rec };
-          if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
+          WB.completedKeys = {};
+          // 若页面已注入 embeddedStatus（WB.pendingLines / WB.pendingCompleted），直接按真实快照初始化 3D，避免先建旧硬编码大桌再挪动
+          if(!WB.pendingLines && !WB.pendingCompleted && !window.WBPendingCompleted){
+            placeStation('tree', LINES.tree, 'pending', 0);
+            placeStation('video', LINES.video, 'pending', 1);
+            placeStation('drama', LINES.drama, 'running', 0);
+            placeStation('shanlan', LINES.shanlan, 'running', 1);
+            placeStation('wb', LINES.wb, 'archived', 0);
+            placeStation('chem', LINES.chem, 'archived', 1);
+            placeStation('ai', LINES.ai, 'longterm', 0);
+            WB.completedKeys = { wb: WB.stationByKey['wb'].rec, chem: WB.stationByKey['chem'].rec };
+          }
           // 动态新线工位：没见过的线按它的 stage 落到对应楼层（没写 stage 默认 1F 等我决定），工位满了也不报错（卡片照常显示）
           WB.ensureLine=function(key, info){
             if(WB.stationByKey[key]) return;
             var st=(info && info.status) || 'doing';
             var stage=(info && info.stage) || 'pending';
-            var line={ name:(info && info.name) || key, en:(info && info.en) || String(key).toUpperCase(), status:st, label:(info && info.label) || st, color:(info && info.color) || '#2fbf71', tasks:(info && info.tasks) || null, card:'card-'+String(key).replace(/[^a-z0-9_-]/gi,'-'), stage:stage };
+            var meta=LINES[key] || {};
+            var line={ name:(info && info.name) || meta.name || key, en:(info && info.en) || meta.en || String(key).toUpperCase(), status:st, label:(info && info.label) || st, color:(info && info.color) || '#2fbf71', tasks:(info && info.tasks) || null, card:'card-'+String(key).replace(/[^a-z0-9_-]/gi,'-'), stage:stage, big:!!meta.big };
             if(stage==='longterm'){ line.color='#7c5cff'; line.label='长期任务'; }
             placeStation(key, line, stage, null);
+            if(WB.currentFilter && WB.currentFilter !== 'all' && WB.setFilter) WB.setFilter(WB.currentFilter);
           };
-          // stage 一变就挪工位：改 status.json 里某条线的 stage，下次 60 秒同步就自动把它挪到对应楼层，不用改 HTML
+          WB.removeLine=function(key){
+            if(WB.completedKeys && WB.completedKeys[key]) return; // 归档工位由 setCompleted 管理
+            destroyStation(key);
+          };
+          // stage 一变就挪工位：若在「归档沙发 ↔ 活动办公桌」之间切换，则重建对应家具和机器人休息姿态
           WB.setLineStage=function(key, stage){
             var st=WB.stationByKey[key];
             if(!st || !stage || !STAGE_SLOTS[stage]) return;
             var rec=st.rec;
             var cur=rec.slot;
             if(cur && cur.stage===stage) return;
+            var needArch = (stage==='archived');
+            if(!!rec.isArch !== needArch){
+              var savedLine = st.line;
+              savedLine.stage = stage;
+              destroyStation(key);
+              placeStation(key, savedLine, stage, null);
+              if(WB.currentFilter && WB.currentFilter !== 'all' && WB.setFilter) WB.setFilter(WB.currentFilter);
+              return;
+            }
             var taken=takeSlot(stage, null);
             if(!taken) return;
             if(cur) freeSlot(cur.stage, cur.idx);
@@ -2405,12 +2529,15 @@
             st.line.stage=stage;
             rec.group.position.set(taken.slot.x, STAGE_FLOOR_Y[stage], taken.slot.z);
           };
-          if(WB.pendingStage){ Object.keys(WB.pendingStage).forEach(function(k){ WB.setLineStage(k, WB.pendingStage[k]); }); WB.pendingStage=null; }
+          // 先处理归档，再建活动工位，保证第 6 个归档不抢活动位且活动工位不占用归档槽
+          if(WB.pendingCompleted){ var pc0=WB.pendingCompleted; WB.pendingCompleted=null; }
+          if(window.WBPendingCompleted){ var pc1=window.WBPendingCompleted; window.WBPendingCompleted=null; pc0 = pc1; }
           if(WB.pendingLines){ Object.keys(WB.pendingLines).forEach(function(k){ WB.ensureLine(k, WB.pendingLines[k]); }); WB.pendingLines=null; }
+          if(WB.pendingStage){ Object.keys(WB.pendingStage).forEach(function(k){ WB.setLineStage(k, WB.pendingStage[k]); }); WB.pendingStage=null; }
           if(WB.pendingLive){ Object.keys(WB.pendingLive).forEach(function(k){ WB.setLineStatus(k, WB.pendingLive[k]); }); WB.pendingLive = null; }
 
           // 4F 已完成归档：工位从 status.json 的 completed 数组渲染（新增的已结束项目自动补位，撤掉的不再显示）
-          // 已有工位但还没进归档的（比如刚从 3F 确认归档），直接挪到 4F 并刷成已结束样式
+          // 已有工位但还没进归档的（比如刚从 3F 确认归档），直接挪到 4F 并重建为归档沙发样式
           WB.setCompleted=function(items){
             if(!items) return;
             var seen={};
@@ -2420,19 +2547,21 @@
               var line={ name:it.name||it.key, en:it.en||'', status:'done', label:'已结束', color:'#9fb4a8', card:'card-arch-'+it.key, tasks:[], stage:'archived' };
               var st=WB.stationByKey[it.key];
               if(st){
+                st.line.name=line.name; st.line.en=line.en; st.line.status='done'; st.line.label='已结束'; st.line.color='#9fb4a8'; st.line.tasks=[]; st.line.card=line.card;
                 WB.setLineStage(it.key, 'archived');
-                st.line.name=line.name; st.line.en=line.en; st.line.status='done'; st.line.label='已结束'; st.line.color='#9fb4a8'; st.line.tasks=[]; st.line.stage='archived'; st.line.card=line.card;
-                st.rec.status='done';
-                if(st.rec.hit) st.rec.hit.userData.cardId=line.card;
-                var c=new THREE.Color('#9fb4a8');
-                st.ringMat.emissive.copy(c); st.beaconMat.emissive.copy(c); if(st.mugMat) st.mugMat.color.copy(c); // 归档工位是沙发没有杯子
-                var oldLabel=st.sprite.material.map;
-                st.sprite.material.map=labelTexture(st.line); st.sprite.material.needsUpdate=true;
-                if(oldLabel) oldLabel.dispose();
-                var newMon=monitorTexture(st.line);
-                // 同上：显示器面是 MeshBasicMaterial，不要设 emissiveMap，否则渲染抛错、整帧中断
-                if(st.monitorFaceMats) st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); }); // 沙发工位没有显示器
-                WB.completedKeys[it.key]=st.rec;
+                st=WB.stationByKey[it.key];
+                if(st){
+                  st.rec.status='done';
+                  if(st.rec.hit) st.rec.hit.userData.cardId=line.card;
+                  var c=new THREE.Color('#9fb4a8');
+                  st.ringMat.emissive.copy(c); st.beaconMat.emissive.copy(c); if(st.mugMat) st.mugMat.color.copy(c);
+                  var oldLabel=st.sprite.material.map;
+                  st.sprite.material.map=labelTexture(st.line); st.sprite.material.needsUpdate=true;
+                  if(oldLabel) oldLabel.dispose();
+                  var newMon=monitorTexture(st.line);
+                  if(st.monitorFaceMats) st.monitorFaceMats.forEach(function(m){ var o=m.map; m.map=newMon; m.needsUpdate=true; if(o && o!==newMon) o.dispose(); }); // 沙发工位没有显示器
+                  WB.completedKeys[it.key]=st.rec;
+                }
               } else {
                 placeStation(it.key, line, 'archived', null);
                 if(WB.stationByKey[it.key]) WB.completedKeys[it.key]=WB.stationByKey[it.key].rec;
@@ -2443,22 +2572,18 @@
               var rec=WB.completedKeys[k];
               var st2=WB.stationByKey[k];
               // 还在 4F 才删工位；已经挪回活动楼层的（比如取消归档），只从归档登记里去掉
-              if(st2 && rec.slot && rec.slot.stage==='archived'){
-                building.remove(st2.rec.group);
-                if(st2.rec.hit){ var hi=WB.hitMeshes.indexOf(st2.rec.hit); if(hi>=0) WB.hitMeshes.splice(hi,1); }
-                var si=WB.stations.indexOf(st2.rec); if(si>=0) WB.stations.splice(si,1);
-                freeSlot(rec.slot.stage, rec.slot.idx);
-                delete WB.stationByKey[k];
+              if(st2 && rec && rec.slot && rec.slot.stage==='archived'){
+                destroyStation(k);
               }
               delete WB.completedKeys[k];
             });
+            if(WB.currentFilter && WB.currentFilter !== 'all' && WB.setFilter) WB.setFilter(WB.currentFilter);
           };
-          if(WB.pendingCompleted){ var pc=WB.pendingCompleted; WB.pendingCompleted=null; WB.setCompleted(pc); }
-          if(window.WBPendingCompleted){ var pc2=window.WBPendingCompleted; window.WBPendingCompleted=null; WB.setCompleted(pc2); }
+          if(typeof pc0 !== 'undefined' && pc0){ WB.setCompleted(pc0); }
 
-          // 3F sofa + coffee table + 待办板
+          // 3F sofa + coffee table + 待办板（全部摆在 3F 岛内，不悬空）
           var sofaMat = new THREE.MeshStandardMaterial({ color:0x39544a, roughness:0.9 });
-          var sofa = new THREE.Group(); sofa.position.set(15.3, F3, 12.9); sofa.rotation.y = 0.55;
+          var sofa = new THREE.Group(); sofa.position.set(15.2, F3, 11.9); sofa.rotation.y = 0.55;
           var sBase = new THREE.Mesh(new THREE.RoundedBoxGeometry(2.5, 0.5, 1.05, 2, 0.05), sofaMat);
           sBase.position.y = 0.3; sBase.castShadow = true; sofa.add(sBase);
           var sBack = new THREE.Mesh(new THREE.RoundedBoxGeometry(2.5, 0.85, 0.28, 2, 0.05), sofaMat);
@@ -2470,9 +2595,9 @@
           building.add(sofa);
           var table = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.07, 22),
             new THREE.MeshStandardMaterial({ color:0x8a684c, roughness:0.5 }));
-          table.position.set(-4.6, F3+0.32, 3.1); table.castShadow = true; building.add(table);
+          table.position.set(15.85, F3+0.32, 12.95); table.castShadow = true; building.add(table);
           var tableLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.3, 10), darkMetal);
-          tableLeg.position.set(-4.6, F3+0.15, 3.1); building.add(tableLeg);
+          tableLeg.position.set(15.85, F3+0.15, 12.95); building.add(tableLeg);
 
           var board = new THREE.Group(); board.position.set(22.4, F3, 12.7); board.rotation.y = -0.5;
           var bFrame = new THREE.Mesh(new THREE.RoundedBoxGeometry(1.85, 2.3, 0.08, 2, 0.02), darkMetal);
@@ -2539,6 +2664,7 @@
 
           // filter dimming：被筛掉的工位只变暗、不消失（0.4 仍清晰可见），并在 3D 顶部亮出筛选提示，点一下恢复全部
           WB.setFilter = function(f){
+            WB.currentFilter = f || 'all';
             WB.stations.forEach(function(st){
               var match = (f === 'all' || st.status === f);
               var k = match ? 1 : 0.4;
@@ -2602,9 +2728,12 @@
 
           // render loop
           var tStart = performance.now();
+          var renderErrCount = 0;
+          var rafId = 0;
           function ease(k){ return k < 0.5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2; }
           function loop(){
-            requestAnimationFrame(loop);
+            if(failed) return;
+            rafId = requestAnimationFrame(loop);
             if(document.hidden) return;
             try{
               var t = (performance.now() - tStart) / 1000;
@@ -2668,9 +2797,16 @@
               renderer.render(scene, camera);
               if(!rendered){
                 rendered = true;
+                renderErrCount = 0;
                 var lv = document.getElementById('glLoading'); if(lv) lv.classList.add('off');
               }
-            }catch(err){ /* keep looping */ }
+            }catch(err){
+              renderErrCount++;
+              if(!rendered && renderErrCount >= 3){
+                if(rafId) cancelAnimationFrame(rafId);
+                fail(err);
+              }
+            }
           }
           loop();
         }
@@ -2702,7 +2838,8 @@
           clearFocus();
           wrap.classList.add('list-collapsed');
           btn.setAttribute('aria-expanded','false');
-          btn.textContent = '展开全部详情（5 条线 · 归档 · 日常记录） ↓';
+          var lc = window.WBLiveCounts || { total:4 };
+          btn.textContent = '展开全部详情（'+lc.total+' 条活动线 · '+(window.WBCompletedCount||0)+' 个归档 · '+(window.WBActivityCount||0)+' 条记录） ↓';
         }
         btn.addEventListener('click', function(){
           if(wrap.classList.contains('list-collapsed') || wrap.classList.contains('focus-mode')) expand();
@@ -2728,6 +2865,7 @@
           clearFocus();
           wrap.classList.add('focus-mode');
           el.classList.add('focus-show');
+          if(stage==='archived'){ var ad=document.getElementById('archiveDetails'); if(ad) ad.open=true; }
           btn.setAttribute('aria-expanded','true');
           btn.textContent = '显示全部详情 ↓';
           setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
