@@ -379,15 +379,15 @@
               <button id="xrayBtn" type="button" aria-pressed="false">透视墙体</button>
               <button id="resetCam" type="button">复位视角</button>
             </div>
-            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，全部 5 条线的详情都在下面的分区列表里。</div></div>
+            <div class="gl-error" id="glError"><div>3D 没能启动：这个浏览器不支持 WebGL。<br />别担心，<span id="glErrorCount">全部 5 条线</span>的详情都在下面的分区列表里。</div></div>
             <div class="gl-loading" id="glLoading"><div><span class="live-dot" aria-hidden="true"></span>3D 办公室搭建中…</div></div>
           </div>
         </section>
-        <a class="hero-scroll" href="#contentStart">往下看 5 条线详情 ↓</a>
+        <a class="hero-scroll" href="#contentStart">往下看 4 条线详情 ↓</a>
       </div>
 
       <div class="wrap list-collapsed" id="contentStart">
-        <details class="intro-fold" id="introFold"><summary>五条线，一间真 3D 的平层屋 · 说明与同步状态（点开看）</summary>
+        <details class="intro-fold" id="introFold"><summary>四条线，一间真 3D 的平层屋 · 说明与同步状态（点开看）</summary>
         <header class="intro">
           <div>
             <h1>五条线，一间<em>真 3D</em> 的平层屋。</h1>
@@ -1573,6 +1573,8 @@
           // 总数文案跟着卡片数走
           var allChip=document.querySelector('.chip[data-filter="all"]');
           if(allChip) allChip.textContent='全部 '+counts.total+' 条';
+          var gec=document.getElementById('glErrorCount');
+          if(gec) gec.textContent='全部 '+counts.total+' 条线';
           var hs=document.querySelector('.hero-scroll');
           if(hs) hs.textContent='往下看 '+counts.total+' 条线详情 ↓';
           // 小组件：全部线按 等拍板 > 卡住 > 正在干 > 已收尾 排序，取前 5 行
