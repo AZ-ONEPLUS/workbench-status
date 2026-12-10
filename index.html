@@ -2329,7 +2329,7 @@
             var c = new THREE.Color(st.line.color);
             st.ringMat.emissive.copy(c);
             st.beaconMat.emissive.copy(c);
-            st.mugMat.color.copy(c);
+            if(st.mugMat) st.mugMat.color.copy(c); // 归档工位是沙发没有杯子
             if(st.rec.robot) st.rec.robot.bodyMat.color.copy(c);
             var oldLabel = st.sprite.material.map;
             st.sprite.material.map = labelTexture(st.line);
@@ -2425,7 +2425,7 @@
                 st.rec.status='done';
                 if(st.rec.hit) st.rec.hit.userData.cardId=line.card;
                 var c=new THREE.Color('#9fb4a8');
-                st.ringMat.emissive.copy(c); st.beaconMat.emissive.copy(c); st.mugMat.color.copy(c);
+                st.ringMat.emissive.copy(c); st.beaconMat.emissive.copy(c); if(st.mugMat) st.mugMat.color.copy(c); // 归档工位是沙发没有杯子
                 var oldLabel=st.sprite.material.map;
                 st.sprite.material.map=labelTexture(st.line); st.sprite.material.needsUpdate=true;
                 if(oldLabel) oldLabel.dispose();
