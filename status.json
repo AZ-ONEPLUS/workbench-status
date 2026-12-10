@@ -115,9 +115,19 @@
     "接通 Claude API（OpenRouter），开始记 token 账"
    ],
    "messages": []
+  },
+  {
+   "name": "测试了",
+   "note": "2026-12-10 微信新建的测试任务",
+   "stage": "pending",
+   "status": "等你拍板",
+   "tasks": [
+    "测试了"
+   ],
+   "messages": []
   }
  ],
- "updated_at": "2026-12-09T20:10:00+08:00",
+ "updated_at": "2026-12-10T17:28:00+08:00",
  "daily_log": [
   {
    "date": "2026-12-09",
