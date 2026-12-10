@@ -1731,6 +1731,7 @@
           if(norm.completed){
             renderArchive(norm.completed);
             if(window.WB3D && window.WB3D.setCompleted) window.WB3D.setCompleted(norm.completed);
+            else window.WBPendingCompleted = norm.completed; // 3D 还没初始化好，先存着，等它起来时取
           }
           if(norm.daily_log){
             renderDailyLog(norm.daily_log);
@@ -2435,6 +2436,7 @@
             });
           };
           if(WB.pendingCompleted){ var pc=WB.pendingCompleted; WB.pendingCompleted=null; WB.setCompleted(pc); }
+          if(window.WBPendingCompleted){ var pc2=window.WBPendingCompleted; window.WBPendingCompleted=null; WB.setCompleted(pc2); }
 
           // 3F sofa + coffee table + 待办板
           var sofaMat = new THREE.MeshStandardMaterial({ color:0x39544a, roughness:0.9 });
