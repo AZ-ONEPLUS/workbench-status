@@ -881,7 +881,7 @@
           var completed = null;
           if(Array.isArray(json.completed)){
             completed = json.completed.map(function(e){
-              if(typeof e==='string') return { name:e, en:'', completed_at:'', summary:'', highlights:[] };
+              if(typeof e==='string') return { key: normKey(e) || dynKeyFor(e), name:e, en:'', completed_at:'', summary:'', highlights:[] };
               if(e && typeof e==='object'){
                 var hl = Array.isArray(e.highlights) ? e.highlights.filter(function(x){return typeof x==='string' && x.trim();})
                   : (Array.isArray(e.items) ? e.items.filter(function(x){return typeof x==='string' && x.trim();}) : []);
