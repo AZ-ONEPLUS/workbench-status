@@ -737,7 +737,7 @@
       // ===== 实时状态：每 60 秒从 GitHub 取 status.json =====
       // 地址带时间戳防缓存；取不到（离线/404）时什么都不改，页面继续显示上次取到的内容（首次取不到就显示页面自带的快照）。
       (function(){
-        var STATUS_URL = 'https://raw.githubusercontent.com/AZ-ONEPLUS/workbench-status/main/status.json';
+        var STATUS_URLS = ['status.json', 'https://raw.githubusercontent.com/AZ-ONEPLUS/workbench-status/main/status.json']; // 先同源（GitHub Pages，微信里最稳），不行再回 raw
         var INTERVAL_MS = 60000;
         var LABELS = { doing:'正在干', wait:'等你拍板', stuck:'卡住', done:'已收尾' };
         var COLORS = { doing:'#2fbf71', wait:'#e8a33d', stuck:'#f2604d', done:'#9fb4a8' };
@@ -1757,30 +1757,42 @@
         function fetchStatus(){
           if(fetching) return;
           fetching=true;
-          var url = STATUS_URL + '?t=' + Date.now(); // 时间戳防缓存
-          var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
-          var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 12000) : null;
-          var opts = { cache:'no-store' };
-          if(ctrl) opts.signal = ctrl.signal;
-          fetch(url, opts).then(function(res){
-            if(timer) clearTimeout(timer);
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            return res.json();
-          }).then(function(json){
-            var norm=normalize(json);
-            if(!Object.keys(norm.lines).length && !norm.updated && !norm.recent) throw new Error('empty status');
-            lastData=norm; lastOkAt=new Date();
-            applyData(norm, lastOkAt);
-          }).catch(function(){
-            if(timer) clearTimeout(timer);
-            // 取不到：不改任何已显示内容，只提示状态；页面继续显示上次取到的（或自带快照）
-            if(lastData && lastOkAt){
-              setLiveState(false,'实时同步：暂时取不到，显示上次的内容');
-              setUpdatedLabels(fmtUpdatedStr(lastData.updated, lastOkAt)+'（上次）');
-            } else {
-              setLiveState(false,'实时同步：暂时取不到，显示页面自带快照');
-            }
-          }).then(function(){ fetching=false; });
+          var attempt = 0;
+          function tryFetch(){
+            var base = STATUS_URLS[attempt];
+            var url = base + (base.indexOf('?')>=0 ? '&' : '?') + 't=' + Date.now(); // 时间戳防缓存
+            var ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+            var timer = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 30000) : null; // 手机慢网放宽到 30 秒
+            var opts = { cache:'no-store' };
+            if(ctrl) opts.signal = ctrl.signal;
+            fetch(url, opts).then(function(res){
+              if(timer) clearTimeout(timer);
+              if(!res.ok) throw new Error('HTTP '+res.status);
+              return res.json();
+            }).then(function(json){
+              var norm=normalize(json);
+              if(!Object.keys(norm.lines).length && !norm.updated && !norm.recent) throw new Error('empty status');
+              lastData=norm; lastOkAt=new Date();
+              applyData(norm, lastOkAt);
+              fetching=false;
+            }).catch(function(){
+              if(timer) clearTimeout(timer);
+              attempt++;
+              if(attempt < STATUS_URLS.length){
+                tryFetch(); // 换下一个地址再试一次
+              } else {
+                // 都取不到：不改任何已显示内容，只提示状态；页面继续显示上次取到的（或自带快照）
+                if(lastData && lastOkAt){
+                  setLiveState(false,'实时同步：暂时取不到，显示上次的内容');
+                  setUpdatedLabels(fmtUpdatedStr(lastData.updated, lastOkAt)+'（上次）');
+                } else {
+                  setLiveState(false,'实时同步：暂时取不到，显示页面自带快照');
+                }
+                fetching=false;
+              }
+            });
+          }
+          tryFetch();
         }
         fetchStatus();
         setInterval(fetchStatus, INTERVAL_MS);
